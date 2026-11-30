@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:clients="clr-namespace:Cloris.Aion2Flow.Clients;assembly=Aion2Flow.Clients"
+        xmlns:controls="clr-namespace:Cloris.Aion2Flow.Controls"
         xmlns:hotkeys="clr-namespace:Cloris.Aion2Flow.Services.Hotkeys"
         xmlns:markups="clr-namespace:Cloris.Aion2Flow.Markups"
         xmlns:model="clr-namespace:Cloris.Aion2Flow.SceneRuntime.Model;assembly=Aion2Flow.SceneRuntime"
@@ -11,10 +12,10 @@
         x:Class="Cloris.Aion2Flow.Views.SettingsWindow"
         x:DataType="vm:SettingsViewModel"
         Classes="AppWindow"
-        Width="810"
-        Height="630"
-        MinWidth="680"
-        MinHeight="440"
+        Width="860"
+        Height="660"
+        MinWidth="720"
+        MinHeight="480"
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="False"
         Title="{markups:Translate Settings_Title}"
@@ -24,14 +25,19 @@
                 TabStripPlacement="Left"
                 SelectedIndex="0"
                 SelectionChanged="CategoryChanged">
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_Category_Display}">
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource monitor}"
+                 Header="{markups:Translate Settings_Category_Display}">
             <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="SettingsPage">
-                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Display}" />
+                    <StackPanel Classes="SettingsPageHeader">
+                        <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Display}" />
+                        <Border Classes="SettingsPageRule" />
+                    </StackPanel>
 
                     <Border Classes="SettingsGroup">
                         <StackPanel Spacing="10">
-                            <Grid ColumnDefinitions="*,156,44" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,176,56" ColumnSpacing="10">
                                 <TextBlock x:Name="UiScaleLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_UiScale}" />
                                 <Slider x:Name="UiScaleSlider"
@@ -42,11 +48,14 @@
                                         TickFrequency="1" IsSnapToTickEnabled="True"
                                         Value="{Binding UiScalePercent, Mode=OneWay}"
                                         KeyUp="UiScaleSliderKeyUp" />
-                                <TextBlock Grid.Column="2" Classes="SettingsValue"
-                                           TextAlignment="Right"
-                                           Text="{Binding #UiScaleSlider.Value, StringFormat='{}{0:F0}%'}" />
+                                <Border Grid.Column="2" Classes="SettingsValuePill">
+                                    <TextBlock Classes="SettingsValue"
+                                               TextAlignment="Center"
+                                               Text="{Binding #UiScaleSlider.Value, StringFormat='{}{0:F0}%'}" />
+                                </Border>
                             </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Border Classes="SettingsGroupDivider" />
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="TopmostLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_Topmost}" />
                                 <ComboBox x:Name="TopmostChoice" Grid.Column="1"
@@ -59,7 +68,7 @@
                                     <ComboBoxItem Tag="{x:Static vm:TopmostMode.Never}" Content="{markups:Translate Settings_Topmost_Never}" />
                                 </ComboBox>
                             </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="VisibleRowsLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_VisibleRows}" />
                                 <ComboBox x:Name="VisibleRowsChoice" Grid.Column="1"
@@ -68,20 +77,27 @@
                                           ItemsSource="{Binding RowCountOptions}"
                                           SelectedItem="{Binding MaxVisibleCombatantRows, Mode=TwoWay}" />
                             </Grid>
-                            <CheckBox Content="{markups:Translate Settings_FocusStatusBar}"
+                            <Border Classes="SettingsGroupDivider" />
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_FocusStatusBar}"
                                       IsChecked="{Binding ShowFocusStatusBar, Mode=TwoWay}" />
                             <CheckBox x:Name="HideHeaderToggle"
+                                      Classes="HudSwitch"
                                       Content="{markups:Translate Settings_ClickThroughTitleBar}"
                                       IsChecked="{Binding HideHeaderWhenClickThrough, Mode=TwoWay}" />
                         </StackPanel>
                     </Border>
 
                     <Border Classes="SettingsGroup">
-                        <StackPanel Spacing="8">
-                            <TextBlock Classes="SettingsGroupTitle" Text="{markups:Translate Settings_PlayerNameSettings}" />
-                            <CheckBox Content="{markups:Translate Settings_ShowPlayerNames}"
+                        <StackPanel Spacing="10">
+                            <StackPanel Classes="SettingsGroupHeader">
+                                <Border Classes="SettingsGroupAccent" />
+                                <TextBlock Classes="SettingsGroupTitle" Text="{markups:Translate Settings_PlayerNameSettings}" />
+                            </StackPanel>
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_ShowPlayerNames}"
                                       IsChecked="{Binding ShowPlayerNames, Mode=TwoWay}" />
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="SelfMarkerLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_PlayerSelfMarker}" />
                                 <ComboBox Grid.Column="1"
@@ -94,11 +110,15 @@
                                     <ComboBoxItem Tag="{x:Static settings:PlayerSelfMarkerDisplayMode.Hidden}" Content="{markups:Translate Settings_PlayerSelfMarker_Hidden}" />
                                 </ComboBox>
                             </Grid>
-                            <CheckBox Content="{markups:Translate Settings_PlayerShortServerName}"
+                            <Border Classes="SettingsGroupDivider" />
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_PlayerShortServerName}"
                                       IsChecked="{Binding ShowPlayerShortServerName, Mode=TwoWay}" />
-                            <CheckBox Content="{markups:Translate Settings_PlayerLegionName}"
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_PlayerLegionName}"
                                       IsChecked="{Binding ShowPlayerLegionName, Mode=TwoWay}" />
-                            <CheckBox Content="{markups:Translate Settings_PlayerFactionTint}"
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_PlayerFactionTint}"
                                       IsChecked="{Binding TintPlayerNamesByFaction, Mode=TwoWay}" />
                         </StackPanel>
                     </Border>
@@ -106,14 +126,19 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_Category_Combat}">
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource bar-chart}"
+                 Header="{markups:Translate Settings_Category_Combat}">
             <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="SettingsPage">
-                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Combat}" />
+                    <StackPanel Classes="SettingsPageHeader">
+                        <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Combat}" />
+                        <Border Classes="SettingsPageRule" />
+                    </StackPanel>
 
                     <Border Classes="SettingsGroup">
                         <StackPanel Spacing="10">
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="ScopeLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_CombatantStatisticsScope}" />
                                 <ComboBox Grid.Column="1"
@@ -127,7 +152,7 @@
                                     <ComboBoxItem Tag="{x:Static model:CombatantStatisticsScope.All}" Content="{markups:Translate Settings_CombatantStatisticsScope_All}" />
                                 </ComboBox>
                             </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="SortMetricLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_CombatantSortMetric}" />
                                 <ComboBox Grid.Column="1"
@@ -139,7 +164,7 @@
                                     <ComboBoxItem Tag="{x:Static vm:CombatantSortMetric.TotalDamage}" Content="{markups:Translate Settings_CombatantSortMetric_TotalDamage}" />
                                 </ComboBox>
                             </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="SceneModeLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_SceneKind}" />
                                 <ComboBox Grid.Column="1"
@@ -151,7 +176,7 @@
                                     <ComboBoxItem Tag="{x:Static model:SceneKind.Boss}" Content="{markups:Translate Settings_SceneKind_Boss}" />
                                 </ComboBox>
                             </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="TimeFormatLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_TimeDisplayFormat}" />
                                 <ComboBox Grid.Column="1"
@@ -167,15 +192,23 @@
                     </Border>
 
                     <Border Classes="SettingsGroup">
-                        <StackPanel Spacing="8">
-                            <TextBlock Classes="SettingsGroupTitle" Text="{markups:Translate Settings_MainMetricVisibility}" />
-                            <CheckBox Content="{markups:Translate Settings_MainMetricVisibility_DamagePerSecond}"
+                        <StackPanel Spacing="10">
+                            <StackPanel Classes="SettingsGroupHeader">
+                                <Border Classes="SettingsGroupAccent" />
+                                <TextBlock Classes="SettingsGroupTitle" Text="{markups:Translate Settings_MainMetricVisibility}" />
+                            </StackPanel>
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_MainMetricVisibility_DamagePerSecond}"
                                       IsChecked="{Binding ShowDamagePerSecondColumn, Mode=TwoWay}" />
-                            <CheckBox Content="{markups:Translate Settings_MainMetricVisibility_Damage}"
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_MainMetricVisibility_Damage}"
                                       IsChecked="{Binding ShowDamageColumn, Mode=TwoWay}" />
-                            <CheckBox Content="{markups:Translate Settings_MainMetricVisibility_TotalDamagePerSecond}"
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_MainMetricVisibility_TotalDamagePerSecond}"
                                       IsChecked="{Binding ShowTotalDamagePerSecond, Mode=TwoWay}" />
-                            <CheckBox Content="{markups:Translate Settings_MainMetricsCompact}"
+                            <Border Classes="SettingsGroupDivider" />
+                            <CheckBox Classes="HudSwitch"
+                                      Content="{markups:Translate Settings_MainMetricsCompact}"
                                       IsChecked="{Binding UseCompactMainMetrics, Mode=TwoWay}" />
                         </StackPanel>
                     </Border>
@@ -183,26 +216,39 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_SkillMonitor}">
-            <Grid Classes="SettingsPage" RowDefinitions="Auto,Auto,*" RowSpacing="14">
-                <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_SkillMonitor}" />
-                <CheckBox Grid.Row="1"
-                          Content="{markups:Translate Settings_SkillMonitor_Enable}"
-                          IsChecked="{Binding SkillMonitorEnabled, Mode=TwoWay}" />
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource sparkles}"
+                 Header="{markups:Translate Settings_SkillMonitor}">
+            <Grid Classes="SettingsPage" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+                <StackPanel Classes="SettingsPageHeader">
+                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_SkillMonitor}" />
+                    <Border Classes="SettingsPageRule" />
+                </StackPanel>
+                <Border Grid.Row="1" Classes="SettingsGroup" Padding="14,10">
+                    <CheckBox Classes="HudSwitch"
+                              Content="{markups:Translate Settings_SkillMonitor_Enable}"
+                              IsChecked="{Binding SkillMonitorEnabled, Mode=TwoWay}" />
+                </Border>
                 <views:SkillMonitorSettingsView x:Name="MonitorConfiguration" Grid.Row="2"
                                                 Loaded="SkillMonitorSettingsLoaded" />
             </Grid>
         </TabItem>
 
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_Category_Hotkeys}">
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource keyboard}"
+                 Header="{markups:Translate Settings_Category_Hotkeys}">
             <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="SettingsPage">
-                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Hotkeys}" />
+                    <StackPanel Classes="SettingsPageHeader">
+                        <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Hotkeys}" />
+                        <Border Classes="SettingsPageRule" />
+                    </StackPanel>
                     <Border Classes="SettingsGroup">
-                        <StackPanel Spacing="8">
+                        <StackPanel Spacing="10">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <Border x:Name="BattleResetHotkeyEditor"
                                         Classes="SettingsHotkeyEditor"
+                                        Classes.capturing="{Binding IsCapturingResetHotkey}"
                                         Focusable="True"
                                         AutomationProperties.Name="{markups:Translate Settings_Hotkey_BattleReset}"
                                         Tag="{x:Static hotkeys:GlobalHotkeyAction.BattleReset}"
@@ -211,7 +257,11 @@
                                         LostFocus="HotkeyEditorLostFocus">
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                         <TextBlock Classes="SettingsLabel" Text="{markups:Translate Settings_Hotkey_BattleReset}" />
-                                        <TextBlock Grid.Column="1" Classes="SettingsValue" Text="{Binding ResetHotkeyDisplay}" />
+                                        <Border Grid.Column="1" Classes="SettingsKeycap">
+                                            <TextBlock Classes="SettingsValue"
+                                                       HorizontalAlignment="Center"
+                                                       Text="{Binding ResetHotkeyDisplay}" />
+                                        </Border>
                                     </Grid>
                                 </Border>
                                 <Button Grid.Column="1"
@@ -221,12 +271,13 @@
                                         IsEnabled="{Binding HasResetHotkey}"
                                         AutomationProperties.Name="{markups:Translate Settings_Hotkey_Clear}"
                                         ToolTip.Tip="{markups:Translate Settings_Hotkey_Clear}">
-                                    <Path Classes="Glyph GlyphLg" Data="{StaticResource x}" />
+                                    <Path Classes="Glyph GlyphMd" Data="{StaticResource x}" />
                                 </Button>
                             </Grid>
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <Border x:Name="OverlayHotkeyEditor"
                                         Classes="SettingsHotkeyEditor"
+                                        Classes.capturing="{Binding IsCapturingOverlayInteractionHotkey}"
                                         Focusable="True"
                                         AutomationProperties.Name="{markups:Translate Settings_DisplayModeHotkey}"
                                         Tag="{x:Static hotkeys:GlobalHotkeyAction.CycleOverlayInteraction}"
@@ -235,7 +286,11 @@
                                         LostFocus="HotkeyEditorLostFocus">
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                         <TextBlock Classes="SettingsLabel" Text="{markups:Translate Settings_DisplayModeHotkey}" />
-                                        <TextBlock Grid.Column="1" Classes="SettingsValue" Text="{Binding OverlayInteractionHotkeyDisplay}" />
+                                        <Border Grid.Column="1" Classes="SettingsKeycap">
+                                            <TextBlock Classes="SettingsValue"
+                                                       HorizontalAlignment="Center"
+                                                       Text="{Binding OverlayInteractionHotkeyDisplay}" />
+                                        </Border>
                                     </Grid>
                                 </Border>
                                 <Button Grid.Column="1"
@@ -245,25 +300,44 @@
                                         IsEnabled="{Binding HasOverlayInteractionHotkey}"
                                         AutomationProperties.Name="{markups:Translate Settings_Hotkey_Clear}"
                                         ToolTip.Tip="{markups:Translate Settings_Hotkey_Clear}">
-                                    <Path Classes="Glyph GlyphLg" Data="{StaticResource x}" />
+                                    <Path Classes="Glyph GlyphMd" Data="{StaticResource x}" />
                                 </Button>
                             </Grid>
-                            <TextBlock Classes="SettingsHint SettingsWarning"
-                                       Text="{Binding HotkeyRegistrationErrorText}"
-                                       IsVisible="{Binding HasHotkeyRegistrationError}" />
+                            <Border Classes="SettingsAlertBanner"
+                                    IsVisible="{Binding HasHotkeyRegistrationError}">
+                                <TextBlock Classes="SettingsHint SettingsWarning"
+                                           Text="{Binding HotkeyRegistrationErrorText}" />
+                            </Border>
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_Category_ClientLanguage}">
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource globe}"
+                 Header="{markups:Translate Settings_Category_ClientLanguage}">
             <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="SettingsPage">
-                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_ClientLanguage}" />
+                    <StackPanel Classes="SettingsPageHeader">
+                        <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_ClientLanguage}" />
+                        <Border Classes="SettingsPageRule" />
+                    </StackPanel>
                     <Border Classes="SettingsGroup">
-                        <StackPanel Spacing="10">
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
+                            <TextBlock x:Name="LanguageLabel" Classes="SettingsLabel"
+                                       Text="{markups:Translate Settings_Language}" />
+                            <ComboBox x:Name="LanguageChoice" Grid.Column="1"
+                                      Classes="SettingsChoice"
+                                      AutomationProperties.LabeledBy="{Binding #LanguageLabel}"
+                                      ItemsSource="{Binding Languages}"
+                                      SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                      DisplayMemberBinding="{CompiledBinding DisplayName, DataType=vm:LanguageOption}" />
+                        </Grid>
+                    </Border>
+                    <Border Classes="SettingsGroup">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="ClientLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_ClientVersion}" />
                                 <ComboBox x:Name="ClientChoice" Grid.Column="1"
@@ -275,19 +349,20 @@
                                     <ComboBoxItem Tag="{x:Static clients:ClientVersion.Steam}" Content="{markups:Translate Settings_ClientVersion_Steam}" />
                                 </ComboBox>
                             </Grid>
-                            <TextBlock Classes="SettingsHint"
-                                       Text="{markups:Translate Settings_ClientVersion_ChangeHint}" />
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
-                                <TextBlock x:Name="LanguageLabel" Classes="SettingsLabel"
-                                           Text="{markups:Translate Settings_Language}" />
-                                <ComboBox x:Name="LanguageChoice" Grid.Column="1"
-                                          Classes="SettingsChoice"
-                                          AutomationProperties.LabeledBy="{Binding #LanguageLabel}"
-                                          ItemsSource="{Binding Languages}"
-                                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                                          DisplayMemberBinding="{CompiledBinding DisplayName, DataType=vm:LanguageOption}" />
-                            </Grid>
-                            <Grid ColumnDefinitions="*,210" ColumnSpacing="10">
+                            <Border Classes="SettingsInfoCallout">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <Path Grid.Column="0"
+                                          Classes="Glyph GlyphMd"
+                                          Stroke="{StaticResource AppBrush.Aether}"
+                                          Data="{StaticResource info}"
+                                          VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1"
+                                               Classes="SettingsHint"
+                                               Text="{markups:Translate Settings_ClientVersion_ChangeHint}" />
+                                </Grid>
+                            </Border>
+                            <Border Classes="SettingsGroupDivider" />
+                            <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
                                 <TextBlock x:Name="ResourceLanguageLabel" Classes="SettingsLabel"
                                            Text="{markups:Translate Settings_ResourceLanguage}" />
                                 <ComboBox x:Name="ResourceLanguageChoice" Grid.Column="1"
@@ -303,14 +378,34 @@
             </ScrollViewer>
         </TabItem>
 
-        <TabItem Classes="SettingsCategory" Header="{markups:Translate Settings_Category_Updates}">
+        <TabItem Classes="SettingsCategory"
+                 controls:HudChrome.Icon="{StaticResource download}"
+                 Header="{markups:Translate Settings_Category_Updates}">
             <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Classes="SettingsPage">
-                    <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Updates}" />
+                    <StackPanel Classes="SettingsPageHeader">
+                        <TextBlock Classes="SettingsPageTitle" Text="{markups:Translate Settings_Category_Updates}" />
+                        <Border Classes="SettingsPageRule" />
+                    </StackPanel>
                     <Border Classes="SettingsGroup">
-                        <StackPanel Spacing="10">
-                            <TextBlock Classes="SettingsGroupTitle" Text="{Binding CurrentVersionText}" />
+                        <StackPanel Spacing="14">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                <Image Source="/Assets/Images/Aion2Flow.png"
+                                       Width="48"
+                                       Height="48"
+                                       Stretch="Uniform"
+                                       VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                    <TextBlock Text="Aion2Flow"
+                                               FontSize="{StaticResource AppFontSize.Emphasis}"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource AppBrush.Text}" />
+                                    <TextBlock Classes="SettingsValue"
+                                               Text="{Binding CurrentVersionText}" />
+                                </StackPanel>
+                            </Grid>
                             <StackPanel Spacing="10" IsVisible="{Binding IsUpdateSectionVisible}">
+                                <Border Classes="SettingsGroupDivider" />
                                 <TextBlock Classes="SettingsHint"
                                            Text="{Binding UpdateStatusText}"
                                            IsVisible="{Binding UpdateStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
@@ -322,7 +417,7 @@
                                         Command="{Binding CheckForUpdatesCommand}"
                                         IsVisible="{Binding CanCheckForUpdates}"
                                         Content="{markups:Translate Settings_Update_Check}" />
-                                <Button Classes="AppButton" HorizontalAlignment="Left"
+                                <Button Classes="AppPrimaryButton" HorizontalAlignment="Left"
                                         Command="{Binding RestartCommand}"
                                         IsVisible="{Binding CanRestartToUpdate}"
                                         Content="{markups:Translate Settings_Update_Restart}" />

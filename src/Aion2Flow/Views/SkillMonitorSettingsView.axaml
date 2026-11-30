@@ -6,29 +6,45 @@
              x:Class="Cloris.Aion2Flow.Views.SkillMonitorSettingsView"
              x:DataType="vm:SkillMonitorSettingsViewModel">
     <UserControl.Styles>
-        <Style Selector="Expander.MonitorClassGroup">
-            <Setter Property="Background" Value="{DynamicResource AppBrush.SurfaceRaised}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AppBrush.Separator}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Margin" Value="0,0,0,6" />
-            <Setter Property="Padding" Value="6" />
-        </Style>
         <Style Selector="TextBlock.MonitorSkillName">
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style Selector="controls|SkillIcon.MonitorSkillOptionIcon">
+        <Style Selector="Border.MonitorSkillIconSlot">
+            <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
             <Setter Property="Width" Value="30" />
             <Setter Property="Height" Value="30" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="controls|SkillIcon.MonitorSkillOptionIcon">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
             <Setter Property="Stretch" Value="UniformToFill" />
+        </Style>
+        <Style Selector="Border.MonitorSkillRow">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="6,3" />
+        </Style>
+        <Style Selector="Border.MonitorSkillRow:pointerover">
+            <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
         </Style>
     </UserControl.Styles>
 
-    <Border Classes="SettingsGroup">
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="10">
+    <Border Classes="MonitorSearchCard">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" RowSpacing="10">
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
-                <StackPanel>
+                <StackPanel Spacing="3" VerticalAlignment="Center">
                     <TextBlock Classes="SettingsLabel" Text="{markups:Translate Settings_SkillMonitor_BuffDisplay}" />
-                    <TextBlock Classes="SettingsHint" Text="{Binding BuffSelectionSummary}" />
+                    <Border Classes="MonitorSummaryPill" HorizontalAlignment="Left">
+                        <TextBlock Classes="SettingsValue"
+                                   FontSize="{StaticResource AppFontSize.Caption}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding BuffSelectionSummary}" />
+                    </Border>
                 </StackPanel>
                 <Button Grid.Column="1" Classes="AppButton"
                         VerticalAlignment="Center"
@@ -39,12 +55,19 @@
                         Command="{Binding ClearAllBuffsCommand}"
                         Content="{markups:Translate Settings_SkillMonitor_ClearAll}" />
             </Grid>
+
             <Grid Grid.Row="1"
                   ColumnDefinitions="*,Auto,Auto"
                   ColumnSpacing="6">
-                <StackPanel>
+                <StackPanel Spacing="3" VerticalAlignment="Center">
                     <TextBlock Classes="SettingsLabel" Text="{markups:Translate Settings_SkillMonitor_CooldownDisplay}" />
-                    <TextBlock Classes="SettingsHint" Text="{Binding CooldownSelectionSummary}" />
+                    <Border Classes="MonitorSummaryPill" HorizontalAlignment="Left">
+                        <TextBlock Foreground="{StaticResource AppBrush.AetherStrong}"
+                                   FontWeight="SemiBold"
+                                   FontSize="{StaticResource AppFontSize.Caption}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding CooldownSelectionSummary}" />
+                    </Border>
                 </StackPanel>
                 <Button Grid.Column="1" Classes="AppButton"
                         VerticalAlignment="Center"
@@ -55,7 +78,8 @@
                         Command="{Binding ClearAllCooldownsCommand}"
                         Content="{markups:Translate Settings_SkillMonitor_ClearAll}" />
             </Grid>
-            <Grid Grid.Row="2" ColumnDefinitions="*,156,44" ColumnSpacing="10">
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,176,56" ColumnSpacing="10">
                 <TextBlock x:Name="MonitorScaleLabel" Classes="SettingsLabel"
                            Text="{markups:Translate Settings_SkillMonitor_Scale}" />
                 <Slider x:Name="SkillMonitorScaleSlider"
@@ -69,60 +93,133 @@
                         Value="{Binding SkillMonitorScalePercent, Mode=OneWay}"
                         Loaded="SkillMonitorScaleSliderLoaded"
                         KeyUp="SkillMonitorScaleSliderKeyUp" />
-                <TextBlock Grid.Column="2"
-                           Classes="SettingsValue"
-                           TextAlignment="Right"
-                           Text="{Binding #SkillMonitorScaleSlider.Value, StringFormat='{}{0:F0}%'}" />
+                <Border Grid.Column="2" Classes="SettingsValuePill">
+                    <TextBlock Classes="SettingsValue"
+                               TextAlignment="Center"
+                               Text="{Binding #SkillMonitorScaleSlider.Value, StringFormat='{}{0:F0}%'}" />
+                </Border>
             </Grid>
-            <Border Grid.Row="3"
+
+            <TextBox x:Name="SkillSearchBox"
+                     Grid.Row="3"
+                     Text="{Binding SearchText, Mode=TwoWay}"
+                     PlaceholderText="{markups:Translate Settings_SkillMonitor_SearchPlaceholder}">
+                <TextBox.InnerLeftContent>
+                    <Path Classes="Glyph GlyphSm"
+                          Margin="10,0,0,0"
+                          Stroke="{StaticResource AppBrush.TextSubtle}"
+                          Data="{StaticResource search}" />
+                </TextBox.InnerLeftContent>
+                <TextBox.InnerRightContent>
+                    <Button Classes="AppIconButton"
+                            Width="24"
+                            Height="24"
+                            Margin="0,0,4,0"
+                            IsVisible="{Binding HasSearchText}"
+                            Command="{Binding ClearSearchCommand}">
+                        <Path Classes="Glyph GlyphSm"
+                              Stroke="{StaticResource AppBrush.TextMuted}"
+                              Data="{StaticResource x}" />
+                    </Button>
+                </TextBox.InnerRightContent>
+            </TextBox>
+
+            <Border Grid.Row="4"
                     HorizontalAlignment="Left"
                     Width="{Binding #SkillOptionsScroller.Viewport.Width}"
-                    Padding="7,0">
-                <Grid ColumnDefinitions="38,*,64,64" ColumnSpacing="8">
-                    <TextBlock Grid.Column="2"
-                               Classes="SettingsHint"
-                               HorizontalAlignment="Center"
-                               FontWeight="SemiBold"
-                               Text="{markups:Translate Settings_SkillMonitor_BuffColumn}" />
-                    <TextBlock Grid.Column="3"
-                               Classes="SettingsHint"
-                               HorizontalAlignment="Center"
-                               FontWeight="SemiBold"
-                               Text="{markups:Translate Settings_SkillMonitor_CooldownColumn}" />
+                    Padding="16,2,16,0">
+                <Grid ColumnDefinitions="30,*,68,68" ColumnSpacing="8">
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+                        <Border Width="6" Height="6" CornerRadius="3" Background="{StaticResource AppBrush.Accent}" VerticalAlignment="Center" />
+                        <TextBlock Classes="SettingsHint"
+                                   FontSize="{StaticResource AppFontSize.Caption}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AppBrush.AccentStrong}"
+                                   Text="{markups:Translate Settings_SkillMonitor_BuffColumn}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+                        <Border Width="6" Height="6" CornerRadius="3" Background="{StaticResource AppBrush.Aether}" VerticalAlignment="Center" />
+                        <TextBlock Classes="SettingsHint"
+                                   FontSize="{StaticResource AppFontSize.Caption}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AppBrush.AetherStrong}"
+                                   Text="{markups:Translate Settings_SkillMonitor_CooldownColumn}" />
+                    </StackPanel>
                 </Grid>
             </Border>
-            <ScrollViewer x:Name="SkillOptionsScroller" Grid.Row="4" Classes="AppScrollViewer"
+
+            <ScrollViewer x:Name="SkillOptionsScroller" Grid.Row="5" Classes="AppScrollViewer"
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
                 <ItemsControl ItemsSource="{Binding Groups}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:SkillMonitorClassGroup">
                             <Expander Classes="MonitorClassGroup"
-                                      Header="{Binding HeaderText}"
-                                      IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                                      Header="{Binding}"
+                                      IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                                      IsVisible="{Binding IsVisibleInFilter}">
+                                <Expander.HeaderTemplate>
+                                    <DataTemplate x:DataType="vm:SkillMonitorClassGroup">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <Panel Grid.Column="0"
+                                                   Width="22"
+                                                   Height="22"
+                                                   ClipToBounds="True"
+                                                   VerticalAlignment="Center"
+                                                   IsVisible="{Binding ClassIcon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                <Image Source="{Binding ClassIcon}"
+                                                       Width="22"
+                                                       Height="44"
+                                                       VerticalAlignment="Top"
+                                                       Stretch="Fill" />
+                                            </Panel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding DisplayName}"
+                                                       Foreground="{StaticResource AppBrush.Text}"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" />
+                                            <Border Grid.Column="2"
+                                                    Background="{StaticResource AppBrush.Field}"
+                                                    BorderBrush="{StaticResource AppBrush.Separator}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="3"
+                                                    Padding="7,2"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding SkillCount}"
+                                                           Foreground="{StaticResource AppBrush.AccentStrong}"
+                                                           FontSize="{StaticResource AppFontSize.Caption}"
+                                                           FontWeight="Bold" />
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </Expander.HeaderTemplate>
                                 <ItemsControl ItemsSource="{Binding Skills}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="vm:SkillMonitorSkillOption">
-                                            <Grid Margin="0,2"
-                                                  ColumnDefinitions="Auto,*,64,64"
-                                                  ColumnSpacing="8">
-                                                <controls:SkillIcon Classes="MonitorSkillOptionIcon"
-                                                                    AssetName="{Binding IconAssetName}" />
-                                                <TextBlock Grid.Column="1"
-                                                           Classes="MonitorSkillName"
-                                                           Text="{Binding DisplayName}"
-                                                           TextTrimming="CharacterEllipsis" />
-                                                <CheckBox Grid.Column="2"
-                                                          HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"
-                                                          ToolTip.Tip="{markups:Translate Settings_SkillMonitor_BuffDisplay}"
-                                                          IsChecked="{Binding IsBuffSelected, Mode=TwoWay}" />
-                                                <CheckBox Grid.Column="3"
-                                                          HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"
-                                                          ToolTip.Tip="{markups:Translate Settings_SkillMonitor_CooldownDisplay}"
-                                                          IsChecked="{Binding IsCooldownSelected, Mode=TwoWay}" />
-                                            </Grid>
+                                            <Border Classes="MonitorSkillRow"
+                                                    IsVisible="{Binding IsVisibleInFilter}">
+                                                <Grid ColumnDefinitions="Auto,*,68,68"
+                                                      ColumnSpacing="8">
+                                                    <Border Classes="MonitorSkillIconSlot">
+                                                        <controls:SkillIcon Classes="MonitorSkillOptionIcon"
+                                                                            AssetName="{Binding IconAssetName}" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="1"
+                                                               Classes="MonitorSkillName"
+                                                               Text="{Binding DisplayName}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <CheckBox Grid.Column="2"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              ToolTip.Tip="{markups:Translate Settings_SkillMonitor_BuffDisplay}"
+                                                              IsChecked="{Binding IsBuffSelected, Mode=TwoWay}" />
+                                                    <CheckBox Grid.Column="3"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              ToolTip.Tip="{markups:Translate Settings_SkillMonitor_CooldownDisplay}"
+                                                              IsChecked="{Binding IsCooldownSelected, Mode=TwoWay}" />
+                                                </Grid>
+                                            </Border>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>

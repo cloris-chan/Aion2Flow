@@ -269,6 +269,63 @@ public sealed class CombatantDetailsFlyoutLayoutTests
         });
     }
 
+    [Fact]
+    public void QuickJumpCategoryPills_ScrollToTargetSection()
+    {
+        AvaloniaTestHost.Run(() =>
+        {
+            var (localization, frameBatch) = CreateViewServices();
+            var viewModel = new CombatantDetailsFlyoutViewModel(localization, frameBatch)
+            {
+                SelectedCombatantId = 100
+            };
+            PopulateRows(viewModel.OutgoingDamage, 10, 11000010);
+            PopulateRows(viewModel.OutgoingHealing, 4, 14000010);
+            frameBatch.FlushFrame();
+
+            var view = new CombatantDetailsFlyoutView { DataContext = viewModel };
+            view.ConfigureViewport(920, 500);
+            var window = new Window
+            {
+                Width = 960,
+                Height = 540,
+                Content = view
+            };
+
+            try
+            {
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+
+                var scroller = view.GetLogicalDescendants()
+                    .OfType<ScrollViewer>()
+                    .Single(static s => s.Classes.Contains("DetailContentScroller"));
+                var jumpToDamage = view.GetLogicalDescendants().OfType<Button>().Single(static b => b.Name == "JumpToDamageButton");
+                var jumpToHealing = view.GetLogicalDescendants().OfType<Button>().Single(static b => b.Name == "JumpToHealingButton");
+                var jumpToShield = view.GetLogicalDescendants().OfType<Button>().Single(static b => b.Name == "JumpToShieldButton");
+                var jumpToResource = view.GetLogicalDescendants().OfType<Button>().Single(static b => b.Name == "JumpToResourceButton");
+
+                Assert.NotNull(jumpToDamage);
+                Assert.NotNull(jumpToShield);
+                Assert.NotNull(jumpToResource);
+                Assert.Equal(0d, scroller.Offset.Y, 1);
+
+                jumpToHealing.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(scroller.Offset.Y > 0d);
+
+                jumpToDamage.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(0d, scroller.Offset.Y, 1);
+            }
+            finally
+            {
+                window.Close();
+                Dispatcher.UIThread.RunJobs();
+            }
+        });
+    }
+
     private static void AssertSkillListsUseAnimatedVirtualizationAndContextualSelection()
     {
         var (localization, frameBatch) = CreateViewServices();

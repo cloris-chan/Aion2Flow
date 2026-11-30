@@ -28,7 +28,6 @@ internal static class SteamPacketMapParser
                 result = new(PacketMapEventKind.Arrival, 0);
                 return true;
             case 0x0140:
-                // Phase zero also occurs during same-map progress; only phase one confirms a map.
                 if (body.Length != 15 || body[13] != 1 || body[14] != 0) return false;
                 break;
             case 0x0240:

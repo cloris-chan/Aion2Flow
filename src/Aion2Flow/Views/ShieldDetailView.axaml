@@ -15,7 +15,7 @@
     </views:CombatSkillDetailView.Styles>
 
         <Border x:Name="ShieldSummaryCard"
-                Classes="DetailSummaryCard">
+                Classes="DetailSummaryCard DetailShieldSection">
             <StackPanel x:Name="ShieldSectionPanel"
                         Orientation="Vertical"
                         Spacing="12">
@@ -87,7 +87,8 @@
                                                     </Grid>
 
                                                     <ScrollViewer Grid.Row="1"
-                                                                  Classes="CounterpartItemsScroller"
+                                                                  Classes="CounterpartItemsScroller AppScrollViewer"
+                                                                  VerticalScrollBarVisibility="Auto"
                                                                   MaxHeight="260">
                                                         <ItemsControl ItemsSource="{Binding Counterparts}">
                                                             <ItemsControl.ItemTemplate>
@@ -95,7 +96,8 @@
                                                                     <Border Classes="CounterpartRow">
                                                                         <Grid ColumnDefinitions="Auto,Auto,84,48"
                                                                               ColumnSpacing="4">
-                                                                            <controls:SegmentedTableSeparator Grid.Column="0"
+
+                                                    <controls:SegmentedTableSeparator Grid.Column="0"
                                                                                                               Grid.ColumnSpan="4"
                                                                                                               LineBrush="{StaticResource OverlayBrush.DetailSeparator}"
                                                                                                               Classes="DetailTableRowSeparator" />
@@ -151,13 +153,14 @@
                 </Border>
 
                 <Border Classes="DetailTableCard">
-                        <ScrollViewer Classes="DetailTableScroller AppScrollViewer">
+                        <ScrollViewer Classes="DetailTableScroller AppScrollViewer"
+                                      HorizontalScrollBarVisibility="Disabled">
                             <StackPanel Orientation="Vertical"
                                         Spacing="6">
                                 <Border Classes="DetailTableHeaderBand">
                                     <Grid ColumnSpacing="4">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="220" />
+                                            <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="96" />
                                             <ColumnDefinition Width="96" />
                                             <ColumnDefinition Width="56" />
@@ -198,12 +201,16 @@
                                                     Tapped="SkillDetailRowTapped">
                                                 <Grid ColumnSpacing="4">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="220" />
+                                                        <ColumnDefinition Width="*" />
                                                         <ColumnDefinition Width="96" />
                                                         <ColumnDefinition Width="96" />
                                                         <ColumnDefinition Width="56" />
                                                         <ColumnDefinition Width="72" />
                                                     </Grid.ColumnDefinitions>
+                                                    <controls:FractionalProgressBar Grid.Column="0"
+                                                                                    Grid.ColumnSpan="5"
+                                                                                    Classes="DetailShareBackground DetailShieldShareBackground"
+                                                                                    Value="{Binding SharePercent}" />
                                                     <controls:SegmentedTableSeparator Grid.Column="0"
                                                                                       Grid.ColumnSpan="5"
                                                                                       LineBrush="{StaticResource OverlayBrush.DetailSeparator}"
@@ -233,7 +240,7 @@
                                     </controls:AnimatedItemsView.ItemTemplate>
                                 </controls:AnimatedItemsView>
                                 <TextBlock x:Name="ShieldEmptyState"
-                                           Classes="OverlayMutedText"
+                                           Classes="OverlayMutedText DetailTableEmptyState"
                                            Text="{markups:Translate Empty_Skills}"
                                            IsVisible="{Binding ShieldSection.HasSkills, Converter={StaticResource InverseBooleanConverter}}" />
                             </StackPanel>

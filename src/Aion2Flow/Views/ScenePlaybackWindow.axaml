@@ -21,13 +21,13 @@
         <DataTemplate x:Key="PlaybackAuraTimelineLaneTemplate" x:DataType="pres:PlaybackAuraTimelineLane">
             <Border Classes="PlaybackDetailTimelineRow">
                 <Grid Classes="PlaybackDetailTimelineGrid"
-                      RowDefinitions="30,8"
-                      ColumnDefinitions="230,120,120,80,*"
+                      RowDefinitions="32,8"
+                      ColumnDefinitions="240,120,120,80,*"
                       ColumnSpacing="8">
                     <controls:SkillDisplay Classes="PlaybackAuraSkill"
                                            SkillCode="{Binding SkillCode}"
                                            FallbackText="{Binding FallbackText}"
-                                           IconSize="18" />
+                                           IconSize="20" />
                     <StackPanel Grid.Column="1" Classes="PlaybackInlineMetric">
                         <TextBlock Classes="PlaybackDetailSubtle" Text="{markups:Translate Playback_Metric_Coverage}" />
                         <TextBlock Classes="PlaybackDetailSubtleValue" Text="{Binding CoverageText}" />
@@ -42,12 +42,13 @@
                     </StackPanel>
                     <Grid Grid.Column="4"
                           ColumnDefinitions="Auto,Auto,*"
-                          ColumnSpacing="4"
+                          ColumnSpacing="6"
                           VerticalAlignment="Center">
                         <TextBlock Classes="PlaybackDetailSubtle" Text="{markups:Translate Playback_AuraDisposition_Label}" />
-                        <TextBlock Grid.Column="1"
-                                   Classes="PlaybackDetailSubtleValue"
-                                   Text="{Binding DispositionText}" />
+                        <Border Grid.Column="1" Classes="PlaybackAuraDispositionPill">
+                            <TextBlock Classes="PlaybackDetailSubtleValue"
+                                       Text="{Binding DispositionText}" />
+                        </Border>
                         <TextBlock Grid.Column="2"
                                    Classes="PlaybackDetailSubtle"
                                    Text="{Binding SemanticTraceText}"
@@ -71,186 +72,228 @@
           MinWidth="0"
           controls:DisplayContextProvider.DisplayContext="{Binding DisplayContext}">
         <Border Grid.Row="0" Classes="PlaybackCommandBar">
-            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="20">
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="2" VerticalAlignment="Center">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="18">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="4" VerticalAlignment="Center">
                     <TextBlock Classes="PlaybackSceneTitle" Text="{Binding SceneName}" />
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
                         <TextBlock Classes="PlaybackHeaderSubtle" Text="{Binding SceneStartedText}" />
-                        <TextBlock Classes="PlaybackHeaderStatus" Text="{Binding StatusText}" />
+                        <Border Classes="PlaybackStatusBadge">
+                            <TextBlock Classes="PlaybackHeaderStatus" Text="{Binding StatusText}" />
+                        </Border>
                     </StackPanel>
                 </Grid>
 
-                <StackPanel Grid.Column="1"
-                            Orientation="Horizontal"
-                            Spacing="2"
-                            VerticalAlignment="Center">
-                    <Button Classes="AppIconButton PlaybackIconButton PlaybackPrimaryButton"
-                            Command="{Binding TogglePlayPauseCommand}"
-                            IsVisible="{Binding IsPlaying, Converter={StaticResource InverseBooleanConverter}}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource play}" />
-                    </Button>
-                    <Button Classes="AppIconButton PlaybackIconButton PlaybackPrimaryButton"
-                            Command="{Binding TogglePlayPauseCommand}"
-                            IsVisible="{Binding IsPlaying}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource pause}" />
-                    </Button>
-                    <Button Classes="AppIconButton PlaybackIconButton" Command="{Binding StopCommand}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource square}" />
-                    </Button>
-                    <Border Classes="PlaybackToolbarDivider" />
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding StepEventBackwardCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_PreviousEvent}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource chevron-left}" />
-                    </Button>
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding StepBackwardCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_PreviousSecond}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource skip-back}" />
-                    </Button>
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding StepForwardCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_NextSecond}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource skip-forward}" />
-                    </Button>
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding StepEventForwardCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_NextEvent}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource chevron-right}" />
-                    </Button>
-                </StackPanel>
+                <Border Grid.Column="1" Classes="PlaybackControlPod">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="2"
+                                VerticalAlignment="Center">
+                        <Button Classes="AppIconButton PlaybackIconButton PlaybackPrimaryButton"
+                                Command="{Binding TogglePlayPauseCommand}"
+                                IsVisible="{Binding IsPlaying, Converter={StaticResource InverseBooleanConverter}}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource play}" />
+                        </Button>
+                        <Button Classes="AppIconButton PlaybackIconButton PlaybackPrimaryButton"
+                                Command="{Binding TogglePlayPauseCommand}"
+                                IsVisible="{Binding IsPlaying}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource pause}" />
+                        </Button>
+                        <Button Classes="AppIconButton PlaybackIconButton" Command="{Binding StopCommand}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource square}" />
+                        </Button>
+                        <Border Classes="PlaybackToolbarDivider" />
+                        <Button Classes="AppIconButton PlaybackIconButton"
+                                Command="{Binding StepEventBackwardCommand}"
+                                ToolTip.Tip="{markups:Translate Playback_PreviousEvent}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource chevron-left}" />
+                        </Button>
+                        <Button Classes="AppIconButton PlaybackIconButton"
+                                Command="{Binding StepBackwardCommand}"
+                                ToolTip.Tip="{markups:Translate Playback_PreviousSecond}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource skip-back}" />
+                        </Button>
+                        <Button Classes="AppIconButton PlaybackIconButton"
+                                Command="{Binding StepForwardCommand}"
+                                ToolTip.Tip="{markups:Translate Playback_NextSecond}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource skip-forward}" />
+                        </Button>
+                        <Button Classes="AppIconButton PlaybackIconButton"
+                                Command="{Binding StepEventForwardCommand}"
+                                ToolTip.Tip="{markups:Translate Playback_NextEvent}">
+                            <Path Classes="Glyph GlyphMd" Data="{StaticResource chevron-right}" />
+                        </Button>
+                    </StackPanel>
+                </Border>
 
                 <StackPanel Grid.Column="2"
                             Orientation="Horizontal"
-                            Spacing="4"
+                            Spacing="10"
                             VerticalAlignment="Center">
-                    <TextBlock Classes="PlaybackMetricLabel"
-                               Text="{markups:Translate Playback_Label_Speed}" />
-                    <Button Classes="AppButton PlaybackSpeedButton"
-                            Classes.PlaybackSelected="{Binding IsHalfSpeed}"
-                            Content="0.5x"
-                            Command="{Binding SetSpeedCommand}"
-                            CommandParameter="0.5" />
-                    <Button Classes="AppButton PlaybackSpeedButton"
-                            Classes.PlaybackSelected="{Binding IsNormalSpeed}"
-                            Content="1x"
-                            Command="{Binding SetSpeedCommand}"
-                            CommandParameter="1" />
-                    <Button Classes="AppButton PlaybackSpeedButton"
-                            Classes.PlaybackSelected="{Binding IsDoubleSpeed}"
-                            Content="2x"
-                            Command="{Binding SetSpeedCommand}"
-                            CommandParameter="2" />
-                    <Button Classes="AppButton PlaybackSpeedButton"
-                            Classes.PlaybackSelected="{Binding IsQuadrupleSpeed}"
-                            Content="4x"
-                            Command="{Binding SetSpeedCommand}"
-                            CommandParameter="4" />
-                    <Border Classes="PlaybackToolbarDivider" />
-                    <TextBlock Classes="PlaybackMetricLabel"
-                               Text="{markups:Translate Playback_Label_Zoom}" />
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding ZoomTimelineOutCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_ZoomOut}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource minus}" />
-                    </Button>
-                    <Button Classes="AppButton PlaybackSpeedButton"
-                            Content="{Binding TimelineZoomText}"
-                            Command="{Binding ResetTimelineZoomCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_ZoomReset}" />
-                    <Button Classes="AppIconButton PlaybackIconButton"
-                            Command="{Binding ZoomTimelineInCommand}"
-                            ToolTip.Tip="{markups:Translate Playback_ZoomIn}">
-                        <Path Classes="Glyph GlyphLg" Data="{StaticResource plus}" />
-                    </Button>
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Classes="PlaybackMetricLabel"
+                                   Text="{markups:Translate Playback_Label_Speed}" />
+                        <Border Classes="PlaybackControlPod">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <Button Classes="AppButton PlaybackSpeedButton"
+                                        Classes.PlaybackSelected="{Binding IsHalfSpeed}"
+                                        Content="0.5x"
+                                        Command="{Binding SetSpeedCommand}"
+                                        CommandParameter="0.5" />
+                                <Button Classes="AppButton PlaybackSpeedButton"
+                                        Classes.PlaybackSelected="{Binding IsNormalSpeed}"
+                                        Content="1x"
+                                        Command="{Binding SetSpeedCommand}"
+                                        CommandParameter="1" />
+                                <Button Classes="AppButton PlaybackSpeedButton"
+                                        Classes.PlaybackSelected="{Binding IsDoubleSpeed}"
+                                        Content="2x"
+                                        Command="{Binding SetSpeedCommand}"
+                                        CommandParameter="2" />
+                                <Button Classes="AppButton PlaybackSpeedButton"
+                                        Classes.PlaybackSelected="{Binding IsQuadrupleSpeed}"
+                                        Content="4x"
+                                        Command="{Binding SetSpeedCommand}"
+                                        CommandParameter="4" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Classes="PlaybackMetricLabel"
+                                   Text="{markups:Translate Playback_Label_Zoom}" />
+                        <Border Classes="PlaybackControlPod">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <Button Classes="AppIconButton PlaybackIconButton"
+                                        Command="{Binding ZoomTimelineOutCommand}"
+                                        ToolTip.Tip="{markups:Translate Playback_ZoomOut}">
+                                    <Path Classes="Glyph GlyphSm" Data="{StaticResource minus}" />
+                                </Button>
+                                <Button Classes="AppButton PlaybackSpeedButton"
+                                        Content="{Binding TimelineZoomText}"
+                                        Command="{Binding ResetTimelineZoomCommand}"
+                                        ToolTip.Tip="{markups:Translate Playback_ZoomReset}" />
+                                <Button Classes="AppIconButton PlaybackIconButton"
+                                        Command="{Binding ZoomTimelineInCommand}"
+                                        ToolTip.Tip="{markups:Translate Playback_ZoomIn}">
+                                    <Path Classes="Glyph GlyphSm" Data="{StaticResource plus}" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </Border>
 
         <Border Grid.Row="1" Classes="PlaybackOverviewBand">
-            <Grid RowDefinitions="Auto,30,28" RowSpacing="4">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <TextBlock Classes="PlaybackMetricValue" Text="{Binding PositionText}" />
-                        <TextBlock Classes="PlaybackHeaderSubtle" Text="/" />
-                        <TextBlock Classes="PlaybackHeaderSubtle" Text="{Binding DurationText}" />
-                    </StackPanel>
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <Border Classes="PlaybackTimecodeCapsule">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Classes="PlaybackTimecodePosition" Text="{Binding PositionText}" />
+                            <TextBlock Classes="PlaybackHeaderSubtle" Text="/" />
+                            <TextBlock Classes="PlaybackHeaderSubtle" Text="{Binding DurationText}" />
+                        </StackPanel>
+                    </Border>
                     <WrapPanel Grid.Column="1"
                                HorizontalAlignment="Right"
                                VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineCombat}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Combat}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineMechanic}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Mechanic}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineResource}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Resource}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineEntityVital}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_RemainingHp}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineAura}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Aura}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineState}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_State}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineScene}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Scene}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineAction}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Action}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineDiagnostic}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Diagnostic}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0">
-                            <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineOther}" />
-                            <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Other}" />
-                        </StackPanel>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineCombat}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Combat}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineMechanic}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Mechanic}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineResource}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Resource}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineEntityVital}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_RemainingHp}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineAura}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Aura}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineState}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_State}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineScene}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Scene}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineAction}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Action}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineDiagnostic}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Diagnostic}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="PlaybackTrackChip">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Border Classes="PlaybackTrackAccent" Background="{StaticResource PlaybackBrush.TimelineOther}" />
+                                <TextBlock Classes="PlaybackTrackName" Text="{markups:Translate Playback_Track_Other}" />
+                            </StackPanel>
+                        </Border>
                     </WrapPanel>
                 </Grid>
-                <controls:PlaybackTimelineRulerView Grid.Row="1"
-                                                    Classes="PlaybackTimelineRuler"
-                                                    Viewport="{Binding TimelineViewport}"
-                                                    PositionMilliseconds="{Binding PositionMilliseconds}"
-                                                    SeekRequested="TimelineSeekRequested"
-                                                    PointerWheelChanged="TimelinePointerWheelChanged" />
-                <controls:PlaybackTimelineStripView Grid.Row="2"
-                                                    Classes="PlaybackTimelineStrip PlaybackGlobalTimelineStrip"
-                                                    Bands="{Binding GlobalTimeline.Bands}"
-                                                    Viewport="{Binding TimelineViewport}"
-                                                    PositionMilliseconds="{Binding PositionMilliseconds}"
-                                                    SeekRequested="TimelineSeekRequested"
-                                                    PointerWheelChanged="TimelinePointerWheelChanged" />
+
+                <Border Grid.Row="1" Classes="PlaybackTimelineWell">
+                    <Grid RowDefinitions="28,28" RowSpacing="2">
+                        <controls:PlaybackTimelineRulerView Grid.Row="0"
+                                                            Classes="PlaybackTimelineRuler"
+                                                            Viewport="{Binding TimelineViewport}"
+                                                            PositionMilliseconds="{Binding PositionMilliseconds}"
+                                                            SeekRequested="TimelineSeekRequested"
+                                                            PointerWheelChanged="TimelinePointerWheelChanged" />
+                        <controls:PlaybackTimelineStripView Grid.Row="1"
+                                                            Classes="PlaybackTimelineStrip PlaybackGlobalTimelineStrip"
+                                                            Bands="{Binding GlobalTimeline.Bands}"
+                                                            Viewport="{Binding TimelineViewport}"
+                                                            PositionMilliseconds="{Binding PositionMilliseconds}"
+                                                            SeekRequested="TimelineSeekRequested"
+                                                            PointerWheelChanged="TimelinePointerWheelChanged" />
+                    </Grid>
+                </Border>
             </Grid>
         </Border>
 
-        <Grid Grid.Row="2" ColumnDefinitions="330,4,*" MinHeight="0">
+        <Grid Grid.Row="2" ColumnDefinitions="336,4,*" MinHeight="0">
             <Border Grid.Column="0" Classes="PlaybackRosterPane">
                 <Grid RowDefinitions="Auto,Auto,*" MinHeight="0">
-                    <Border Background="{StaticResource AppBrush.Band}"
-                            BorderBrush="{StaticResource AppBrush.Separator}"
-                            BorderThickness="0,0,0,1"
-                            Padding="12,9">
-                        <TextBlock Classes="PlaybackPanelTitle"
-                                   Text="{markups:Translate Playback_Combatants}" />
+                    <Border Classes="PlaybackPaneHeader">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Border Classes="PlaybackSectionAccent" />
+                            <TextBlock Classes="PlaybackPanelTitle"
+                                       Text="{markups:Translate Playback_Combatants}" />
+                        </StackPanel>
                     </Border>
                     <Grid Grid.Row="1"
                           Classes="PlaybackTableHeader"
                           ColumnDefinitions="*,68,88"
                           ColumnSpacing="8"
-                           Margin="12,0,32,0">
+                          Margin="12,0,32,0">
                         <TextBlock Classes="PlaybackHeaderCell"
                                    Text="{markups:Translate Playback_Column_Combatant}" />
                         <TextBlock Grid.Column="1"
@@ -279,21 +322,21 @@
                                               ColumnDefinitions="*,68,88"
                                               ColumnSpacing="8"
                                               Margin="12,6">
-                                    <controls:CombatantDisplay Classes="PlaybackCombatantName"
-                                                               EntityId="{Binding EntityId}"
-                                                               IconSize="22" />
-                                    <TextBlock Grid.Column="1"
-                                               Classes="PlaybackRowValue PlaybackNumericCell"
-                                               Text="{Binding DamagePerSecondText}" />
-                                    <TextBlock Grid.Column="2"
-                                               Classes="PlaybackRowSubtle PlaybackNumericCell"
-                                               Text="{Binding DamageText}" />
-                                    <controls:PlaybackTimelineStripView Grid.Row="1"
-                                                                        Grid.ColumnSpan="3"
-                                                                        Classes="PlaybackTimelineStrip PlaybackTimelineBackgroundStrip"
-                                                                        Bands="{Binding Timeline.Bands}"
-                                                                        Viewport="{Binding $parent[Window].DataContext.TimelineViewport}"
-                                                                        PositionMilliseconds="{Binding $parent[Window].DataContext.PositionMilliseconds}" />
+                                            <controls:CombatantDisplay Classes="PlaybackCombatantName"
+                                                                       EntityId="{Binding EntityId}"
+                                                                       IconSize="22" />
+                                            <TextBlock Grid.Column="1"
+                                                       Classes="PlaybackRowValue PlaybackNumericCell"
+                                                       Text="{Binding DamagePerSecondText}" />
+                                            <TextBlock Grid.Column="2"
+                                                       Classes="PlaybackRowSubtle PlaybackNumericCell"
+                                                       Text="{Binding DamageText}" />
+                                            <controls:PlaybackTimelineStripView Grid.Row="1"
+                                                                                Grid.ColumnSpan="3"
+                                                                                Classes="PlaybackTimelineStrip PlaybackTimelineBackgroundStrip"
+                                                                                Bands="{Binding Timeline.Bands}"
+                                                                                Viewport="{Binding $parent[Window].DataContext.TimelineViewport}"
+                                                                                PositionMilliseconds="{Binding $parent[Window].DataContext.PositionMilliseconds}" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -304,7 +347,7 @@
             </Border>
 
             <GridSplitter Grid.Column="1"
-                          Background="{StaticResource AppBrush.Separator}"
+                          Classes="PlaybackSplitter"
                           ResizeDirection="Columns"
                           HorizontalAlignment="Stretch" />
 
@@ -316,29 +359,41 @@
                             <controls:CombatantDisplay Classes="PlaybackCombatantName"
                                                        EntityId="{Binding SelectedCombatantId}"
                                                        IconSize="28" />
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Classes="PlaybackMetricLabel"
-                                           Text="{markups:Translate Playback_Column_Damage}" />
-                                <TextBlock Classes="PlaybackMetricValue"
-                                           Text="{Binding SelectedCombatantDamageText}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Classes="PlaybackKpiAccent PlaybackKpiDamage" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Classes="PlaybackMetricLabel"
+                                               Text="{markups:Translate Playback_Column_Damage}" />
+                                    <TextBlock Classes="PlaybackMetricValue"
+                                               Text="{Binding SelectedCombatantDamageText}" />
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                <TextBlock Classes="PlaybackMetricLabel"
-                                           Text="{markups:Translate Metric_Dps}" />
-                                <TextBlock Classes="PlaybackMetricValue"
-                                           Text="{Binding SelectedCombatantDpsText}" />
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Classes="PlaybackKpiAccent PlaybackKpiDps" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Classes="PlaybackMetricLabel"
+                                               Text="{markups:Translate Metric_Dps}" />
+                                    <TextBlock Classes="PlaybackMetricValue"
+                                               Text="{Binding SelectedCombatantDpsText}" />
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel Grid.Column="3" VerticalAlignment="Center">
-                                <TextBlock Classes="PlaybackMetricLabel"
-                                           Text="{markups:Translate Playback_Column_Healing}" />
-                                <TextBlock Classes="PlaybackMetricValue"
-                                           Text="{Binding SelectedCombatantHealingText}" />
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Classes="PlaybackKpiAccent PlaybackKpiHealing" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Classes="PlaybackMetricLabel"
+                                               Text="{markups:Translate Playback_Column_Healing}" />
+                                    <TextBlock Classes="PlaybackMetricValue"
+                                               Text="{Binding SelectedCombatantHealingText}" />
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel Grid.Column="4" VerticalAlignment="Center">
-                                <TextBlock Classes="PlaybackMetricLabel"
-                                           Text="{markups:Translate Playback_Column_RemainingHp}" />
-                                <TextBlock Classes="PlaybackMetricValue"
-                                           Text="{Binding SelectedCombatantHpText}" />
+                            <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Classes="PlaybackKpiAccent PlaybackKpiHp" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Classes="PlaybackMetricLabel"
+                                               Text="{markups:Translate Playback_Column_RemainingHp}" />
+                                    <TextBlock Classes="PlaybackMetricValue"
+                                               Text="{Binding SelectedCombatantHpText}" />
+                                </StackPanel>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -418,7 +473,7 @@
                     </Grid>
 
                     <GridSplitter Grid.Row="3"
-                                  Classes="PlaybackHorizontalSplitter"
+                                  Classes="PlaybackSplitter"
                                   ResizeDirection="Rows"
                                   VerticalAlignment="Stretch" />
 

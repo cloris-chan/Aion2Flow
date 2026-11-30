@@ -7,41 +7,99 @@
              x:Class="Cloris.Aion2Flow.Views.CombatantDetailsView"
              x:DataType="vm:CombatantDetailsFlyoutViewModel">
     <Grid RowDefinitions="Auto,*"
-          RowSpacing="14"
+          RowSpacing="10"
           MinHeight="0"
           controls:DisplayContextProvider.DisplayContext="{Binding DisplayContext}">
-        <Grid Grid.Row="0"
-              ColumnDefinitions="*,Auto"
-              ColumnSpacing="16"
-              Margin="10,10,10,0">
-            <controls:CombatantDisplay Grid.Column="0"
-                                        Classes="DetailHeaderName"
-                                        EntityId="{Binding SelectedCombatantId}"
-                                        VerticalAlignment="Center" />
+        <Border Grid.Row="0"
+                Classes="DetailHeaderContainer">
+            <StackPanel Orientation="Vertical" Spacing="0">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="16"
+                      Margin="14,12,14,10">
+                    <controls:CombatantDisplay Grid.Column="0"
+                                                Classes="DetailHeaderName"
+                                                EntityId="{Binding SelectedCombatantId}"
+                                                IconSize="32"
+                                                IconSpacing="8"
+                                                VerticalAlignment="Center" />
 
-            <StackPanel Grid.Column="1"
-                        Classes="DetailDirectionTabs"
-                        Orientation="Horizontal"
-                        Spacing="2">
-                <ToggleButton Classes="DetailDirectionTab"
-                              IsChecked="{Binding IsOutgoingSelected, Mode=TwoWay}"
-                              Content="{markups:Translate Direction_Outgoing}" />
-                <ToggleButton Classes="DetailDirectionTab"
-                              IsChecked="{Binding IsIncomingSelected, Mode=TwoWay}"
-                              Content="{markups:Translate Direction_Incoming}" />
+                    <Border Grid.Column="1"
+                            Classes="DetailDirectionTrack"
+                            VerticalAlignment="Center">
+                        <StackPanel Classes="DetailDirectionTabs"
+                                    Orientation="Horizontal"
+                                    Spacing="2">
+                            <ToggleButton Classes="DetailDirectionTab"
+                                          IsChecked="{Binding IsOutgoingSelected, Mode=TwoWay}"
+                                          Click="DirectionTabClicked"
+                                          Content="{markups:Translate Direction_Outgoing}" />
+                            <ToggleButton Classes="DetailDirectionTab"
+                                          IsChecked="{Binding IsIncomingSelected, Mode=TwoWay}"
+                                          Click="DirectionTabClicked"
+                                          Content="{markups:Translate Direction_Incoming}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Classes="DetailJumpStrip">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="JumpToDamageButton"
+                                Classes="AppButton DetailJumpPill"
+                                Tag="DamageDetail"
+                                Click="JumpToSection">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Classes="DetailJumpDot DetailJumpDotDamage" />
+                                <TextBlock Text="{markups:Translate Category_Damage}" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="JumpToHealingButton"
+                                Classes="AppButton DetailJumpPill"
+                                Tag="HealingDetail"
+                                Click="JumpToSection">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Classes="DetailJumpDot DetailJumpDotHealing" />
+                                <TextBlock Text="{markups:Translate Category_Healing}" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="JumpToShieldButton"
+                                Classes="AppButton DetailJumpPill"
+                                Tag="ShieldDetail"
+                                Click="JumpToSection">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Classes="DetailJumpDot DetailJumpDotShield" />
+                                <TextBlock Text="{markups:Translate Category_Shield}" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="JumpToResourceButton"
+                                Classes="AppButton DetailJumpPill"
+                                Tag="ResourceDetail"
+                                Click="JumpToSection">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Classes="DetailJumpDot DetailJumpDotResource" />
+                                <TextBlock Text="{markups:Translate Category_Resource}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
             </StackPanel>
-        </Grid>
+        </Border>
 
-        <ScrollViewer Grid.Row="1"
+        <ScrollViewer x:Name="ContentScroller"
+                      Grid.Row="1"
                       Classes="DetailContentScroller AppScrollViewer"
+                      Padding="12,2,12,12"
                       MinHeight="0"
                       VerticalScrollBarVisibility="Auto">
-            <Grid>
+            <Grid x:Name="DirectionContentHost">
                 <Border IsVisible="{Binding IsOutgoingSelected}">
-                    <views:CombatDirectionDetailView DataContext="{Binding OutgoingDetail}" EnableSkillSelection="False" />
+                    <views:CombatDirectionDetailView x:Name="OutgoingDetailView"
+                                                     DataContext="{Binding OutgoingDetail}"
+                                                     EnableSkillSelection="False" />
                 </Border>
                 <Border IsVisible="{Binding IsIncomingSelected}">
-                    <views:CombatDirectionDetailView DataContext="{Binding IncomingDetail}" EnableSkillSelection="False" />
+                    <views:CombatDirectionDetailView x:Name="IncomingDetailView"
+                                                     DataContext="{Binding IncomingDetail}"
+                                                     EnableSkillSelection="False" />
                 </Border>
             </Grid>
         </ScrollViewer>

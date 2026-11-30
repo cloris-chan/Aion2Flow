@@ -5,15 +5,18 @@
              xmlns:vm="clr-namespace:Cloris.Aion2Flow.ViewModels"
              x:Class="Cloris.Aion2Flow.Views.PlaybackEventWindowView"
              x:DataType="vm:ScenePlaybackViewModel">
-    <Grid RowDefinitions="36,26,*" MinHeight="0">
+    <Grid RowDefinitions="36,28,*" MinHeight="0">
         <Border Classes="PlaybackEventScopeBar">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
-                <TextBlock Classes="PlaybackPanelTitle"
-                           Text="{markups:Translate Playback_EventWindow}" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Border Classes="PlaybackSectionAccent" />
+                    <TextBlock Classes="PlaybackPanelTitle"
+                               Text="{markups:Translate Playback_EventWindow}" />
+                </StackPanel>
 
                 <StackPanel Grid.Column="1"
                             Orientation="Horizontal"
-                            Spacing="2"
+                            Spacing="3"
                             VerticalAlignment="Center">
                     <Button Classes="AppButton PlaybackBreadcrumbButton"
                             Classes.PlaybackSelected="{Binding IsEventScopeAll}"
@@ -58,7 +61,7 @@
               Classes="PlaybackTableHeader"
               ColumnDefinitions="80,86,*,*,*,90"
               ColumnSpacing="10"
-              Margin="10,0,30,0">
+              Margin="12,0,30,0">
             <TextBlock Classes="PlaybackHeaderCell"
                        Text="{markups:Translate Playback_Column_Time}" />
             <TextBlock Grid.Column="1"
@@ -93,7 +96,7 @@
                             Tapped="EventRowTapped">
                         <Grid ColumnDefinitions="80,86,*,*,*,90"
                               ColumnSpacing="10"
-                              Margin="10,0">
+                              Margin="12,0">
                             <TextBlock Classes="PlaybackEventTime" Text="{Binding TimeText}" />
                             <TextBlock Grid.Column="1" Classes="PlaybackEventTrack" Text="{Binding TrackText}" />
                             <TextBlock Grid.Column="2" Classes="PlaybackEventText" Text="{Binding SourceText}" />

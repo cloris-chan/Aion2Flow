@@ -14,9 +14,9 @@
     <views:CombatSkillDetailView.Styles>
     </views:CombatSkillDetailView.Styles>
 
-        <Border Classes="DetailSummaryCard">
+        <Border Classes="DetailSummaryCard DetailDamageSection">
             <StackPanel Orientation="Vertical"
-                        Spacing="12">
+                        Spacing="10">
                 <Border Classes="DetailSummaryPanel">
                     <StackPanel Orientation="Vertical"
                                 Spacing="0">
@@ -97,7 +97,8 @@
                                                     </Grid>
 
                                                     <ScrollViewer Grid.Row="1"
-                                                                  Classes="CounterpartItemsScroller"
+                                                                  Classes="CounterpartItemsScroller AppScrollViewer"
+                                                                  VerticalScrollBarVisibility="Auto"
                                                                   MaxHeight="260">
                                                         <ItemsControl ItemsSource="{Binding Counterparts}">
                                                             <ItemsControl.ItemTemplate>
@@ -630,7 +631,7 @@
                                     </DataTemplate>
                                 </controls:AnimatedItemsView.ItemTemplate>
                             </controls:AnimatedItemsView>
-                            <TextBlock Classes="OverlayMutedText"
+                            <TextBlock Classes="OverlayMutedText DetailTableEmptyState"
                                        Text="{markups:Translate Empty_Skills}"
                                        IsVisible="{Binding DamageSection.HasSkills, Converter={StaticResource InverseBooleanConverter}}" />
                         </StackPanel>

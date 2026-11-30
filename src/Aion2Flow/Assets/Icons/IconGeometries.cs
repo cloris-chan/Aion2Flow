@@ -30,6 +30,14 @@ internal sealed class IconGeometries : ResourceDictionary
         Add("chevron-up", Geometry("M18 15l-6-6-6 6"));
         Add("skip-back", Geometry("M19 20 9 12l10-8v16zM5 19V5"));
         Add("skip-forward", Geometry("M5 4l10 8-10 8V4zM19 5v14"));
+        Add("monitor", Geometry("M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 21h8M12 17v4"));
+        Add("bar-chart", Geometry("M4 20h16M7 16v-5M12 16V7M17 16V4"));
+        Add("sparkles", Geometry("M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"));
+        Add("keyboard", Geometry("M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"));
+        Add("download", Geometry("M12 3v12M7 10l5 5 5-5M4 19h16"));
+        Add("search", Geometry("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.8-3.8"));
+        Add("grip-vertical", Geometry("M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"));
+        Add("info", Geometry("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01"));
     }
 
     private static StreamGeometry Geometry(string data) => StreamGeometry.Parse(Bbox + data);

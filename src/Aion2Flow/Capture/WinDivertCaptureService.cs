@@ -551,8 +551,6 @@ public sealed class WinDivertCaptureService(ProcessPortDiscoveryService processP
                 out currentActiveAdmission);
         if (hasCurrentActiveAdmission)
         {
-            // Promotion may have completed after the transport snapshot was read.
-            // Refresh the generation so this packet is not rejected as stale.
             return currentActiveAdmission;
         }
 
@@ -688,7 +686,6 @@ public sealed class WinDivertCaptureService(ProcessPortDiscoveryService processP
             }
         }
 
-        // Queued packets still need the old admission and promotion buffers.
         if (_dispatcher is not null)
             await _dispatcher.StopAsync(drainPending).ConfigureAwait(false);
         _protocolRttEstimator.Clear();

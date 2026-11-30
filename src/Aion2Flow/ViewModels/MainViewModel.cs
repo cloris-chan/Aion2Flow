@@ -28,10 +28,10 @@ public sealed partial class MainViewModel : FrameBatchedObservableObject, IAsync
     private static readonly BossDamageContribution[] EmptyBossDamageContributions = [];
     private static readonly IBrush BossRemainingHpBrush = new ImmutableSolidColorBrush(Color.FromArgb(0xF0, 0xDF, 0x21, 0x4A));
 
-    private const string IndicatorIdleColor = "#6F7A8A";
-    private const string IndicatorOkColor = "#6FD38A";
-    private const string IndicatorWarnColor = "#F3C969";
-    private const string IndicatorErrorColor = "#F07C82";
+    private const string IndicatorIdleColor = "#637487";
+    private const string IndicatorOkColor = "#5CE092";
+    private const string IndicatorWarnColor = "#F2C55C";
+    private const string IndicatorErrorColor = "#F06A76";
     private const int GoodLatencyUpperBoundMilliseconds = 100;
     private const int WarningLatencyUpperBoundMilliseconds = 200;
     private const double BarColorMinSaturation = 0.52d;

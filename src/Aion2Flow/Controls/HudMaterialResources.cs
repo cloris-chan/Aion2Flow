@@ -107,7 +107,6 @@ internal sealed record CooldownSkillMaterialTextureData(
 internal sealed class BossFocusMaterialSkiaTextures
 {
     [ThreadStatic]
-    // Native texture resources stay on the compositor thread for its process lifetime.
     private static BossFocusMaterialSkiaTextures? s_current;
 
     private readonly SKImage _fineTrailImage;
@@ -150,7 +149,6 @@ internal sealed class QuestFlowMaterialSkiaTextures
     internal const int MaxAnisotropy = 8;
 
     [ThreadStatic]
-    // Native texture resources stay on the compositor thread for its process lifetime.
     private static QuestFlowMaterialSkiaTextures? s_current;
 
     private readonly SKImage _trailImage;
@@ -208,7 +206,6 @@ internal sealed class QuestSelectionParticleSkiaTextures
     internal const int MaxAnisotropy = 8;
 
     [ThreadStatic]
-    // Native texture resources stay on the compositor thread for its process lifetime.
     private static QuestSelectionParticleSkiaTextures? s_current;
 
     private readonly SKImage _particleImage;
@@ -257,7 +254,6 @@ internal sealed class QuestSelectionParticleSkiaTextures
 internal sealed class QuestCompletionEdgeSkiaTextures
 {
     [ThreadStatic]
-    // Native texture resources stay on the compositor thread for its process lifetime.
     private static QuestCompletionEdgeSkiaTextures? s_current;
 
     private readonly SKImage _flareImage;
@@ -352,7 +348,6 @@ internal sealed class CooldownSkillMaterialSkiaTextures
 
 internal sealed class HudShaderInstance : IDisposable
 {
-    // SKRuntimeShaderBuilder owns its effect; this instance deliberately borrows a thread-cached effect.
     private readonly SKRuntimeEffect _effect;
 
     internal HudShaderInstance(SKRuntimeEffect effect)

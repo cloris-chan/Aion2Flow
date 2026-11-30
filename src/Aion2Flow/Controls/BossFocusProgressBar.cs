@@ -704,7 +704,6 @@ internal sealed class BossFocusProgressBarSkiaProgram
         """;
 
     [ThreadStatic]
-    // Native shader resources stay on the compositor thread that created them.
     private static BossFocusProgressBarSkiaProgram? s_current;
 
     private readonly SKRuntimeEffect _effect;

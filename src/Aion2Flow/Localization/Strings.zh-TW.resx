@@ -13,13 +13,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
 
-  <!-- Action -->
     <data name="Action_BattleReset" xml:space="preserve"><value>重置戰鬥</value></data>
   <data name="Action_Live" xml:space="preserve"><value>即時</value></data>
   <data name="Action_SelectAll" xml:space="preserve"><value>全選</value></data>
   <data name="Action_Close" xml:space="preserve"><value>關閉</value></data>
 
-  <!-- Settings -->
   <data name="Settings_Title" xml:space="preserve"><value>設定</value></data>
   <data name="Settings_Category_Display" xml:space="preserve"><value>浮窗與顯示</value></data>
   <data name="Settings_Category_Combat" xml:space="preserve"><value>戰鬥統計</value></data>
@@ -63,6 +61,7 @@
   <data name="Settings_SkillMonitor_BuffSelectedFormat" xml:space="preserve"><value>增益顯示 {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_CooldownSelectedFormat" xml:space="preserve"><value>冷卻顯示 {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_Scale" xml:space="preserve"><value>監控窗口縮放</value></data>
+  <data name="Settings_SkillMonitor_SearchPlaceholder" xml:space="preserve"><value>搜尋技能…</value></data>
   <data name="Settings_VisibleRows" xml:space="preserve"><value>顯示行數</value></data>
   <data name="Settings_CombatantStatisticsScope" xml:space="preserve"><value>統計範圍</value></data>
   <data name="Settings_CombatantStatisticsScope_Self" xml:space="preserve"><value>自己</value></data>
@@ -99,7 +98,6 @@
   <data name="Settings_Update_Failed" xml:space="preserve"><value>更新失敗</value></data>
   <data name="Settings_Update_CurrentVersionFormat" xml:space="preserve"><value>v{0}</value></data>
 
-  <!-- Status -->
   <data name="Status_Ready" xml:space="preserve"><value>就緒</value></data>
   <data name="Status_DriverReady" xml:space="preserve"><value>WinDivert 已啟用</value></data>
   <data name="Status_DriverIdle" xml:space="preserve"><value>WinDivert 未啟用</value></data>
@@ -111,18 +109,15 @@
   <data name="Status_LatencyMeasured" xml:space="preserve"><value>遊戲往返延遲</value></data>
   <data name="Status_LatencyUnavailable" xml:space="preserve"><value>尚未取得延遲樣本</value></data>
 
-  <!-- Direction -->
   <data name="Direction_Outgoing" xml:space="preserve"><value>造成</value></data>
   <data name="Direction_Incoming" xml:space="preserve"><value>承受</value></data>
   <data name="Direction_Targets" xml:space="preserve"><value>目標</value></data>
   <data name="Direction_Sources" xml:space="preserve"><value>來源</value></data>
 
-  <!-- Combat category -->
   <data name="Category_Damage" xml:space="preserve"><value>傷害</value></data>
   <data name="Category_Healing" xml:space="preserve"><value>治療</value></data>
   <data name="Category_Shield" xml:space="preserve"><value>屏障</value></data>
 
-  <!-- Empty-state placeholders -->
   <data name="Empty_History" xml:space="preserve"><value>沒有歸檔戰鬥</value></data>
   <data name="Empty_Combatants" xml:space="preserve"><value>暫無戰鬥數據</value></data>
   <data name="Empty_Skills" xml:space="preserve"><value>沒有技能資料</value></data>
@@ -138,7 +133,6 @@
   <data name="CharacterClass_Chanter" xml:space="preserve"><value>護法星</value></data>
   <data name="CharacterClass_Brawler" xml:space="preserve"><value>拳星</value></data>
 
-  <!-- Aggregate metrics -->
   <data name="Metric_Total" xml:space="preserve"><value>總量</value></data>
   <data name="Metric_Dps" xml:space="preserve"><value>DPS</value></data>
   <data name="Metric_Hps" xml:space="preserve"><value>HPS</value></data>
@@ -153,7 +147,6 @@
   <data name="Metric_HealingHits" xml:space="preserve"><value>治療次數</value></data>
   <data name="Metric_ShieldHits" xml:space="preserve"><value>屏障次數</value></data>
 
-  <!-- Short metric names -->
   <data name="MetricShort_Damage" xml:space="preserve"><value>傷害</value></data>
   <data name="MetricShort_Heal" xml:space="preserve"><value>治療</value></data>
   <data name="MetricShort_Hot" xml:space="preserve"><value>持續治療</value></data>
@@ -162,7 +155,6 @@
   <data name="MetricShort_PeriodicDamage" xml:space="preserve"><value>持續傷害</value></data>
   <data name="MetricShort_PeriodicHits" xml:space="preserve"><value>持續次數</value></data>
 
-  <!-- Combat stats -->
   <data name="Stat_Critical" xml:space="preserve"><value>暴擊</value></data>
   <data name="Stat_Perfect" xml:space="preserve"><value>完美</value></data>
   <data name="Stat_Smite" xml:space="preserve"><value>強擊</value></data>
@@ -178,7 +170,6 @@
   <data name="Stat_Evade" xml:space="preserve"><value>迴避</value></data>
   <data name="Stat_Invincible" xml:space="preserve"><value>無敵</value></data>
 
-  <!-- UI-specific column headers -->
   <data name="Column_History" xml:space="preserve"><value>歷史</value></data>
   <data name="Column_Skill" xml:space="preserve"><value>技能</value></data>
   <data name="Column_Direct" xml:space="preserve"><value>直擊</value></data>

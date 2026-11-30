@@ -4,38 +4,42 @@
         xmlns:views="clr-namespace:Cloris.Aion2Flow.Views"
         xmlns:media="clr-namespace:Avalonia.Media;assembly=Avalonia.Base">
     <Styles.Resources>
-        <SolidColorBrush x:Key="OverlayBrush.Surface">#26131B25</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.SurfaceSoft">#1C0E141B</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.Highlight">#2F6FA3C7</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.HighlightStrong">#5E8CBDE4</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.Border">#476B859A</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.BorderStrong">#77A6C4DD</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.EmptyStateText">#D7E4EF</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.RowMetricText">#DEE8F0</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.MainHudBackdrop" Color="{StaticResource AppColor.Canvas}" Opacity="0.66" />
-        <SolidColorBrush x:Key="OverlayBrush.MainHudContentBackdrop" Color="{StaticResource AppColor.Canvas}" Opacity="0.47" />
-        <SolidColorBrush x:Key="OverlayBrush.MainHudPanelHover">#24192225</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.MainHudPanelSelected">#321A2528</SolidColorBrush>
-        <LinearGradientBrush x:Key="OverlayBrush.MainHudFooterSeparator"
-                             StartPoint="0%,50%"
-                             EndPoint="100%,50%">
-            <GradientStop Color="#00A6C4DD" Offset="0" />
-            <GradientStop Color="#58A6C4DD" Offset="0.16" />
-            <GradientStop Color="#58A6C4DD" Offset="0.84" />
-            <GradientStop Color="#00A6C4DD" Offset="1" />
+        <SolidColorBrush x:Key="OverlayBrush.EmptyStateText">#B8CCE0</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.RowMetricText">#DCE7F2</SolidColorBrush>
+
+        <LinearGradientBrush x:Key="OverlayBrush.MainHudHeaderBackdrop" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#CC0D1520" Offset="0" />
+            <GradientStop Color="#B6080D14" Offset="1" />
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailBackdrop">#9E060A0D</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailSurface">#52060A0D</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailSurfaceStrong">#6A070B0E</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailCard">#72070B0F</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanel">#5405080B</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanelSoft">#3205080B</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanelHover">#4A0A151D</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailHudLine">#4A7D9AAE</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailHudLineSoft">#38FFFFFF</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailSeparator">#30FFFFFF</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.DetailDamageShareFill">#C20B5F59</SolidColorBrush>
-        <SolidColorBrush x:Key="OverlayBrush.MenuBackdrop" Color="{StaticResource AppColor.Canvas}" Opacity="0.94" />
+        <LinearGradientBrush x:Key="OverlayBrush.MainHudContentBackdrop" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#9E080D14" Offset="0" />
+            <GradientStop Color="#AE060A10" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="OverlayBrush.MainHudRowRest">#160B121B</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.MainHudPanelHover">#3A192A38</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.MainHudPanelSelected">#42162A34</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.RowBarTrack">#5205080D</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.TelemetryCapsule">#66060A10</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.TelemetryCapsuleBorder">#2A3E52</SolidColorBrush>
+
+        <LinearGradientBrush x:Key="OverlayBrush.MainHudFooterSeparator" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#00DFC285" Offset="0" />
+            <GradientStop Color="#58DFC285" Offset="0.16" />
+            <GradientStop Color="#88F6E5BE" Offset="0.5" />
+            <GradientStop Color="#58DFC285" Offset="0.84" />
+            <GradientStop Color="#00DFC285" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="OverlayBrush.DetailBackdrop">#F0090F17</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanel">#780D1520</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanelSoft">#4C0A111A</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailHudPanelHover">#64172736</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailHudLine">#38546E</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailHudLineSoft">#24FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailSeparator">#1F3142</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.DetailDamageShareFill">#52E03452</SolidColorBrush>
+        <SolidColorBrush x:Key="OverlayBrush.MenuBackdrop">#F50A1018</SolidColorBrush>
     </Styles.Resources>
 
     <Style Selector="Window.OverlayWindow">
@@ -47,20 +51,45 @@
         <Setter Property="ClipToBounds" Value="True" />
     </Style>
 
+    <Style Selector="controls|HudFrameOverlay.MainHudFrame">
+        <Setter Property="CornerBrush" Value="#78DFC285" />
+        <Setter Property="TopAccentBrush" Value="{StaticResource AppBrush.GoldRuleGradient}" />
+        <Setter Property="CornerLength" Value="7" />
+        <Setter Property="StrokeThickness" Value="1.25" />
+    </Style>
+
+    <Style Selector="controls|HudFrameOverlay.DetailFlyoutFrame">
+        <Setter Property="CornerBrush" Value="#88DFC285" />
+        <Setter Property="TopAccentBrush" Value="{StaticResource AppBrush.GoldRuleGradient}" />
+        <Setter Property="CornerLength" Value="10" />
+        <Setter Property="StrokeThickness" Value="1.25" />
+    </Style>
+
     <Style Selector="Border.MainHudHeader">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="MinHeight" Value="32" />
     </Style>
 
     <Style Selector="Border.MainHudHeaderBackdrop">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudBackdrop}" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudHeaderBackdrop}" />
         <Setter Property="Opacity" Value="1" />
         <Setter Property="Transitions">
             <Transitions>
                 <DoubleTransition Property="Opacity" Duration="0:0:0.10" />
             </Transitions>
         </Setter>
+    </Style>
+
+    <Style Selector="Border.MainHudHeaderRule">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="#2A4DD4F0" />
+    </Style>
+
+    <Style Selector="Grid.MainHudShell.archived Border.MainHudHeaderRule">
+        <Setter Property="Background" Value="#96DFC285" />
     </Style>
 
     <Style Selector="Border.MainHudContentBackdrop">
@@ -106,7 +135,7 @@
     <Style Selector="Border.MainHudFooter">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="MinHeight" Value="30" />
     </Style>
 
     <Style Selector="Border.MainHudFooterSeparator">
@@ -121,6 +150,7 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Focusable" Value="False" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style Selector="TextBlock">
@@ -149,6 +179,14 @@
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
     </Style>
 
+    <Style Selector="Border.OverlayEmptyStatePanel">
+        <Setter Property="Padding" Value="12,16" />
+    </Style>
+
+    <Style Selector="Path.OverlayEmptyStateIcon">
+        <Setter Property="Stroke" Value="#784DD4F0" />
+    </Style>
+
     <Style Selector="TextBlock.OverlayEmptyStateText">
         <Setter Property="Foreground" Value="{StaticResource OverlayBrush.EmptyStateText}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
@@ -162,9 +200,14 @@
     </Style>
 
     <Style Selector="controls|MapDisplay.OverlayHeaderScene TextBlock#PART_Text">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Primary}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <Style Selector="Grid.MainHudShell.archived controls|MapDisplay.OverlayHeaderScene TextBlock#PART_Text">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="ItemsControl.BossFocusList">
@@ -189,19 +232,18 @@
     </Style>
 
     <Style Selector="Border.BossFocusCountBadge">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Padding" Value="2,0" />
+        <Setter Property="Background" Value="#80070B10" />
+        <Setter Property="BorderBrush" Value="#66DFC285" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="Padding" Value="4,1" />
         <Setter Property="MinWidth" Value="0" />
     </Style>
 
     <Style Selector="TextBlock.BossFocusCountText">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Micro}" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Opacity" Value="0.88" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="TextAlignment" Value="Center" />
@@ -216,33 +258,31 @@
     </Style>
 
     <Style Selector="TextBlock.BossFocusHpMuted">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Opacity" Value="0.88" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
 
     <Style Selector="controls|NumericBlock.BossFocusHpMuted">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Opacity" Value="0.88" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
 
     <Style Selector="controls|BossFocusProgressBar.BossFocusHpBar">
-        <Setter Property="Background" Value="#FF000000" />
-        <Setter Property="OuterShadowBrush" Value="#B8000000" />
-        <Setter Property="FrameBrush" Value="#D0957A47" />
-        <Setter Property="InnerShadowBrush" Value="#E0000000" />
+        <Setter Property="Background" Value="#F205080D" />
+        <Setter Property="OuterShadowBrush" Value="#C8000000" />
+        <Setter Property="FrameBrush" Value="#DFB99554" />
+        <Setter Property="InnerShadowBrush" Value="#E6000000" />
         <Setter Property="ChamferWidth" Value="8" />
         <Setter Property="FrameThickness" Value="2" />
         <Setter Property="FlowSpeed" Value="0.9" />
         <Setter Property="FlowStrength" Value="1" />
-        <Setter Property="Height" Value="26" />
+        <Setter Property="Height" Value="28" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
@@ -259,9 +299,10 @@
 
     <Style Selector="Border.TitleBarDragRegion">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Padding" Value="6,0,5,0" />
-        <Setter Property="MinHeight" Value="29" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="MinHeight" Value="30" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Cursor" Value="SizeAll" />
     </Style>
 
     <Style Selector="StackPanel.TitleBarActions">
@@ -269,13 +310,17 @@
     </Style>
 
     <Style Selector="Button.WindowBtn">
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="3" />
         <Setter Property="Width" Value="24" />
         <Setter Property="Height" Value="24" />
-        <Setter Property="Opacity" Value="0.65" />
+        <Setter Property="Opacity" Value="0.78" />
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                <BrushTransition Property="Background" Duration="0:0:0.14" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
             </Transitions>
         </Setter>
     </Style>
@@ -283,39 +328,46 @@
     <Style Selector="Window.OverlayWindow Path.Glyph">
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Stroke" Duration="0:0:0.18" />
+                <BrushTransition Property="Stroke" Duration="0:0:0.16" />
             </Transitions>
         </Setter>
     </Style>
 
     <Style Selector="Button.WindowBtn Path.Glyph">
         <Setter Property="Stroke" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="Width" Value="14" />
-        <Setter Property="Height" Value="14" />
+        <Setter Property="Width" Value="13" />
+        <Setter Property="Height" Value="13" />
         <Setter Property="RenderTransformOrigin" Value="50%,50%" />
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Stroke" Duration="0:0:0.18" />
-                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" />
+                <BrushTransition Property="Stroke" Duration="0:0:0.16" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" />
             </Transitions>
         </Setter>
     </Style>
 
     <Style Selector="Button.WindowBtn:pointerover">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudPanelHover}" />
+        <Setter Property="BorderBrush" Value="#55DFC285" />
         <Setter Property="Opacity" Value="1" />
     </Style>
 
     <Style Selector="Button.WindowBtn:pointerover Path.Glyph">
-        <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+    </Style>
+
+    <Style Selector="Button.WindowBtn.active">
+        <Setter Property="Background" Value="{StaticResource AppBrush.AccentSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+        <Setter Property="Opacity" Value="1" />
     </Style>
 
     <Style Selector="Button.WindowBtn.active Path.Glyph">
-        <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="Button.WindowBtn:disabled">
-        <Setter Property="Opacity" Value="0.35" />
+        <Setter Property="Opacity" Value="0.32" />
     </Style>
 
     <Style Selector="Button.WindowBtn:disabled Path.Glyph">
@@ -327,7 +379,7 @@
     </Style>
 
     <Style Selector="Button.MinBtn:pointerover Path.Glyph">
-        <Setter Property="RenderTransform" Value="translateY(4px) scale(1.08)" />
+        <Setter Property="RenderTransform" Value="translateY(3.5px) scale(1.06)" />
     </Style>
 
     <Style Selector="Button.RefreshBtn:pointerover Path.Glyph">
@@ -335,7 +387,8 @@
     </Style>
 
     <Style Selector="Button.CloseBtn:pointerover">
-        <Setter Property="Background" Value="#66F07C82" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.DangerSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.DangerBorder}" />
     </Style>
 
     <Style Selector="Button.CloseBtn:pointerover Path.Glyph">
@@ -348,19 +401,40 @@
     </Style>
 
     <Style Selector="Button.BottomBarButton">
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#00DFC285" />
+        <Setter Property="CornerRadius" Value="3" />
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="4,0" />
-        <Setter Property="MinWidth" Value="26" />
-        <Setter Property="MinHeight" Value="26" />
-        <Setter Property="Opacity" Value="0.72" />
+        <Setter Property="MinWidth" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Opacity" Value="0.82" />
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                <BrushTransition Property="Background" Duration="0:0:0.14" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
             </Transitions>
         </Setter>
+    </Style>
+
+    <Style Selector="Button.SettingsBtn Path.Glyph">
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Stroke" Duration="0:0:0.16" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.SettingsBtn:pointerover Path.Glyph">
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="RenderTransform" Value="rotate(45deg)" />
     </Style>
 
     <Style Selector="Button.BottomBarButton:disabled Path.Glyph">
@@ -368,7 +442,8 @@
     </Style>
 
     <Style Selector="Button.BottomBarButton:pointerover">
-        <Setter Property="Background" Value="#16FFFFFF" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudPanelHover}" />
+        <Setter Property="BorderBrush" Value="#55DFC285" />
         <Setter Property="Opacity" Value="1" />
     </Style>
 
@@ -376,24 +451,97 @@
         <Setter Property="Background" Value="#24FFFFFF" />
     </Style>
 
+    <Style Selector="Button.OverlayPinButton">
+        <Setter Property="Width" Value="26" />
+        <Setter Property="Height" Value="26" />
+    </Style>
+
     <Style Selector="Button.OverlayPinButton Path.Glyph">
         <Setter Property="Stroke" Value="{StaticResource AppBrush.TextSubtle}" />
     </Style>
 
+    <Style Selector="Button.OverlayPinButton.click-through">
+        <Setter Property="Background" Value="#284DD4F0" />
+        <Setter Property="BorderBrush" Value="#704DD4F0" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+
     <Style Selector="Button.OverlayPinButton.click-through Path.Glyph">
-        <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.AetherStrong}" />
+    </Style>
+
+    <Style Selector="Button.OverlayPinButton.hidden">
+        <Setter Property="Background" Value="#EB0A1018" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+        <Setter Property="Opacity" Value="1" />
     </Style>
 
     <Style Selector="Button.OverlayPinButton.hidden Path.Glyph">
         <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
+    <Style Selector="Border.BottomBarTelemetryCapsule">
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.TelemetryCapsule}" />
+        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.TelemetryCapsuleBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="6,2" />
+    </Style>
+
+    <Style Selector="Border.BottomBarCapsuleDivider">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Height" Value="10" />
+        <Setter Property="Background" Value="#2C4258" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Border.BottomBarStatusIndicator">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Opacity" Value="0.92" />
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="RenderTransform" Value="rotate(45deg)" />
+    </Style>
+
+    <Style Selector="Path.BottomBarSignalGlyph">
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style Selector="TextBlock.BottomBarText">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="controls|NumericBlock.BottomBarMetric">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="controls|DurationBlock.BottomBarMetric controls|NumericBlock">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="controls|NumericBlock.BottomBarTotalDps">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
     <Style Selector="Button.FlyoutInlineButton">
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="Background" Value="#4014202D" />
+        <Setter Property="CornerRadius" Value="3" />
         <Setter Property="Padding" Value="2" />
-        <Setter Property="Margin" Value="6,0,0,0" />
-        <Setter Property="Width" Value="18" />
-        <Setter Property="Height" Value="18" />
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
@@ -404,24 +552,48 @@
     </Style>
 
     <Style Selector="Button.FlyoutInlineButton:pointerover">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelHover}" />
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.AccentSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="Button.FlyoutInlineButton:pointerover Path.Glyph">
-        <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+    </Style>
+
+    <Style Selector="TextBlock.HistoryItemTitle">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="TextBlock.HistoryItemMeta">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextSubtle}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Border.HistoryLiveBadge">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.Success}" />
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="RenderTransform" Value="rotate(45deg)" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="BorderThickness" Value="2,0,0,0" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="3" />
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Padding" Value="9,6" />
-        <Setter Property="MinHeight" Value="30" />
-        <Setter Property="Margin" Value="3,1" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Margin" Value="2,1" />
+        <Setter Property="Cursor" Value="Hand" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem /template/ ContentPresenter#PART_IconPresenter">
@@ -440,24 +612,35 @@
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem:pointerover">
-        <Setter Property="Background" Value="#28FFFFFF" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem:pressed">
-        <Setter Property="Background" Value="#30202020" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
+    </Style>
+
+    <Style Selector="MenuItem.FlyoutMenuItem.selected">
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+    </Style>
+
+    <Style Selector="MenuItem.FlyoutMenuItem.selected TextBlock.HistoryItemTitle">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItemPlaceholder:disabled">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextSubtle}" />
         <Setter Property="Opacity" Value="1" />
+        <Setter Property="Cursor" Value="Arrow" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem /template/ Popup#PART_Popup > Border">
-        <Setter Property="Background" Value="#E40C1116" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.Border}" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.MenuBackdrop}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="16" />
-        <Setter Property="Padding" Value="5" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="4" />
         <Setter Property="MinHeight" Value="0" />
     </Style>
 
@@ -466,18 +649,18 @@
     </Style>
 
     <Style Selector="MenuItem.FlyoutMenuItem:open /template/ Path#PART_ChevronPath">
-        <Setter Property="Fill" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Fill" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutPanelRow">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailSeparator}" />
-        <Setter Property="BorderThickness" Value="2,0,0,1" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="2,0,0,0" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Margin" Value="2,1" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="9,6" />
     </Style>
 
     <Style Selector="MenuItem.FlyoutPanelRow /template/ ContentPresenter#PART_HeaderPresenter">
@@ -487,52 +670,15 @@
 
     <Style Selector="MenuFlyoutPresenter.EncounterHistoryMenuFlyout">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.MenuBackdrop}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="MinWidth" Value="244" />
-        <Setter Property="MaxHeight" Value="280" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="MinWidth" Value="276" />
+        <Setter Property="MaxHeight" Value="320" />
         <Setter Property="ClipToBounds" Value="True" />
-    </Style>
-
-    <Style Selector="Border.BottomBarStatusIndicator">
-        <Setter Property="Width" Value="5" />
-        <Setter Property="Height" Value="5" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Opacity" Value="0.72" />
-        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
-        <Setter Property="RenderTransform" Value="rotate(45deg)" />
-    </Style>
-
-    <Style Selector="Path.BottomBarSignalGlyph">
-        <Setter Property="Margin" Value="0,0,1,0" />
-    </Style>
-
-    <Style Selector="TextBlock.BottomBarText">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
-    <Style Selector="controls|NumericBlock.BottomBarMetric">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
-
-    <Style Selector="controls|DurationBlock.BottomBarMetric controls|NumericBlock">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
-
-    <Style Selector="controls|NumericBlock.BottomBarTotalDps">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
     <Style Selector="controls|PcDisplay">
@@ -549,12 +695,12 @@
 
     <Style Selector="controls|AnimatedItemsViewItem Border.OverlayRowCard">
         <Setter Property="Padding" Value="0" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudRowRest}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="0" />
-
         <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="Cursor" Value="Hand" />
     </Style>
 
     <Style Selector="controls|QuestSelectionHighlight.CombatantRowSelection">
@@ -563,10 +709,18 @@
         <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
 
+    <Style Selector="Border.CombatantRowBarTrack">
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.RowBarTrack}" />
+        <Setter Property="Height" Value="4" />
+        <Setter Property="Margin" Value="43,0,10,4" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+
     <Style Selector="controls|SlantedProgressBar.CombatantRowBar">
         <Setter Property="SlantWidth" Value="7" />
         <Setter Property="Height" Value="4" />
-        <Setter Property="Margin" Value="40,0,12,4" />
+        <Setter Property="Margin" Value="43,0,10,4" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Bottom" />
     </Style>
@@ -605,7 +759,7 @@
     </Style>
 
     <Style Selector="controls|NumericBlock.CombatantBossShareValue">
-        <Setter Property="Foreground" Value="{StaticResource OverlayBrush.RowMetricText}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -615,11 +769,60 @@
 
     <Style Selector="Border.DetailFlyoutCard">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailBackdrop}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLine}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="4" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+
+    <Style Selector="Border.DetailHeaderContainer">
+        <Setter Property="Background" Value="{StaticResource AppBrush.HeaderGradient}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style Selector="Border.DetailJumpStrip">
+        <Setter Property="Background" Value="#48060A10" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorSubtle}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="14,6" />
+    </Style>
+
+    <Style Selector="Button.DetailJumpPill">
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Padding" Value="9,3" />
+        <Setter Property="Background" Value="#58101822" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Button.DetailJumpPill:pointerover">
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+    </Style>
+
+    <Style Selector="Border.DetailJumpDot">
+        <Setter Property="Width" Value="6" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="RenderTransform" Value="rotate(45deg)" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.DetailJumpDotDamage">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Damage}" />
+    </Style>
+    <Style Selector="Border.DetailJumpDotHealing">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Healing}" />
+    </Style>
+    <Style Selector="Border.DetailJumpDotShield">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Shield}" />
+    </Style>
+    <Style Selector="Border.DetailJumpDotResource">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Resource}" />
     </Style>
 
     <Style Selector="ScrollViewer.DetailContentScroller">
@@ -645,6 +848,14 @@
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
+    <Style Selector="Border.DetailDirectionTrack">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="2" />
+    </Style>
+
     <Style Selector="StackPanel.DetailDirectionTabs">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Right" />
@@ -653,13 +864,14 @@
     <Style Selector="ToggleButton.DetailDirectionTab">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="Padding" Value="12,4,12,5" />
+        <Setter Property="Padding" Value="14,5" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="MinWidth" Value="70" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="MinWidth" Value="78" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="TabChrome"
@@ -669,7 +881,7 @@
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}">
                     <Grid RowDefinitions="Auto,2"
-                          RowSpacing="3">
+                          RowSpacing="2">
                         <ContentPresenter Grid.Row="0"
                                           Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -680,8 +892,8 @@
                         <Border Grid.Row="1"
                                 Name="TabIndicator"
                                 Height="2"
-                                Margin="8,0"
-                                CornerRadius="0"
+                                Margin="6,0"
+                                CornerRadius="1"
                                 Background="Transparent"
                                 HorizontalAlignment="Stretch" />
                     </Grid>
@@ -691,8 +903,7 @@
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:pointerover /template/ Border#TabChrome">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelSoft}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLine}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:pointerover">
@@ -700,16 +911,16 @@
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:checked">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:checked /template/ Border#TabChrome">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanel}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.BorderStrong}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:checked /template/ Border#TabIndicator">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.BorderStrong}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
     <Style Selector="ToggleButton.DetailDirectionTab:disabled">
@@ -725,10 +936,10 @@
     </Style>
 
     <Style Selector="Border.DetailSummaryPanel">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="ClipToBounds" Value="True" />
@@ -737,12 +948,29 @@
 
     <Style Selector="Border.DetailSummaryBanner">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanel}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLine}" />
-        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="3,0,0,1" />
         <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Padding" Value="10,5" />
-        <Setter Property="MinHeight" Value="38" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="MinHeight" Value="42" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <Style Selector="Border.DetailDamageSection Border.DetailSummaryBanner">
+        <Setter Property="Background" Value="#24DF214A" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Damage}" />
+    </Style>
+    <Style Selector="Border.DetailHealingSection Border.DetailSummaryBanner">
+        <Setter Property="Background" Value="#2222B86A" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Healing}" />
+    </Style>
+    <Style Selector="Border.DetailShieldSection Border.DetailSummaryBanner">
+        <Setter Property="Background" Value="#22208EC4" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Shield}" />
+    </Style>
+    <Style Selector="Border.DetailResourceSection Border.DetailSummaryBanner">
+        <Setter Property="Background" Value="#227A4CE0" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Resource}" />
     </Style>
 
     <Style Selector="TextBlock.DetailBannerTitle">
@@ -750,13 +978,26 @@
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Primary}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="MinWidth" Value="72" />
+        <Setter Property="MinWidth" Value="76" />
         <Setter Property="TextWrapping" Value="NoWrap" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
+    <Style Selector="Border.DetailDamageSection TextBlock.DetailBannerTitle">
+        <Setter Property="Foreground" Value="#FFB3C0" />
+    </Style>
+    <Style Selector="Border.DetailHealingSection TextBlock.DetailBannerTitle">
+        <Setter Property="Foreground" Value="#A7F2C7" />
+    </Style>
+    <Style Selector="Border.DetailShieldSection TextBlock.DetailBannerTitle">
+        <Setter Property="Foreground" Value="#AEE4FF" />
+    </Style>
+    <Style Selector="Border.DetailResourceSection TextBlock.DetailBannerTitle">
+        <Setter Property="Foreground" Value="#D6BEFF" />
+    </Style>
+
     <Style Selector="Grid.DetailBannerMetrics">
-        <Setter Property="ColumnSpacing" Value="6" />
+        <Setter Property="ColumnSpacing" Value="8" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
@@ -770,15 +1011,12 @@
         <Setter Property="Margin" Value="0,0,6,6" />
     </Style>
 
-    <Style Selector="controls|MetricTile.DetailBannerMetric">
+    <Style Selector="controls|MetricTile.DetailBannerMetric, controls|DurationMetricTile.DetailBannerMetric">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
 
-    <Style Selector="controls|DurationMetricTile.DetailBannerMetric">
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-    </Style>
-
-    <Style Selector="controls|MetricTile.DetailBannerMetric Border.MetricCardSurface">
+    <Style Selector="controls|MetricTile.DetailBannerMetric Border.MetricCardSurface,
+                     controls|DurationMetricTile.DetailBannerMetric Border.MetricCardSurface">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -787,40 +1025,34 @@
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="controls|DurationMetricTile.DetailBannerMetric Border.MetricCardSurface">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="4,0" />
-        <Setter Property="MinWidth" Value="0" />
-        <Setter Property="Margin" Value="0" />
-    </Style>
-
-    <Style Selector="controls|MetricTile.DetailBannerMetric Border.MetricAccent">
-        <Setter Property="Width" Value="1" />
+    <Style Selector="controls|MetricTile.DetailBannerMetric Border.MetricAccent,
+                     controls|DurationMetricTile.DetailBannerMetric Border.MetricAccent">
+        <Setter Property="Width" Value="2" />
         <Setter Property="Height" Value="22" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Background" Value="#D8FFFFFF" />
+        <Setter Property="CornerRadius" Value="1" />
+        <Setter Property="Background" Value="#68FFFFFF" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Margin" Value="0,1,4,0" />
+        <Setter Property="Margin" Value="0,1,6,0" />
     </Style>
 
-    <Style Selector="controls|DurationMetricTile.DetailBannerMetric Border.MetricAccent">
-        <Setter Property="Width" Value="1" />
-        <Setter Property="Height" Value="22" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Background" Value="#D8FFFFFF" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Margin" Value="0,1,4,0" />
+    <Style Selector="Border.DetailDamageSection controls|MetricTile.DetailBannerMetric Border.MetricAccent,
+                     Border.DetailDamageSection controls|DurationMetricTile.DetailBannerMetric Border.MetricAccent">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Damage}" />
+    </Style>
+    <Style Selector="Border.DetailHealingSection controls|MetricTile.DetailBannerMetric Border.MetricAccent,
+                     Border.DetailHealingSection controls|DurationMetricTile.DetailBannerMetric Border.MetricAccent">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Healing}" />
+    </Style>
+    <Style Selector="Border.DetailShieldSection controls|MetricTile.DetailBannerMetric Border.MetricAccent,
+                     Border.DetailShieldSection controls|DurationMetricTile.DetailBannerMetric Border.MetricAccent">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Shield}" />
+    </Style>
+    <Style Selector="Border.DetailResourceSection controls|MetricTile.DetailBannerMetric Border.MetricAccent">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Resource}" />
     </Style>
 
-    <Style Selector="controls|MetricTile.DetailBannerMetric TextBlock.MetricLabel">
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
-        <Setter Property="TextWrapping" Value="NoWrap" />
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-
-    <Style Selector="controls|DurationMetricTile.DetailBannerMetric TextBlock.MetricLabel">
+    <Style Selector="controls|MetricTile.DetailBannerMetric TextBlock.MetricLabel,
+                     controls|DurationMetricTile.DetailBannerMetric TextBlock.MetricLabel">
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="TextWrapping" Value="NoWrap" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -850,12 +1082,13 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Padding" Value="12,1" />
         <Setter Property="MinHeight" Value="30" />
     </Style>
 
     <Style Selector="Border.DetailMetricRowBandLast">
         <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="12,1,12,4" />
     </Style>
 
     <Style Selector="Grid.DetailMetricRow">
@@ -863,15 +1096,12 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style Selector="controls|MetricTile.DetailLineMetric">
+    <Style Selector="controls|MetricTile.DetailLineMetric, controls|MetricSplitTile.DetailLineMetric">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
     </Style>
 
-    <Style Selector="controls|MetricSplitTile.DetailLineMetric">
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-    </Style>
-
-    <Style Selector="controls|MetricTile.DetailLineMetric Border.MetricCardSurface">
+    <Style Selector="controls|MetricTile.DetailLineMetric Border.MetricCardSurface,
+                     controls|MetricSplitTile.DetailLineMetric Border.MetricCardSurface">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailSeparator}" />
         <Setter Property="BorderThickness" Value="0,0,0,1" />
@@ -880,13 +1110,9 @@
         <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="controls|MetricSplitTile.DetailLineMetric Border.MetricCardSurface">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailSeparator}" />
-        <Setter Property="BorderThickness" Value="0,0,0,1" />
-        <Setter Property="Padding" Value="0,4" />
-        <Setter Property="MinWidth" Value="0" />
-        <Setter Property="Margin" Value="0" />
+    <Style Selector="Border.DetailMetricRowBandLast controls|MetricTile.DetailLineMetric Border.MetricCardSurface,
+                     Border.DetailMetricRowBandLast controls|MetricSplitTile.DetailLineMetric Border.MetricCardSurface">
+        <Setter Property="BorderThickness" Value="0" />
     </Style>
 
     <Style Selector="controls|MetricTile.DetailLineMetric StackPanel.MetricContent">
@@ -901,14 +1127,8 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style Selector="controls|MetricTile.DetailLineMetric TextBlock.MetricLabel">
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
-        <Setter Property="TextWrapping" Value="NoWrap" />
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
-    <Style Selector="controls|MetricSplitTile.DetailLineMetric TextBlock.MetricLabel">
+    <Style Selector="controls|MetricTile.DetailLineMetric TextBlock.MetricLabel,
+                     controls|MetricSplitTile.DetailLineMetric TextBlock.MetricLabel">
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="TextWrapping" Value="NoWrap" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -952,33 +1172,34 @@
     </Style>
 
     <Style Selector="controls|NumericBlock.MetricSplitSecondary">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AetherStrong}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="Button.CounterpartSelectorButton">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLine}" />
-        <Setter Property="BorderThickness" Value="0,0,0,1" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Padding" Value="8,3" />
-        <Setter Property="MinWidth" Value="104" />
-        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="Theme" Value="{StaticResource AppButtonTheme}" />
+        <Setter Property="Background" Value="#880A1018" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="9,4" />
+        <Setter Property="MinWidth" Value="112" />
+        <Setter Property="MinHeight" Value="26" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
-    <Style Selector="Button.CounterpartSelectorButton:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelHover}" />
-        <Setter Property="CornerRadius" Value="0" />
+    <Style Selector="Button.CounterpartSelectorButton:pointerover">
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
     </Style>
 
     <Style Selector="TextBlock.CounterpartSelectorText">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
@@ -987,18 +1208,18 @@
         <Setter Property="Width" Value="12" />
         <Setter Property="Height" Value="12" />
         <Setter Property="Stretch" Value="None" />
-        <Setter Property="Stroke" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.Accent}" />
         <Setter Property="StrokeThickness" Value="1.5" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Margin" Value="2,0,0,0" />
     </Style>
 
     <Style Selector="Border.CounterpartSelectorFlyout">
-        <Setter Property="Background" Value="#E80A1015" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLine}" />
+        <Setter Property="Background" Value="{StaticResource OverlayBrush.MenuBackdrop}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Padding" Value="10" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="12" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll">
@@ -1016,20 +1237,20 @@
                            Height="16"
                            VerticalAlignment="Center">
                         <Border Name="SelectionBox"
-                                Background="#12000000"
-                                BorderBrush="#52A8BED0"
+                                Background="{StaticResource AppBrush.Field}"
+                                BorderBrush="{StaticResource AppBrush.SeparatorStrong}"
                                 BorderThickness="1"
-                                CornerRadius="0" />
+                                CornerRadius="3" />
                         <Path Name="SelectionCheck"
                               Data="M 3.5 8 L 6.5 11 L 12.5 4.5"
-                              Stroke="{StaticResource AppBrush.Text}"
+                              Stroke="{StaticResource AppBrush.AetherStrong}"
                               StrokeThickness="2"
                               IsVisible="False" />
                         <Border Name="SelectionIndeterminate"
                                 Width="8"
                                 Height="2"
-                                Background="{StaticResource AppBrush.Text}"
-                                CornerRadius="0"
+                                Background="{StaticResource AppBrush.AccentStrong}"
+                                CornerRadius="1"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 IsVisible="False" />
@@ -1046,13 +1267,13 @@
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll:pointerover /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#1A0D141C" />
-        <Setter Property="BorderBrush" Value="#74BFD4E4" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll:checked /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#286D8FB0" />
-        <Setter Property="BorderBrush" Value="#A5D6E5F0" />
+        <Setter Property="Background" Value="#143746" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll:checked /template/ Path#SelectionCheck">
@@ -1060,8 +1281,8 @@
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll:indeterminate /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#223F5E74" />
-        <Setter Property="BorderBrush" Value="#8EC0D4E3" />
+        <Setter Property="Background" Value="#242C22" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartSelectAll:indeterminate /template/ Border#SelectionIndeterminate">
@@ -1082,20 +1303,20 @@
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center">
                     <Border Name="SelectionBox"
-                            Background="#12000000"
-                            BorderBrush="#4E9EB6C7"
+                            Background="{StaticResource AppBrush.Field}"
+                            BorderBrush="{StaticResource AppBrush.SeparatorStrong}"
                             BorderThickness="1"
-                            CornerRadius="0" />
+                            CornerRadius="3" />
                     <Path Name="SelectionCheck"
                           Data="M 3.5 8 L 6.5 11 L 12.5 4.5"
-                          Stroke="{StaticResource AppBrush.Text}"
+                          Stroke="{StaticResource AppBrush.AetherStrong}"
                           StrokeThickness="2"
                           IsVisible="False" />
                     <Border Name="SelectionIndeterminate"
                             Width="8"
                             Height="2"
-                            Background="{StaticResource AppBrush.Text}"
-                            CornerRadius="0"
+                            Background="{StaticResource AppBrush.AccentStrong}"
+                            CornerRadius="1"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             IsVisible="False" />
@@ -1105,13 +1326,13 @@
     </Style>
 
     <Style Selector="CheckBox.CounterpartRowCheckBox:pointerover /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#1A0D141C" />
-        <Setter Property="BorderBrush" Value="#72BCD1E1" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartRowCheckBox:checked /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#286D8FB0" />
-        <Setter Property="BorderBrush" Value="#A5D6E5F0" />
+        <Setter Property="Background" Value="#143746" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartRowCheckBox:checked /template/ Path#SelectionCheck">
@@ -1119,8 +1340,8 @@
     </Style>
 
     <Style Selector="CheckBox.CounterpartRowCheckBox:indeterminate /template/ Border#SelectionBox">
-        <Setter Property="Background" Value="#223F5E74" />
-        <Setter Property="BorderBrush" Value="#8EC0D4E3" />
+        <Setter Property="Background" Value="#242C22" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
     <Style Selector="CheckBox.CounterpartRowCheckBox:indeterminate /template/ Border#SelectionIndeterminate">
@@ -1133,11 +1354,11 @@
 
     <Style Selector="ScrollViewer.CounterpartItemsScroller">
         <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
     </Style>
 
     <Style Selector="TextBlock.CounterpartHeaderText">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextSubtle}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="TextAlignment" Value="Right" />
@@ -1145,7 +1366,7 @@
     </Style>
 
     <Style Selector="Border.CounterpartRow">
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="2" />
         <Setter Property="Padding" Value="6,4" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailSeparator}" />
@@ -1165,7 +1386,7 @@
 
     <Style Selector="controls|CombatantDisplay.CounterpartName">
         <Setter Property="IconSize" Value="20" />
-        <Setter Property="IconSpacing" Value="0" />
+        <Setter Property="IconSpacing" Value="4" />
     </Style>
 
     <Style Selector="controls|NumericBlock.CounterpartMetricValue">
@@ -1177,18 +1398,11 @@
         <Setter Property="TextAlignment" Value="Right" />
     </Style>
 
-    <Style Selector="TextBlock.SectionTitle">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Primary}" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Margin" Value="2,0,0,0" />
-    </Style>
-
     <Style Selector="Border.DetailTableCard">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelSoft}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="ClipToBounds" Value="True" />
     </Style>
@@ -1196,13 +1410,13 @@
     <Style Selector="ScrollViewer.DetailTableScroller">
         <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Margin" Value="0" />
     </Style>
 
     <Style Selector="Border.DetailTableHeaderBand">
         <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanel}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLineSoft}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="CornerRadius" Value="0" />
         <Setter Property="Padding" Value="10,7" />
     </Style>
@@ -1225,30 +1439,14 @@
     </Style>
 
     <Style Selector="Border.SelectableDetailTableRow.selected">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelHover}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
         <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
     </Style>
 
-    <Style Selector="Border.DetailActionPanel">
-        <Setter Property="Background" Value="{StaticResource OverlayBrush.DetailHudPanelSoft}" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailHudLineSoft}" />
-        <Setter Property="BorderThickness" Value="1,0,1,1" />
-        <Setter Property="Padding" Value="8,8,8,10" />
-        <Setter Property="Margin" Value="0,0,0,4" />
-    </Style>
-
-    <Style Selector="TextBlock.DetailActionTitle">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="FontWeight" Value="Bold" />
+    <Style Selector="TextBlock.DetailTableEmptyState">
+        <Setter Property="Padding" Value="12,10" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="Margin" Value="2,0,0,0" />
-    </Style>
-
-    <Style Selector="Border.DetailActionRow">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.DetailSeparator}" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextSubtle}" />
     </Style>
 
     <Style Selector="controls|SegmentedTableSeparator.DetailTableHeaderSeparator">
@@ -1265,29 +1463,41 @@
         <Setter Property="Margin" Value="0,0,0,-4" />
     </Style>
 
-    <Style Selector="controls|FractionalProgressBar.DetailDamageShareBackground">
+    <Style Selector="controls|FractionalProgressBar.DetailShareBackground,
+                     controls|FractionalProgressBar.DetailDamageShareBackground">
         <Setter Property="Fill" Value="{StaticResource OverlayBrush.DetailDamageShareFill}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="2" />
         <Setter Property="IsHitTestVisible" Value="False" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="0,-2,0,-2" />
     </Style>
 
+    <Style Selector="controls|FractionalProgressBar.DetailHealingShareBackground">
+        <Setter Property="Fill" Value="{StaticResource AppBrush.HealingShareFill}" />
+    </Style>
+
+    <Style Selector="controls|FractionalProgressBar.DetailShieldShareBackground">
+        <Setter Property="Fill" Value="{StaticResource AppBrush.ShieldShareFill}" />
+    </Style>
+
     <Style Selector="TextBlock.DetailTableHeader">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="TextAlignment" Value="Right" />
         <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="TextBlock.DetailTableHeaderLeft">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="StackPanel.DetailMetricPair">
@@ -1310,39 +1520,22 @@
     </Style>
 
     <Style Selector="controls|NumericBlock.DetailMetricRate">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AetherStrong}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
     </Style>
 
     <Style Selector="controls|SkillDisplay.DetailRowText TextBlock#PART_Text">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Margin" Value="0,2" />
-    </Style>
-
-    <Style Selector="controls|SkillDisplay.DetailActionSkill TextBlock#PART_Text">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="Margin" Value="0,1" />
-    </Style>
-
-    <Style Selector="controls|CombatantDisplay.DetailActionCombatant TextBlock#PART_Text">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="Margin" Value="0,1" />
-    </Style>
-
-    <Style Selector="TextBlock.DetailActionText">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="controls|NumericBlock.DetailRowValue">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
-        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,2,6,2" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="TextAlignment" Value="Right" />
     </Style>

@@ -9,7 +9,7 @@
         Classes="OverlayWindow"
         WindowDecorations="None"
         TransparencyLevelHint="Transparent"
-        Width="300"
+        Width="324"
         SizeToContent="Height"
         CanResize="False"
         CanMaximize="False"
@@ -19,6 +19,7 @@
 
     <Grid x:Name="MainHudShell"
           Classes="MainHudShell"
+          Classes.archived="{Binding IsViewingArchivedEncounter}"
           Grid.IsSharedSizeScope="True"
           RowDefinitions="Auto,Auto,Auto,Auto"
           RowSpacing="0"
@@ -30,10 +31,13 @@
                 <Border Classes="MainHudHeaderBackdrop"
                         IsHitTestVisible="False" />
 
+                <Border Classes="MainHudHeaderRule MainHudForeground"
+                        IsHitTestVisible="False" />
+
                 <Grid Classes="MainHudForeground"
                       ColumnDefinitions="Auto,*,Auto"
                       ColumnSpacing="2"
-                      Margin="1,0">
+                      Margin="4,0">
                     <StackPanel Grid.Column="0"
                                 Classes="TitleBarActions"
                                 Orientation="Horizontal"
@@ -46,7 +50,7 @@
                         </Button>
 
                         <Button x:Name="EncounterHistoryButton"
-                                Classes="AppIconButton WindowBtn"
+                                Classes="AppIconButton WindowBtn HistoryBtn"
                                 Classes.active="{Binding IsViewingArchivedEncounter}"
                                 ToolTip.Tip="{markups:Translate Column_History}">
                             <Path Classes="Glyph GlyphMd" Data="{StaticResource history}" />
@@ -106,13 +110,13 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:BossFocusViewModel">
                     <Border Classes="BossFocusPanel">
-                        <Grid Height="26"
-                              Margin="4,2,4,4">
+                        <Grid Height="28"
+                              Margin="6,4,6,3">
                             <controls:BossFocusProgressBar Classes="BossFocusHpBar"
                                                            Segment="{Binding BarSegment}"
                                                            IsHitTestVisible="False" />
 
-                            <Grid Margin="16,0,5,0"
+                            <Grid Margin="16,0,6,0"
                                   ColumnSpacing="6"
                                   IsHitTestVisible="False">
                                 <Grid.ColumnDefinitions>
@@ -193,21 +197,27 @@
 
         <controls:AnimatedItemsView Grid.Row="2"
                                      Classes="MainHudForeground"
-                                     ItemSpacing="1"
+                                     ItemSpacing="2"
                                      ItemsSource="{Binding Combatants}"
                                      SelectedItem="{Binding SelectedCombatant, Mode=TwoWay}"
                                      MaxVisibleItems="{Binding Settings.MaxVisibleCombatantRows}"
-                                     ItemHeight="36"
+                                     ItemHeight="38"
                                      MoveDuration="0:0:0.16"
                                      AddRemoveDuration="0:0:0.14"
                                      AddRemoveOffset="16">
             <controls:AnimatedItemsView.EmptyTemplate>
                 <DataTemplate x:DataType="vm:MainViewModel">
-                    <Border Padding="0,10">
-                        <TextBlock Classes="OverlayMutedText OverlayEmptyStateText"
-                                   Text="{markups:Translate Empty_Combatants}"
-                                   HorizontalAlignment="Center"
-                                   TextAlignment="Center" />
+                    <Border Classes="OverlayEmptyStatePanel">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="7"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <Path Classes="Glyph GlyphSm OverlayEmptyStateIcon"
+                                  Data="{StaticResource radio}" />
+                            <TextBlock Classes="OverlayMutedText OverlayEmptyStateText"
+                                       Text="{markups:Translate Empty_Combatants}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
                     </Border>
                 </DataTemplate>
             </controls:AnimatedItemsView.EmptyTemplate>
@@ -222,11 +232,14 @@
                                                               IsActive="{Binding $parent[controls:AnimatedItemsViewItem].IsSelected}"
                                                               IsHitTestVisible="False" />
 
+                            <Border Classes="CombatantRowBarTrack"
+                                    IsHitTestVisible="False" />
+
                             <controls:SlantedProgressBar Classes="CombatantRowBar"
                                                          Segment="{Binding BarSegment}"
                                                          IsHitTestVisible="False" />
 
-                            <Grid Margin="5,0">
+                            <Grid Margin="6,0,8,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="CombatantMetricPrimary" />
@@ -235,10 +248,10 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:PcDisplay Grid.Column="0"
                                                     Classes="OverlayRowName"
-                                                    IconSize="36"
-                                                    IconSpacing="4"
+                                                    IconSize="32"
+                                                    IconSpacing="5"
                                                     EntityId="{Binding Id}"
-                                                    VerticalAlignment="Stretch" />
+                                                    VerticalAlignment="Center" />
 
                                 <controls:NumericBlock Grid.Column="1"
                                                        Classes="OverlayRowMetricStrong"
@@ -287,9 +300,9 @@
                 Classes="MainHudFooter MainHudForeground">
             <Grid ColumnDefinitions="Auto,*,Auto"
                   ColumnSpacing="6"
-                  Margin="2,0">
+                  Margin="4,0">
                 <Button Grid.Column="0"
-                        Classes="AppIconButton BottomBarButton"
+                        Classes="AppIconButton BottomBarButton SettingsBtn"
                         VerticalAlignment="Center"
                         Click="OpenSettings"
                         AutomationProperties.Name="{markups:Translate Settings_Title}"
@@ -297,44 +310,50 @@
                     <Path Classes="Glyph GlyphMd" Data="{StaticResource settings}" />
                 </Button>
 
-                <StackPanel Orientation="Horizontal"
-                            Grid.Column="1"
-                            Spacing="6"
-                            VerticalAlignment="Center"
-                            ToolTip.Tip="{Binding Status}">
+                <Border Grid.Column="1"
+                        Classes="BottomBarTelemetryCapsule"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        ToolTip.Tip="{Binding Status}">
                     <StackPanel Orientation="Horizontal"
-                                Spacing="4"
+                                Spacing="6"
                                 VerticalAlignment="Center">
-                        <Border Classes="BottomBarStatusIndicator"
-                                Background="{Binding DriverIndicatorColor}"
-                                ToolTip.Tip="{Binding DriverIndicatorToolTip}" />
-                        <Border Classes="BottomBarStatusIndicator"
-                                Background="{Binding GamePortIndicatorColor}"
-                                ToolTip.Tip="{Binding GamePortIndicatorToolTip}" />
-                        <Border Classes="BottomBarStatusIndicator"
-                                Background="{Binding CaptureLockIndicatorColor}"
-                                ToolTip.Tip="{Binding CaptureLockIndicatorToolTip}" />
-                    </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="4"
+                                    VerticalAlignment="Center">
+                            <Border Classes="BottomBarStatusIndicator"
+                                    Background="{Binding DriverIndicatorColor}"
+                                    ToolTip.Tip="{Binding DriverIndicatorToolTip}" />
+                            <Border Classes="BottomBarStatusIndicator"
+                                    Background="{Binding GamePortIndicatorColor}"
+                                    ToolTip.Tip="{Binding GamePortIndicatorToolTip}" />
+                            <Border Classes="BottomBarStatusIndicator"
+                                    Background="{Binding CaptureLockIndicatorColor}"
+                                    ToolTip.Tip="{Binding CaptureLockIndicatorToolTip}" />
+                        </StackPanel>
 
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="4"
-                                VerticalAlignment="Center"
-                                ToolTip.Tip="{Binding LatencyToolTip}">
-                        <Path Classes="Glyph GlyphMd BottomBarSignalGlyph"
-                              Data="{StaticResource wifi}"
-                              Stroke="{Binding LatencyIndicatorColor}" />
-                        <controls:NumericBlock Classes="BottomBarMetric"
-                                               Value="{Binding RoundTripTimeMilliseconds}"
-                                               Suffix=" ms"
-                                               TextAlignment="Right"
-                                               VerticalAlignment="Center"
-                                               HorizontalAlignment="Right" />
+                        <Border Classes="BottomBarCapsuleDivider" />
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="4"
+                                    VerticalAlignment="Center"
+                                    ToolTip.Tip="{Binding LatencyToolTip}">
+                            <Path Classes="Glyph GlyphSm BottomBarSignalGlyph"
+                                  Data="{StaticResource wifi}"
+                                  Stroke="{Binding LatencyIndicatorColor}" />
+                            <controls:NumericBlock Classes="BottomBarMetric"
+                                                   Value="{Binding RoundTripTimeMilliseconds}"
+                                                   Suffix=" ms"
+                                                   TextAlignment="Right"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Right" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+                </Border>
 
                 <StackPanel Grid.Column="2"
                             Orientation="Horizontal"
-                            Spacing="3"
+                            Spacing="4"
                             VerticalAlignment="Center"
                             HorizontalAlignment="Right">
                     <controls:NumericBlock Classes="BottomBarMetric BottomBarTotalDps"
@@ -346,7 +365,7 @@
                                            CompactThreshold="1000"
                                            CompactSignificantDigits="3"
                                            StableWidthScopeKey="{Binding NumericStableWidthScopeKey}"
-                                           Margin="0,0,5,0"
+                                           Margin="0,0,4,0"
                                            HorizontalAlignment="Right"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
@@ -355,7 +374,7 @@
                                             Duration="{Binding EncounterDuration}"
                                             DisplayFormat="{Binding Settings.EncounterTimeDisplayFormat}"
                                             StableWidthScopeKey="{Binding NumericStableWidthScopeKey}"
-                                            Margin="0,0,3,0"
+                                            Margin="0,0,2,0"
                                             VerticalAlignment="Center"
                                             ToolTip.Tip="{markups:Translate Metric_Duration}" />
 
@@ -365,9 +384,12 @@
                             VerticalAlignment="Center"
                             IsHitTestVisible="False" />
                 </StackPanel>
-
             </Grid>
         </Border>
+
+        <controls:HudFrameOverlay Grid.Row="0"
+                                  Grid.RowSpan="4"
+                                  Classes="MainHudFrame MainHudForeground" />
     </Grid>
 
     <FlyoutBase.AttachedFlyout>

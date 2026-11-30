@@ -415,7 +415,6 @@ public sealed class RuntimeMetadataRegistry
 
     private static PlayerGroupMembership ResolveProfileMembership(in PlayerGroupMembership current, in PlayerGroupMembership incoming)
     {
-        // Party profiles carry narrower membership than force roster profiles for the same player identity.
         if (current.Kind == PlayerGroupKind.Party && incoming.Kind == PlayerGroupKind.Force)
             return current;
 

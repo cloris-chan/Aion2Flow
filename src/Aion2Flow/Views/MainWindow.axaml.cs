@@ -74,6 +74,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _overlayRoot = Content as Control;
         DataContext.EncounterHistory.CollectionChanged += OnEncounterHistoryCollectionChanged;
+        DataContext.PropertyChanged += OnMainViewModelPropertyChanged;
         DataContext.Settings.PropertyChanged += OnSettingsPropertyChanged;
         RefreshHeaderVisibilityPreference();
         RebuildEncounterHistoryMenuItems();
@@ -178,6 +179,7 @@ public partial class MainWindow : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         DataContext.EncounterHistory.CollectionChanged -= OnEncounterHistoryCollectionChanged;
+        DataContext.PropertyChanged -= OnMainViewModelPropertyChanged;
         DataContext.Settings.PropertyChanged -= OnSettingsPropertyChanged;
         _globalHotkeyService.Triggered -= OnGlobalHotkeyTriggered;
         _overlayInteractionController.ModeChanged -= OnOverlayInteractionModeChanged;
@@ -693,9 +695,40 @@ public partial class MainWindow : Window
         DataContext.SelectCombatantCommand.Execute(null);
     }
 
+    private void OnMainViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.IsViewingArchivedEncounter) or nameof(MainViewModel.SelectedEncounterHistory))
+        {
+            UpdateEncounterHistorySelection();
+        }
+    }
+
     private void OnEncounterHistoryCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         RebuildEncounterHistoryMenuItems();
+    }
+
+    private void UpdateEncounterHistorySelection()
+    {
+        if (this.FindControl<Button>("EncounterHistoryButton")?.Flyout is not MenuFlyout menu)
+        {
+            return;
+        }
+
+        var isArchived = DataContext.IsViewingArchivedEncounter;
+        var selectedItem = DataContext.SelectedEncounterHistory;
+        foreach (var entry in menu.Items)
+        {
+            if (entry is not MenuItem menuItem)
+            {
+                continue;
+            }
+
+            var isSelected = ReferenceEquals(menuItem.Tag, LiveSceneMenuItemTag)
+                ? !isArchived
+                : isArchived && ReferenceEquals(menuItem.Tag, selectedItem);
+            menuItem.Classes.Set("selected", isSelected);
+        }
     }
 
     private void RebuildEncounterHistoryMenuItems()
@@ -731,18 +764,18 @@ public partial class MainWindow : Window
                     new ColumnDefinition(GridLength.Auto),
                     new ColumnDefinition(GridLength.Auto)
                 ],
-                ColumnSpacing = 6,
+                ColumnSpacing = 8,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Center
             };
             DisplayContextProvider.SetDisplayContext(header, item.DisplayContext);
             var sceneName = new TextBlock
             {
-                Text = $"[{item.SceneName}]",
+                Text = item.SceneName,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            sceneName.Classes.Add("SettingsRowLabel");
+            sceneName.Classes.Add("HistoryItemTitle");
             Grid.SetColumn(sceneName, 0);
             header.Children.Add(sceneName);
 
@@ -751,7 +784,7 @@ public partial class MainWindow : Window
                 Text = item.ArchivedAtText,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            archivedAt.Classes.Add("SettingsRowValue");
+            archivedAt.Classes.Add("HistoryItemMeta");
             Grid.SetColumn(archivedAt, 1);
             header.Children.Add(archivedAt);
 
@@ -766,6 +799,7 @@ public partial class MainWindow : Window
             };
             menuItem.Classes.Add("FlyoutMenuItem");
             menuItem.Classes.Add("FlyoutPanelRow");
+            menuItem.Classes.Set("selected", DataContext.IsViewingArchivedEncounter && ReferenceEquals(item, DataContext.SelectedEncounterHistory));
             menuItem.Click += EncounterHistoryMenuItemClicked;
             menu.Items.Add(menuItem);
         }
@@ -780,11 +814,14 @@ public partial class MainWindow : Window
                 new ColumnDefinition(GridLength.Star),
                 new ColumnDefinition(GridLength.Auto)
             ],
-            ColumnSpacing = 6,
+            ColumnSpacing = 8,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Center
         };
         DisplayContextProvider.SetDisplayContext(header, DataContext.DisplayContext);
+
+        var liveBadge = new Border();
+        liveBadge.Classes.Add("HistoryLiveBadge");
 
         var sceneName = new TextBlock
         {
@@ -792,9 +829,17 @@ public partial class MainWindow : Window
             TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = VerticalAlignment.Center
         };
-        sceneName.Classes.Add("SettingsRowLabel");
-        Grid.SetColumn(sceneName, 0);
-        header.Children.Add(sceneName);
+        sceneName.Classes.Add("HistoryItemTitle");
+
+        var liveTitleStack = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 7,
+            VerticalAlignment = VerticalAlignment.Center,
+            Children = { liveBadge, sceneName }
+        };
+        Grid.SetColumn(liveTitleStack, 0);
+        header.Children.Add(liveTitleStack);
 
         var playbackButton = CreatePlaybackButton(LiveSceneMenuItemTag);
         Grid.SetColumn(playbackButton, 1);
@@ -807,6 +852,8 @@ public partial class MainWindow : Window
         };
         menuItem.Classes.Add("FlyoutMenuItem");
         menuItem.Classes.Add("FlyoutPanelRow");
+        menuItem.Classes.Add("HistoryLiveRow");
+        menuItem.Classes.Set("selected", !DataContext.IsViewingArchivedEncounter);
         menuItem.Click += EncounterHistoryMenuItemClicked;
         return menuItem;
     }

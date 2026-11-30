@@ -19,7 +19,6 @@ internal readonly struct HudSkiaOpacityScope : IDisposable
         if (resolvedOpacity >= 1f)
             return default;
 
-        // Raw SKCanvas calls do not consume the paint-level opacity carried by an Avalonia Skia lease.
         layerPaint.ColorF = new SKColorF(1f, 1f, 1f, resolvedOpacity);
         var restoreCount = canvas.SaveLayer(bounds, layerPaint);
         return new HudSkiaOpacityScope(canvas, restoreCount);

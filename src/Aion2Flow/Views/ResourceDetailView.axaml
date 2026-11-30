@@ -11,7 +11,7 @@
     </UserControl.Resources>
 
     <Border x:Name="ResourceSummaryCard"
-            Classes="DetailSummaryCard">
+            Classes="DetailSummaryCard DetailResourceSection">
         <StackPanel Orientation="Vertical"
                     Spacing="12">
             <Border Classes="DetailSummaryPanel">
@@ -72,7 +72,8 @@
                                                 </Grid>
 
                                                 <ScrollViewer Grid.Row="1"
-                                                              Classes="CounterpartItemsScroller"
+                                                              Classes="CounterpartItemsScroller AppScrollViewer"
+                                                              VerticalScrollBarVisibility="Auto"
                                                               MaxHeight="260">
                                                     <ItemsControl ItemsSource="{Binding Counterparts}">
                                                         <ItemsControl.ItemTemplate>
@@ -136,16 +137,17 @@
             </Border>
 
             <Border Classes="DetailTableCard">
-                <ScrollViewer Classes="DetailTableScroller AppScrollViewer">
+                <ScrollViewer Classes="DetailTableScroller AppScrollViewer"
+                              HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Vertical"
                                 Spacing="6">
                         <Border Classes="DetailTableHeaderBand">
                             <Grid ColumnSpacing="4">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="220" />
-                                    <ColumnDefinition Width="92" />
-                                    <ColumnDefinition Width="72" />
-                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="76" />
+                                    <ColumnDefinition Width="76" />
                                     <ColumnDefinition Width="72" />
                                 </Grid.ColumnDefinitions>
                                 <controls:SegmentedTableSeparator Grid.Column="0"
@@ -170,10 +172,10 @@
                                     <Border Classes="DetailTableRow">
                                         <Grid ColumnSpacing="4">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="220" />
-                                                <ColumnDefinition Width="92" />
-                                                <ColumnDefinition Width="72" />
-                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="96" />
+                                                <ColumnDefinition Width="76" />
+                                                <ColumnDefinition Width="76" />
                                                 <ColumnDefinition Width="72" />
                                             </Grid.ColumnDefinitions>
                                             <controls:SegmentedTableSeparator Grid.Column="0"
@@ -195,7 +197,7 @@
                                 </DataTemplate>
                             </controls:AnimatedItemsView.ItemTemplate>
                         </controls:AnimatedItemsView>
-                        <TextBlock Classes="OverlayMutedText"
+                        <TextBlock Classes="OverlayMutedText DetailTableEmptyState"
                                    Text="{markups:Translate Empty_ResourceEvents}"
                                    IsVisible="{Binding ResourceSection.HasResources, Converter={StaticResource InverseBooleanConverter}}" />
                     </StackPanel>

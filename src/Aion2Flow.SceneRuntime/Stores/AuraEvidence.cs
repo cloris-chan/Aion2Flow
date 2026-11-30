@@ -85,7 +85,6 @@ public static class AuraPacketEvidenceResolver
             _ => AuraPacketRule.None
         };
 
-        // Current packet shapes prove lifecycle, but do not carry trustworthy buff/debuff polarity.
         return new AuraPacketEvidence(rule, transition.Kind, AuraDisposition.Unknown);
     }
 }

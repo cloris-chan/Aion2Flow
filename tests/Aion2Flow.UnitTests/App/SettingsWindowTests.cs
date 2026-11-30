@@ -1,8 +1,10 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Cloris.Aion2Flow.Clients;
 using Cloris.Aion2Flow.Services;
 using Cloris.Aion2Flow.Services.Hotkeys;
@@ -78,6 +80,7 @@ public sealed class SettingsWindowTests
                 Dispatcher.UIThread.RunJobs();
                 var monitor = window.FindControl<SkillMonitorSettingsView>("MonitorConfiguration")!;
                 Assert.NotEmpty(Assert.IsType<SkillMonitorSettingsViewModel>(monitor.DataContext).Groups);
+                AssertSkillMonitorSummariesFitAtMinimumSize(window, monitor, model);
 
                 tabs.SelectedIndex = 3;
                 var editor = window.FindControl<Border>("BattleResetHotkeyEditor")!;
@@ -87,14 +90,32 @@ public sealed class SettingsWindowTests
                 tabs.SelectedIndex = 4;
                 Assert.Null(model.CapturingHotkeyAction);
                 var client = window.FindControl<ComboBox>("ClientChoice")!;
+                var languageChoice = window.FindControl<ComboBox>("LanguageChoice")!;
+                var resourceLanguage = window.FindControl<ComboBox>("ResourceLanguageChoice")!;
+                static Border FindSettingsGroup(Control control)
+                {
+                    for (var current = control.Parent as Control; current is not null; current = current.Parent as Control)
+                    {
+                        if (current is Border border && border.Classes.Contains("SettingsGroup"))
+                            return border;
+                    }
+                    throw new InvalidOperationException("SettingsGroup ancestor not found.");
+                }
+
+                var languageGroup = FindSettingsGroup(languageChoice);
+                var clientGroup = FindSettingsGroup(client);
+                var resourceGroup = FindSettingsGroup(resourceLanguage);
+                Assert.NotSame(languageGroup, clientGroup);
+                Assert.Same(clientGroup, resourceGroup);
+                var groupsParent = (Panel)languageGroup.Parent!;
+                Assert.True(groupsParent.Children.IndexOf(languageGroup) < groupsParent.Children.IndexOf(clientGroup));
                 client.SelectedValue = ClientVersion.Steam;
                 Dispatcher.UIThread.RunJobs();
                 Assert.Equal(ClientVersion.Steam, clientSettings.CurrentProfile.Version);
 
-                var resourceLanguage = window.FindControl<ComboBox>("ResourceLanguageChoice")!;
                 Assert.Equal(clientSettings.ResourceLanguages, resourceLanguage.Items.OfType<LanguageOption>().Select(option => option.Code));
                 resourceLanguage.SelectedItem = model.ResourceLanguages.Single(option => option.Code == LanguageService.English);
-                window.FindControl<ComboBox>("LanguageChoice")!.SelectedItem = model.Languages.Single(option => option.Code == "ja-JP");
+                languageChoice.SelectedItem = model.Languages.Single(option => option.Code == "ja-JP");
                 Dispatcher.UIThread.RunJobs();
                 Assert.Equal("設定", window.Title);
                 Assert.Equal("オーバーレイと表示", Assert.IsType<TabItem>(tabs.Items[0]).Header);
@@ -127,5 +148,42 @@ public sealed class SettingsWindowTests
                 File.Delete(filePath);
             }
         });
+    }
+
+    private static void AssertSkillMonitorSummariesFitAtMinimumSize(
+        SettingsWindow window,
+        SkillMonitorSettingsView monitor,
+        SettingsViewModel model)
+    {
+        var language = model.SelectedLanguage;
+        var width = window.Width;
+        var height = window.Height;
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+
+        foreach (var code in new[] { "fr-FR", "ru-RU" })
+        {
+            model.SelectedLanguage = model.Languages.Single(option => option.Code == code);
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+
+            var summaries = monitor.GetVisualDescendants().OfType<Border>()
+                .Where(border => border.Classes.Contains("MonitorSummaryPill"))
+                .ToArray();
+            Assert.Equal(2, summaries.Length);
+            foreach (var summary in summaries)
+            {
+                var row = Assert.IsType<Grid>(summary.Parent?.Parent);
+                var right = summary.TranslatePoint(new Point(summary.Bounds.Width, 0), row)?.X;
+                var firstButtonLeft = row.Children.OfType<Button>().Min(button => button.Bounds.Left);
+                Assert.True(summary.Bounds.Width > 0 && right <= firstButtonLeft,
+                    $"The selection count for {code} overlaps its adjacent action buttons.");
+            }
+        }
+
+        model.SelectedLanguage = language;
+        window.Width = width;
+        window.Height = height;
+        Dispatcher.UIThread.RunJobs();
     }
 }

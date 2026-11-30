@@ -241,18 +241,25 @@ public sealed class UiScaleService(SettingsService settingsService) : IDisposabl
 
         public void UpdateBaseSize(Window window, double scale)
         {
-            if (double.IsFinite(window.Width) && window.Width > 0d)
+            if (window.SizeToContent is SizeToContent.Width or SizeToContent.WidthAndHeight)
+                _baseWidth = double.NaN;
+            else if (double.IsFinite(window.Width) && window.Width > 0d)
                 _baseWidth = window.Width / scale;
-            if (double.IsFinite(window.Height) && window.Height > 0d)
+
+            if (window.SizeToContent is SizeToContent.Height or SizeToContent.WidthAndHeight)
+                _baseHeight = double.NaN;
+            else if (double.IsFinite(window.Height) && window.Height > 0d)
                 _baseHeight = window.Height / scale;
         }
 
         public void ApplyWindowScale(Window window, double scale)
         {
             _scale = scale;
-            if (double.IsFinite(_baseWidth) && _baseWidth > 0d)
+            if (window.SizeToContent is not (SizeToContent.Width or SizeToContent.WidthAndHeight) &&
+                double.IsFinite(_baseWidth) && _baseWidth > 0d)
                 window.Width = _baseWidth * scale;
-            if (double.IsFinite(_baseHeight) && _baseHeight > 0d)
+            if (window.SizeToContent is not (SizeToContent.Height or SizeToContent.WidthAndHeight) &&
+                double.IsFinite(_baseHeight) && _baseHeight > 0d)
                 window.Height = _baseHeight * scale;
             if (double.IsFinite(_baseMinWidth) && _baseMinWidth > 0d)
                 window.MinWidth = _baseMinWidth * scale;

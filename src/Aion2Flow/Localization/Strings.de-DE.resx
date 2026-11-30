@@ -13,13 +13,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
 
-  <!-- Action -->
   <data name="Action_BattleReset" xml:space="preserve"><value>Kampf zurücksetzen</value></data>
   <data name="Action_Live" xml:space="preserve"><value>Live</value></data>
   <data name="Action_SelectAll" xml:space="preserve"><value>Alle auswählen</value></data>
   <data name="Action_Close" xml:space="preserve"><value>Schließen</value></data>
 
-  <!-- Settings -->
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="Settings_Category_Display" xml:space="preserve"><value>Overlay und Anzeige</value></data>
   <data name="Settings_Category_Combat" xml:space="preserve"><value>Kampfstatistik</value></data>
@@ -63,6 +61,7 @@
   <data name="Settings_SkillMonitor_BuffSelectedFormat" xml:space="preserve"><value>Buffs {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_CooldownSelectedFormat" xml:space="preserve"><value>Abklingzeiten {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_Scale" xml:space="preserve"><value>Monitorgröße</value></data>
+  <data name="Settings_SkillMonitor_SearchPlaceholder" xml:space="preserve"><value>Fertigkeiten suchen…</value></data>
   <data name="Settings_VisibleRows" xml:space="preserve"><value>Sichtbare Zeilen</value></data>
   <data name="Settings_CombatantStatisticsScope" xml:space="preserve"><value>Statistikumfang</value></data>
   <data name="Settings_CombatantStatisticsScope_Self" xml:space="preserve"><value>Nur ich</value></data>
@@ -99,7 +98,6 @@
   <data name="Settings_Update_Failed" xml:space="preserve"><value>Update fehlgeschlagen</value></data>
   <data name="Settings_Update_CurrentVersionFormat" xml:space="preserve"><value>v{0}</value></data>
 
-  <!-- Status -->
   <data name="Status_Ready" xml:space="preserve"><value>Bereit</value></data>
   <data name="Status_DriverReady" xml:space="preserve"><value>WinDivert ist aktiv</value></data>
   <data name="Status_DriverIdle" xml:space="preserve"><value>WinDivert ist inaktiv</value></data>
@@ -111,18 +109,15 @@
   <data name="Status_LatencyMeasured" xml:space="preserve"><value>Latenz zum Spielserver (RTT)</value></data>
   <data name="Status_LatencyUnavailable" xml:space="preserve"><value>Noch kein Latenzmesswert</value></data>
 
-  <!-- Direction (Outgoing/Incoming and their counterpart aliases) -->
   <data name="Direction_Outgoing" xml:space="preserve"><value>Ausgehend</value></data>
   <data name="Direction_Incoming" xml:space="preserve"><value>Eingehend</value></data>
   <data name="Direction_Targets" xml:space="preserve"><value>Ziele</value></data>
   <data name="Direction_Sources" xml:space="preserve"><value>Quellen</value></data>
 
-  <!-- Combat category -->
   <data name="Category_Damage" xml:space="preserve"><value>Schaden</value></data>
   <data name="Category_Healing" xml:space="preserve"><value>Heilung</value></data>
   <data name="Category_Shield" xml:space="preserve"><value>Schutzschild</value></data>
 
-  <!-- Empty-state placeholders -->
   <data name="Empty_History" xml:space="preserve"><value>Keine archivierten Kämpfe</value></data>
   <data name="Empty_Combatants" xml:space="preserve"><value>Noch keine Kampfdaten</value></data>
   <data name="Empty_Skills" xml:space="preserve"><value>Keine Fähigkeitsdaten</value></data>
@@ -138,7 +133,6 @@
   <data name="CharacterClass_Chanter" xml:space="preserve"><value>Kantor</value></data>
   <data name="CharacterClass_Brawler" xml:space="preserve"><value>Faustkämpfer</value></data>
 
-  <!-- Aggregate metrics (full names, used as labels and table headers) -->
   <data name="Metric_Total" xml:space="preserve"><value>Gesamt</value></data>
   <data name="Metric_Dps" xml:space="preserve"><value>DPS</value></data>
   <data name="Metric_Hps" xml:space="preserve"><value>HPS</value></data>
@@ -153,7 +147,6 @@
   <data name="Metric_HealingHits" xml:space="preserve"><value>Heilvorgänge</value></data>
   <data name="Metric_ShieldHits" xml:space="preserve"><value>Schutzschildanwendungen</value></data>
 
-  <!-- Short metric names (column headers / metric tiles where space is tight) -->
   <data name="MetricShort_Damage" xml:space="preserve"><value>Schaden</value></data>
   <data name="MetricShort_Heal" xml:space="preserve"><value>Heilung</value></data>
   <data name="MetricShort_Hot" xml:space="preserve"><value>Periodische Heilung</value></data>
@@ -162,7 +155,6 @@
   <data name="MetricShort_PeriodicDamage" xml:space="preserve"><value>Periodischer Schaden</value></data>
   <data name="MetricShort_PeriodicHits" xml:space="preserve"><value>Periodische Treffer</value></data>
 
-  <!-- Combat stats (shared between summary tiles and column headers) -->
   <data name="Stat_Critical" xml:space="preserve"><value>Kritischer Treffer</value></data>
   <data name="Stat_Perfect" xml:space="preserve"><value>Perfektion</value></data>
   <data name="Stat_Smite" xml:space="preserve"><value>Wucht</value></data>
@@ -178,7 +170,6 @@
   <data name="Stat_Evade" xml:space="preserve"><value>Ausweichen</value></data>
   <data name="Stat_Invincible" xml:space="preserve"><value>Unverwundbarkeit</value></data>
 
-  <!-- UI-specific column headers that don't fit other categories -->
   <data name="Column_History" xml:space="preserve"><value>Verlauf</value></data>
   <data name="Column_Skill" xml:space="preserve"><value>Fähigkeiten</value></data>
   <data name="Column_Direct" xml:space="preserve"><value>Direkt</value></data>
@@ -264,7 +255,6 @@
   <data name="Playback_Track_Other" xml:space="preserve"><value>Sonstiges</value></data>
   <data name="Playback_Mechanic_HitAttemptFormat" xml:space="preserve"><value>Treffer {0}/{1}</value></data>
 
-  <!-- Battle scene labels (used in archived battle history) -->
   <data name="Scene_Activation" xml:space="preserve"><value>Szenenbeginn</value></data>
   <data name="Scene_Combat" xml:space="preserve"><value>Kampfszene</value></data>
   <data name="Scene_Teardown" xml:space="preserve"><value>Szenenende</value></data>

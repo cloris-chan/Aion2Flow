@@ -173,7 +173,6 @@ public sealed class SteamClientReplayTests
                 foreach (var entry in entries)
                 {
                     if (entry.Raw.Opcode != 0x4136) continue;
-                    // Context priming can replay a fact with its original packet reference.
                     if (entry.Domain == ObservedEventDomain.State)
                     {
                         if (entry.State.StateCode is >= 2_000_000 and <= 2_999_999)

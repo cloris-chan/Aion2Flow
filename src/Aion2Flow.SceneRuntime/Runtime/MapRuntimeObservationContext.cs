@@ -31,7 +31,6 @@ internal sealed class MapRuntimeObservationContext
         if (mapId == 0)
             return false;
 
-        // A current-map confirmation consumes any preceding unpaired arrival.
         _arrivalConfirmed = false;
 
         if (_currentMapIsProvisional)

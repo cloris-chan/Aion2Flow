@@ -20,7 +20,8 @@
     <Window.Styles>
         <Style Selector="controls|PerimeterProgressBar.MonitorBuffPerimeter">
             <Setter Property="Fill" Value="{StaticResource AppBrush.AccentStrong}" />
-            <Setter Property="Thickness" Value="3" />
+            <Setter Property="Background" Value="#48060A10" />
+            <Setter Property="Thickness" Value="2.5" />
         </Style>
 
         <Style Selector="controls|SkillIcon.MonitorSkillIcon">
@@ -28,8 +29,8 @@
         </Style>
 
         <Style Selector="TextBlock.MonitorCooldownText">
-            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#F0FAFF" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Bottom" />
@@ -38,14 +39,14 @@
             <Setter Property="ZIndex" Value="10" />
             <Setter Property="Effect">
                 <Setter.Value>
-                    <DropShadowEffect BlurRadius="2" OffsetX="0" OffsetY="0" Opacity="0.95" Color="#000000" />
+                    <DropShadowEffect BlurRadius="2" OffsetX="0" OffsetY="0" Opacity="0.98" Color="#000000" />
                 </Setter.Value>
             </Setter>
         </Style>
 
         <Style Selector="TextBlock.MonitorBuffText">
-            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="VerticalAlignment" Value="Top" />
@@ -54,26 +55,27 @@
             <Setter Property="ZIndex" Value="11" />
             <Setter Property="Effect">
                 <Setter.Value>
-                    <DropShadowEffect BlurRadius="2" OffsetX="0" OffsetY="0" Opacity="0.95" Color="#000000" />
+                    <DropShadowEffect BlurRadius="2" OffsetX="0" OffsetY="0" Opacity="0.98" Color="#000000" />
                 </Setter.Value>
             </Setter>
         </Style>
 
         <Style Selector="Border.MonitorChargeBadge">
-            <Setter Property="Background" Value="#D9000000" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="#E8080D14" />
+            <Setter Property="BorderBrush" Value="#78DFC285" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="2" />
             <Setter Property="MinWidth" Value="18" />
-            <Setter Property="MinHeight" Value="18" />
-            <Setter Property="Padding" Value="2,0" />
+            <Setter Property="MinHeight" Value="17" />
+            <Setter Property="Padding" Value="3,0" />
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="VerticalAlignment" Value="Bottom" />
             <Setter Property="ZIndex" Value="12" />
         </Style>
 
         <Style Selector="TextBlock.MonitorChargeText">
-            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
-            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+            <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -82,28 +84,94 @@
         </Style>
 
         <Style Selector="Border.MonitorWindowRoot">
-            <Setter Property="Background" Value="{StaticResource OverlayBrush.MainHudBackdrop}" />
-            <Setter Property="BorderBrush" Value="{StaticResource OverlayBrush.Border}" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
             <Setter Property="CornerRadius" Value="4" />
         </Style>
 
-        <Style Selector="Border.MonitorWindowRoot.unfocused">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="Transparent" />
+        <Style Selector="Border.MonitorWindowRoot.interactive">
+            <Setter Property="Background" Value="#01000000" />
+        </Style>
+
+        <Style Selector="Border.MonitorChromeBackdrop">
+            <Setter Property="Background" Value="#CE090F17" />
+            <Setter Property="BorderBrush" Value="#66DFC285" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.MonitorWindowRoot.interactive Border.MonitorChromeBackdrop">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="controls|HudFrameOverlay.MonitorHudFrame">
+            <Setter Property="CornerBrush" Value="{StaticResource AppBrush.AccentStrong}" />
+            <Setter Property="TopAccentBrush" Value="{StaticResource AppBrush.GoldRuleGradient}" />
+            <Setter Property="CornerLength" Value="7" />
+            <Setter Property="StrokeThickness" Value="1.25" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.MonitorWindowRoot.interactive controls|HudFrameOverlay.MonitorHudFrame">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="Border.MonitorInteractionHeader">
+            <Setter Property="BorderBrush" Value="#3ADFC285" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Margin" Value="6,3,14,4" />
+            <Setter Property="Padding" Value="2,2,4,4" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.MonitorWindowRoot.interactive Border.MonitorInteractionHeader">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="TextBlock.MonitorInteractionTitle">
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
 
         <Style Selector="Border.MonitorWidthResizeGrip">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AccentStrong}" />
+            <Setter Property="Background" Value="#14101A24" />
+            <Setter Property="BorderBrush" Value="#55DFC285" />
             <Setter Property="BorderThickness" Value="1,0,0,0" />
             <Setter Property="HorizontalAlignment" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
-            <Setter Property="Width" Value="7" />
+            <Setter Property="Width" Value="10" />
             <Setter Property="Cursor" Value="SizeWestEast" />
             <Setter Property="Opacity" Value="0" />
             <Setter Property="IsHitTestVisible" Value="False" />
             <Setter Property="ZIndex" Value="20" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
         </Style>
 
         <Style Selector="Border.MonitorWindowRoot.interactive Border.MonitorWidthResizeGrip">
@@ -111,97 +179,117 @@
             <Setter Property="IsHitTestVisible" Value="True" />
         </Style>
 
-        <Style Selector="TextBlock.MonitorInteractionTitle">
-            <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Margin" Value="6,2,10,4" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-            <Setter Property="TextWrapping" Value="NoWrap" />
-            <Setter Property="Opacity" Value="0" />
-            <Setter Property="IsHitTestVisible" Value="False" />
-        </Style>
-
-        <Style Selector="Border.MonitorWindowRoot.interactive TextBlock.MonitorInteractionTitle">
-            <Setter Property="Opacity" Value="1" />
+        <Style Selector="Border.MonitorWindowRoot.interactive Border.MonitorWidthResizeGrip:pointerover">
+            <Setter Property="Background" Value="{StaticResource AppBrush.AccentSoft}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AccentStrong}" />
         </Style>
     </Window.Styles>
 
     <Border x:Name="MonitorRoot"
             Classes="MonitorWindowRoot"
-            Padding="4,4,10,4"
+            Padding="0"
             PointerPressed="DragWindow">
-        <Grid RowDefinitions="Auto,Auto">
-            <TextBlock x:Name="MonitorInteractionTitle"
-                       Grid.Row="0"
-                       Classes="MonitorInteractionTitle" />
+        <Grid>
+            <Border x:Name="MonitorChromeBackdrop"
+                    Classes="MonitorChromeBackdrop" />
 
-            <ItemsControl Grid.Row="1"
-                          ItemsSource="{Binding SkillRows}"
-                          HorizontalAlignment="Stretch"
-                          VerticalAlignment="Top">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:SkillMonitorSkillSlot">
-                        <Grid Width="76"
-                              Height="82"
-                              Margin="0,0,6,6"
-                              ToolTip.Tip="{Binding ToolTipText}">
-                            <Grid Width="60"
-                                  Height="60"
-                                  Margin="8">
-                                <Image Source="/Assets/Images/Hud/Cooldown/QuickSlotSkill_EmptyFrame.png"
-                                       Stretch="Fill"
-                                       IsHitTestVisible="False" />
-                                <Border Margin="3"
-                                        CornerRadius="2"
-                                        ClipToBounds="True">
-                                    <controls:SkillIcon Classes="MonitorSkillIcon"
-                                                        AssetName="{Binding IconAssetName}" />
-                                </Border>
-                                <controls:CooldownSkillVisual CooldownProgress="{Binding CooldownProgressValue}"
-                                                              CompletionStartedUtcMilliseconds="{Binding CompletionStartedUtcMilliseconds}"
-                                                              IsHitTestVisible="False" />
-                                <TextBlock Classes="MonitorBuffText"
-                                           Margin="4,3,4,0"
-                                           Text="{Binding BuffRemainingText}"
-                                           IsVisible="{Binding HasBuff}"
+            <Grid RowDefinitions="Auto,Auto"
+                  Margin="5,3,13,5">
+                <Border Grid.Row="0"
+                        Classes="MonitorInteractionHeader">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="5"
+                                VerticalAlignment="Center">
+                        <Path Classes="Glyph"
+                              Width="11"
+                              Height="11"
+                              Stroke="{StaticResource AppBrush.Accent}"
+                              Data="{StaticResource grip-vertical}" />
+                        <TextBlock x:Name="MonitorInteractionTitle"
+                                   Classes="MonitorInteractionTitle" />
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl Grid.Row="1"
+                              ItemsSource="{Binding SkillRows}"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Top">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SkillMonitorSkillSlot">
+                            <Grid Width="76"
+                                  Height="82"
+                                  Margin="0,0,6,6"
+                                  ToolTip.Tip="{Binding ToolTipText}">
+                                <Grid Width="60"
+                                      Height="60"
+                                      Margin="8">
+                                    <Image Source="/Assets/Images/Hud/Cooldown/QuickSlotSkill_EmptyFrame.png"
+                                           Stretch="Fill"
                                            IsHitTestVisible="False" />
-                                <Grid ColumnDefinitions="Auto,*"
-                                      VerticalAlignment="Bottom"
-                                      ZIndex="12"
-                                      IsHitTestVisible="False">
-                                    <Border Classes="MonitorChargeBadge"
-                                            Margin="0"
-                                            IsVisible="{Binding HasAvailableCount}">
-                                        <TextBlock Classes="MonitorChargeText"
-                                                   Text="{Binding AvailableCountText}" />
+                                    <Border Margin="3"
+                                            CornerRadius="2"
+                                            ClipToBounds="True">
+                                        <controls:SkillIcon Classes="MonitorSkillIcon"
+                                                            AssetName="{Binding IconAssetName}" />
                                     </Border>
-                                    <TextBlock Grid.Column="1"
-                                               Classes="MonitorCooldownText"
-                                               Margin="3,0,3,3"
-                                               HorizontalAlignment="Stretch"
-                                               TextAlignment="Right"
-                                               Text="{Binding CooldownRemainingText}"
-                                               IsVisible="{Binding HasCooldown}" />
+                                    <controls:CooldownSkillVisual CooldownProgress="{Binding CooldownProgressValue}"
+                                                                  CompletionStartedUtcMilliseconds="{Binding CompletionStartedUtcMilliseconds}"
+                                                                  IsHitTestVisible="False" />
+                                    <TextBlock Classes="MonitorBuffText"
+                                               Margin="4,3,4,0"
+                                               Text="{Binding BuffRemainingText}"
+                                               IsVisible="{Binding HasBuff}"
+                                               IsHitTestVisible="False" />
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          VerticalAlignment="Bottom"
+                                          ZIndex="12"
+                                          IsHitTestVisible="False">
+                                        <Border Classes="MonitorChargeBadge"
+                                                Margin="0"
+                                                IsVisible="{Binding HasAvailableCount}">
+                                            <TextBlock Classes="MonitorChargeText"
+                                                       Text="{Binding AvailableCountText}" />
+                                        </Border>
+                                        <TextBlock Grid.Column="1"
+                                                   Classes="MonitorCooldownText"
+                                                   Margin="3,0,3,3"
+                                                   HorizontalAlignment="Stretch"
+                                                   TextAlignment="Right"
+                                                   Text="{Binding CooldownRemainingText}"
+                                                   IsVisible="{Binding HasCooldown}" />
+                                    </Grid>
+                                    <controls:PerimeterProgressBar Classes="MonitorBuffPerimeter"
+                                                                   Value="{Binding BuffProgressValue}"
+                                                                   IsVisible="{Binding HasBuff}"
+                                                                   IsHitTestVisible="False" />
                                 </Grid>
-                                <controls:PerimeterProgressBar Classes="MonitorBuffPerimeter"
-                                                               Value="{Binding BuffProgressValue}"
-                                                               IsVisible="{Binding HasBuff}"
-                                                               IsHitTestVisible="False" />
                             </Grid>
-                        </Grid>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
 
-            <Border Classes="MonitorWidthResizeGrip"
-                    Grid.RowSpan="2"
-                    PointerPressed="ResizeWindow" />
+            <Border x:Name="MonitorWidthResizeGrip"
+                    Classes="MonitorWidthResizeGrip"
+                    PointerPressed="ResizeGripPointerPressed"
+                    PointerMoved="ResizeGripPointerMoved"
+                    PointerReleased="ResizeGripPointerReleased"
+                    PointerCaptureLost="ResizeGripPointerCaptureLost">
+                <Path Classes="Glyph"
+                      Width="8"
+                      Height="14"
+                      Stroke="{StaticResource AppBrush.Accent}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource grip-vertical}" />
+            </Border>
+
+            <controls:HudFrameOverlay Classes="MonitorHudFrame" />
         </Grid>
     </Border>
 </Window>

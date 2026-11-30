@@ -45,7 +45,6 @@ internal static class Packet0336RoundTripParser
         }
 
         result = new Packet0336RoundTrip(
-            // The bias is added to the full clock; its upper bits grow with uptime.
             (long)(clientRawMilliseconds - ClientClockBiasMilliseconds),
             (long)serverRawMilliseconds);
         return true;

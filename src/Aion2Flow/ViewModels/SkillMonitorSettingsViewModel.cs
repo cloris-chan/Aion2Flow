@@ -1,6 +1,9 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using Avalonia.Media;
+using Cloris.Aion2Flow.Controls;
 using Cloris.Aion2Flow.Resources.Catalog;
+using Cloris.Aion2Flow.SceneRuntime.Model;
 using Cloris.Aion2Flow.Services;
 using Cloris.Aion2Flow.Services.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -48,6 +51,12 @@ public sealed partial class SkillMonitorSettingsViewModel : ObservableObject, ID
     [ObservableProperty]
     public partial int SkillMonitorScalePercent { get; set; } = 100;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSearchText))]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    public bool HasSearchText => !string.IsNullOrWhiteSpace(SearchText);
+
     public string BuffSelectionSummary => FormatSelectionSummary(
         "Settings_SkillMonitor_BuffSelectedFormat",
         ResolveSelectedSkillIds(SkillMonitorSelectionKind.Buff).Count);
@@ -67,6 +76,9 @@ public sealed partial class SkillMonitorSettingsViewModel : ObservableObject, ID
 
     [RelayCommand]
     private void ClearAllCooldowns() => UpdateSelection(SkillMonitorSelectionKind.Cooldown, selectAll: false, []);
+
+    [RelayCommand]
+    private void ClearSearch() => SearchText = string.Empty;
 
     public void Dispose()
     {
@@ -131,8 +143,33 @@ public sealed partial class SkillMonitorSettingsViewModel : ObservableObject, ID
             Groups.Add(group);
         }
 
+        ApplySearchFilter(SearchText);
         OnPropertyChanged(nameof(BuffSelectionSummary));
         OnPropertyChanged(nameof(CooldownSelectionSummary));
+    }
+
+    partial void OnSearchTextChanged(string value) => ApplySearchFilter(value);
+
+    private void ApplySearchFilter(string? query)
+    {
+        var trimmed = query?.Trim() ?? string.Empty;
+        var hasFilter = trimmed.Length > 0;
+        foreach (var group in Groups)
+        {
+            var groupMatches = hasFilter && group.DisplayName.Contains(trimmed, StringComparison.CurrentCultureIgnoreCase);
+            var anySkillVisible = false;
+            foreach (var skill in group.Skills)
+            {
+                var visible = !hasFilter || groupMatches || skill.DisplayName.Contains(trimmed, StringComparison.CurrentCultureIgnoreCase);
+                skill.IsVisibleInFilter = visible;
+                if (visible)
+                    anySkillVisible = true;
+            }
+
+            group.IsVisibleInFilter = !hasFilter || anySkillVisible;
+            if (hasFilter && anySkillVisible)
+                group.IsExpanded = true;
+        }
     }
 
     private void OnBuffSelectionChanged(SkillMonitorSkillOption option, bool isSelected)
@@ -238,6 +275,7 @@ public sealed partial class SkillMonitorSettingsViewModel : ObservableObject, ID
     {
         foreach (var group in Groups)
             group.DisplayName = ResolveCategoryName(group.Category);
+        ApplySearchFilter(SearchText);
         OnPropertyChanged(nameof(BuffSelectionSummary));
         OnPropertyChanged(nameof(CooldownSelectionSummary));
     }
@@ -268,6 +306,7 @@ public sealed partial class SkillMonitorClassGroup : ObservableObject
         Action<SkillMonitorSkillOption, bool> cooldownSelectionChanged)
     {
         Category = category;
+        ClassIcon = DisplayIconCache.ResolveClassIcon(MapToCharacterClass(category));
         _displayName = displayName;
         SkillCount = skillCount;
         _buffSelectionChanged = buffSelectionChanged;
@@ -275,6 +314,8 @@ public sealed partial class SkillMonitorClassGroup : ObservableObject
     }
 
     public SkillCategory Category { get; }
+
+    public IImage? ClassIcon { get; }
 
     public string DisplayName
     {
@@ -290,8 +331,13 @@ public sealed partial class SkillMonitorClassGroup : ObservableObject
 
     public string HeaderText => $"{DisplayName} ({SkillCount.ToString(CultureInfo.InvariantCulture)})";
 
+    public override string ToString() => DisplayName;
+
     [ObservableProperty]
     public partial bool IsExpanded { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsVisibleInFilter { get; set; } = true;
 
     public ObservableCollection<SkillMonitorSkillOption> Skills { get; } = [];
 
@@ -300,9 +346,23 @@ public sealed partial class SkillMonitorClassGroup : ObservableObject
 
     internal void NotifyCooldownSelectionChanged(SkillMonitorSkillOption option, bool isSelected)
         => _cooldownSelectionChanged(option, isSelected);
+
+    private static CharacterClass? MapToCharacterClass(SkillCategory category) => category switch
+    {
+        SkillCategory.Gladiator => CharacterClass.Gladiator,
+        SkillCategory.Templar => CharacterClass.Templar,
+        SkillCategory.Assassin => CharacterClass.Assassin,
+        SkillCategory.Ranger => CharacterClass.Ranger,
+        SkillCategory.Sorcerer => CharacterClass.Sorcerer,
+        SkillCategory.Cleric => CharacterClass.Cleric,
+        SkillCategory.Chanter => CharacterClass.Chanter,
+        SkillCategory.Elementalist => CharacterClass.Elementalist,
+        SkillCategory.Brawler => CharacterClass.Brawler,
+        _ => null
+    };
 }
 
-public sealed class SkillMonitorSkillOption : ObservableObject
+public sealed partial class SkillMonitorSkillOption : ObservableObject
 {
     private readonly Action<SkillMonitorSkillOption, bool> _buffSelectionChanged;
     private readonly Action<SkillMonitorSkillOption, bool> _cooldownSelectionChanged;
@@ -332,6 +392,9 @@ public sealed class SkillMonitorSkillOption : ObservableObject
     public string DisplayName { get; }
 
     public string? IconAssetName { get; }
+
+    [ObservableProperty]
+    public partial bool IsVisibleInFilter { get; set; } = true;
 
     public bool IsBuffSelected
     {

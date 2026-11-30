@@ -341,9 +341,6 @@ internal sealed class TcpDownstreamConnectionTracker
             if (_previousConnections.TryGetValue(downstream, out var previous) &&
                 previous.ConnectionOrdinal == expectedConnectionOrdinal)
             {
-                // Keep the immediately previous attempt as a tombstone. Repeated FIN/RST
-                // packets must continue to resolve to the stale ordinal instead of the
-                // current same-tuple attempt.
                 return;
             }
         }
@@ -461,9 +458,6 @@ internal sealed class TcpDownstreamConnectionTracker
             return;
         }
 
-        // The newer handshake failed without replacing the still-valid older attempt.
-        // Restore that attempt as current and retain the failed attempt as a tombstone,
-        // so a delayed FIN/RST can still be rejected by ordinal.
         _connections[connection] = previous;
         _previousConnections[connection] = expiredCurrent;
     }

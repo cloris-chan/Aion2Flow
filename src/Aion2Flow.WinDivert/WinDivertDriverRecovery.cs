@@ -497,7 +497,6 @@ internal sealed class WinDivertDriverRecovery : IWinDivertDriverRecovery
         var resumeHandle = 0u;
         while (true)
         {
-            // Service name pointers remain valid only while their containing buffer is pinned.
             fixed (byte* bufferPointer = buffer)
             {
                 if (unsafe(PInvoke.EnumServicesStatusEx(

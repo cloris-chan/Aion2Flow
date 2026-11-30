@@ -13,13 +13,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
 
-  <!-- Action -->
   <data name="Action_BattleReset" xml:space="preserve"><value>Restablecer combate</value></data>
   <data name="Action_Live" xml:space="preserve"><value>En directo</value></data>
   <data name="Action_SelectAll" xml:space="preserve"><value>Seleccionar todo</value></data>
   <data name="Action_Close" xml:space="preserve"><value>Cerrar</value></data>
 
-  <!-- Settings -->
   <data name="Settings_Title" xml:space="preserve"><value>Ajustes</value></data>
   <data name="Settings_Category_Display" xml:space="preserve"><value>Superposición y visualización</value></data>
   <data name="Settings_Category_Combat" xml:space="preserve"><value>Estadísticas de combate</value></data>
@@ -63,6 +61,7 @@
   <data name="Settings_SkillMonitor_BuffSelectedFormat" xml:space="preserve"><value>Buffs {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_CooldownSelectedFormat" xml:space="preserve"><value>Tiempos de enfriamiento {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_Scale" xml:space="preserve"><value>Escala del monitor</value></data>
+  <data name="Settings_SkillMonitor_SearchPlaceholder" xml:space="preserve"><value>Buscar habilidades…</value></data>
   <data name="Settings_VisibleRows" xml:space="preserve"><value>Filas visibles</value></data>
   <data name="Settings_CombatantStatisticsScope" xml:space="preserve"><value>Ámbito de estadísticas</value></data>
   <data name="Settings_CombatantStatisticsScope_Self" xml:space="preserve"><value>Solo yo</value></data>
@@ -99,7 +98,6 @@
   <data name="Settings_Update_Failed" xml:space="preserve"><value>Error al actualizar</value></data>
   <data name="Settings_Update_CurrentVersionFormat" xml:space="preserve"><value>v{0}</value></data>
 
-  <!-- Status -->
   <data name="Status_Ready" xml:space="preserve"><value>Listo</value></data>
   <data name="Status_DriverReady" xml:space="preserve"><value>WinDivert está activo</value></data>
   <data name="Status_DriverIdle" xml:space="preserve"><value>WinDivert está inactivo</value></data>
@@ -111,18 +109,15 @@
   <data name="Status_LatencyMeasured" xml:space="preserve"><value>Latencia de ida y vuelta del juego</value></data>
   <data name="Status_LatencyUnavailable" xml:space="preserve"><value>Aún no hay una medición de latencia</value></data>
 
-  <!-- Direction (Outgoing/Incoming and their counterpart aliases) -->
   <data name="Direction_Outgoing" xml:space="preserve"><value>Saliente</value></data>
   <data name="Direction_Incoming" xml:space="preserve"><value>Entrante</value></data>
   <data name="Direction_Targets" xml:space="preserve"><value>Objetivos</value></data>
   <data name="Direction_Sources" xml:space="preserve"><value>Orígenes</value></data>
 
-  <!-- Combat category -->
   <data name="Category_Damage" xml:space="preserve"><value>Daño</value></data>
   <data name="Category_Healing" xml:space="preserve"><value>Curación</value></data>
   <data name="Category_Shield" xml:space="preserve"><value>Barrera</value></data>
 
-  <!-- Empty-state placeholders -->
   <data name="Empty_History" xml:space="preserve"><value>No hay combates archivados</value></data>
   <data name="Empty_Combatants" xml:space="preserve"><value>Todavía no hay datos de combate</value></data>
   <data name="Empty_Skills" xml:space="preserve"><value>No hay datos de habilidades</value></data>
@@ -138,7 +133,6 @@
   <data name="CharacterClass_Chanter" xml:space="preserve"><value>Cantor</value></data>
   <data name="CharacterClass_Brawler" xml:space="preserve"><value>Luchador</value></data>
 
-  <!-- Aggregate metrics (full names, used as labels and table headers) -->
   <data name="Metric_Total" xml:space="preserve"><value>Total</value></data>
   <data name="Metric_Dps" xml:space="preserve"><value>DPS</value></data>
   <data name="Metric_Hps" xml:space="preserve"><value>HPS</value></data>
@@ -153,7 +147,6 @@
   <data name="Metric_HealingHits" xml:space="preserve"><value>Curaciones</value></data>
   <data name="Metric_ShieldHits" xml:space="preserve"><value>Aplicaciones de barrera</value></data>
 
-  <!-- Short metric names (column headers / metric tiles where space is tight) -->
   <data name="MetricShort_Damage" xml:space="preserve"><value>Daño</value></data>
   <data name="MetricShort_Heal" xml:space="preserve"><value>Curación</value></data>
   <data name="MetricShort_Hot" xml:space="preserve"><value>Curación periódica</value></data>
@@ -162,7 +155,6 @@
   <data name="MetricShort_PeriodicDamage" xml:space="preserve"><value>Daño periódico</value></data>
   <data name="MetricShort_PeriodicHits" xml:space="preserve"><value>Impactos periódicos</value></data>
 
-  <!-- Combat stats (shared between summary tiles and column headers) -->
   <data name="Stat_Critical" xml:space="preserve"><value>Crítico</value></data>
   <data name="Stat_Perfect" xml:space="preserve"><value>Perforación</value></data>
   <data name="Stat_Smite" xml:space="preserve"><value>Doble</value></data>
@@ -178,7 +170,6 @@
   <data name="Stat_Evade" xml:space="preserve"><value>Evasión</value></data>
   <data name="Stat_Invincible" xml:space="preserve"><value>Invencibilidad</value></data>
 
-  <!-- UI-specific column headers that don't fit other categories -->
   <data name="Column_History" xml:space="preserve"><value>Historial</value></data>
   <data name="Column_Skill" xml:space="preserve"><value>Habilidad</value></data>
   <data name="Column_Direct" xml:space="preserve"><value>Directo</value></data>
@@ -264,7 +255,6 @@
   <data name="Playback_Track_Other" xml:space="preserve"><value>Otros</value></data>
   <data name="Playback_Mechanic_HitAttemptFormat" xml:space="preserve"><value>Impactos {0}/{1}</value></data>
 
-  <!-- Battle scene labels (used in archived battle history) -->
   <data name="Scene_Activation" xml:space="preserve"><value>Inicio de escena</value></data>
   <data name="Scene_Combat" xml:space="preserve"><value>Escena de combate</value></data>
   <data name="Scene_Teardown" xml:space="preserve"><value>Fin de escena</value></data>

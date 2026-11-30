@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Cloris.Aion2Flow.Controls"
              xmlns:views="clr-namespace:Cloris.Aion2Flow.Views"
              xmlns:vm="clr-namespace:Cloris.Aion2Flow.ViewModels"
              x:Class="Cloris.Aion2Flow.Views.CombatantDetailsFlyoutView"
@@ -10,6 +11,9 @@
             MaxWidth="1080"
             Height="720"
             MaxHeight="720">
-        <views:CombatantDetailsView />
+        <Grid>
+            <views:CombatantDetailsView />
+            <controls:HudFrameOverlay Classes="DetailFlyoutFrame" />
+        </Grid>
     </Border>
 </UserControl>

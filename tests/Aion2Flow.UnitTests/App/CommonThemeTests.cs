@@ -12,6 +12,43 @@ namespace Cloris.Aion2Flow.Tests.App;
 [Collection(AvaloniaTestCollection.Name)]
 public sealed class CommonThemeTests
 {
+    [Fact]
+    public void ProgressBarShowsActivityBeforeDownloadProgressIsKnown()
+    {
+        AvaloniaTestHost.Run(() =>
+        {
+            var progress = new ProgressBar { Width = 240, IsIndeterminate = true };
+            var window = new Window { Content = progress };
+
+            try
+            {
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+
+                var indicators = progress.GetTemplateDescendants().OfType<Border>().ToArray();
+                var activity = indicators.Single(border => border.Name == "PART_IndeterminateIndicator");
+                var fill = indicators.Single(border => border.Name == "PART_Indicator");
+                Assert.True(activity.IsVisible);
+                Assert.True(activity.Bounds.Width > 0);
+                Assert.False(fill.IsVisible);
+                Assert.InRange(progress.Bounds.Height, 5d, 7d);
+
+                progress.IsIndeterminate = false;
+                progress.Value = 50;
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.False(activity.IsVisible);
+                Assert.True(fill.IsVisible);
+                Assert.InRange(fill.Bounds.Width / progress.Bounds.Width, 0.45d, 0.55d);
+            }
+            finally
+            {
+                window.Close();
+                Dispatcher.UIThread.RunJobs();
+            }
+        });
+    }
+
     [Theory]
     [InlineData(Orientation.Horizontal)]
     [InlineData(Orientation.Vertical)]

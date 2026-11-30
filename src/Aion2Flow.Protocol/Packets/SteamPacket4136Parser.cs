@@ -23,7 +23,6 @@ internal static class SteamPacket4136Parser
             !reader.TryReadUInt16Le(out var prefix) || !reader.TryReadByte(out var named))
             return false;
 
-        // Observed layout selectors, not a decoded bit-field contract. PURPLE uses different offsets.
         if (named == 0)
         {
             if (prefix is not (0x001c or 0x2004 or 0x2005 or 0x2007 or 0x200c or 0x200d or 0x200f or

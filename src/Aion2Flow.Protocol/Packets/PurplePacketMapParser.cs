@@ -31,7 +31,6 @@ internal static class PurplePacketMapParser
                 result = new(PacketMapEventKind.Arrival, 0);
                 return true;
             case 0x0140:
-                // The extended status also occurs during same-map progress, before arrival.
                 if (body.Length == 24 && body[4] <= 1 && body[14] == 1 && body[15] == 2 &&
                     (body[4] != 0 || body[5..13].IndexOfAnyExcept((byte)0) < 0))
                 {

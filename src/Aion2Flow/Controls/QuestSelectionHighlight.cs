@@ -504,7 +504,6 @@ internal sealed class QuestCompletionEdgeSkiaProgram
         """;
 
     [ThreadStatic]
-    // Native shader resources stay on the compositor thread that created them.
     private static QuestCompletionEdgeSkiaProgram? s_current;
 
     private readonly SKRuntimeEffect _effect;
@@ -687,7 +686,6 @@ internal sealed class QuestFlowMaterialSkiaProgram
         """;
 
     [ThreadStatic]
-    // Native shader resources stay on the compositor thread that created them.
     private static QuestFlowMaterialSkiaProgram? s_current;
 
     private readonly SKRuntimeEffect _effect;
@@ -832,7 +830,6 @@ internal sealed class QuestSelectionParticleSkiaProgram
         """;
 
     [ThreadStatic]
-    // Native shader resources stay on the compositor thread that created them.
     private static QuestSelectionParticleSkiaProgram? s_current;
 
     private readonly SKRuntimeEffect _effect;

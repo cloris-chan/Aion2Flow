@@ -1,14 +1,18 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Cloris.Aion2Flow.Controls"
+        xmlns:vm="clr-namespace:Cloris.Aion2Flow.ViewModels">
     <Styles.Resources>
         <ControlTheme x:Key="SettingsChoiceItemTheme" TargetType="ComboBoxItem">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="2,0,0,0" />
-            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
             <Setter Property="MinHeight" Value="30" />
             <Setter Property="Margin" Value="0,1" />
             <Setter Property="Padding" Value="9,5" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
             <Setter Property="Template">
                 <ControlTemplate>
@@ -31,7 +35,192 @@
                 <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
                 <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
                 <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
             </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="SettingsChoiceTheme" TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="MaxDropDownHeight" Value="308" />
+            <Setter Property="ItemContainerTheme" Value="{StaticResource SettingsChoiceItemTheme}" />
+            <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <Panel>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                <ContentPresenter Name="ContentPresenter"
+                                                  Grid.Column="0"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <Path Name="DropDownArrow"
+                                      Grid.Column="1"
+                                      Data="{StaticResource chevron-down}"
+                                      Width="12"
+                                      Height="12"
+                                      Stretch="Uniform"
+                                      Stroke="{StaticResource AppBrush.TextMuted}"
+                                      StrokeThickness="1.75"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      Margin="0,0,10,0"
+                                      VerticalAlignment="Center"
+                                      RenderTransformOrigin="50%,50%"
+                                      RenderTransform="rotate(0deg)">
+                                    <Path.Transitions>
+                                        <Transitions>
+                                            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.14" />
+                                            <BrushTransition Property="Stroke" Duration="0:0:0.14" />
+                                        </Transitions>
+                                    </Path.Transitions>
+                                </Path>
+                            </Grid>
+
+                            <Popup Name="PART_Popup"
+                                   IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                                   MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                                   MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                   PlacementTarget="border"
+                                   Placement="BottomEdgeAlignedLeft"
+                                   IsLightDismissEnabled="True"
+                                   InheritsTransform="True">
+                                <Border Background="#F60B121B"
+                                        BorderBrush="{StaticResource AppBrush.GoldBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="4">
+                                    <ScrollViewer Classes="AppScrollViewer"
+                                                  HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                                  VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                                        <ItemsPresenter Name="PART_ItemsPresenter"
+                                                        ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#border">
+                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Path#DropDownArrow">
+                <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+            </Style>
+            <Style Selector="^:dropdownopen /template/ Border#border">
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            </Style>
+            <Style Selector="^:dropdownopen /template/ Path#DropDownArrow">
+                <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+                <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="MonitorExpanderToggleTheme" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="HeaderChrome"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <Path Name="ExpandChevron"
+                                  Grid.Column="0"
+                                  Data="{StaticResource chevron-right}"
+                                  Width="12"
+                                  Height="12"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource AppBrush.TextMuted}"
+                                  StrokeThickness="1.75"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  VerticalAlignment="Center"
+                                  RenderTransformOrigin="50%,50%"
+                                  RenderTransform="rotate(0deg)">
+                                <Path.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+                                        <BrushTransition Property="Stroke" Duration="0:0:0.15" />
+                                    </Transitions>
+                                </Path.Transitions>
+                            </Path>
+                            <ContentPresenter Grid.Column="1"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#HeaderChrome">
+                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Path#ExpandChevron">
+                <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
+            </Style>
+            <Style Selector="^:checked /template/ Path#ExpandChevron">
+                <Setter Property="Stroke" Value="{StaticResource AppBrush.Accent}" />
+                <Setter Property="RenderTransform" Value="rotate(90deg)" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="MonitorClassGroupExpanderTheme" TargetType="Expander">
+            <Setter Property="Background" Value="{StaticResource AppBrush.CardGradient}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="10,4,10,8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True">
+                        <StackPanel Orientation="Vertical" Spacing="0">
+                            <ToggleButton Name="PART_toggle"
+                                          Theme="{StaticResource MonitorExpanderToggleTheme}"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                          IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+                            <Border Height="1"
+                                    Background="{StaticResource AppBrush.SeparatorSubtle}"
+                                    IsVisible="{TemplateBinding IsExpanded}" />
+                            <ContentPresenter Name="PART_ContentPresenter"
+                                              Margin="{TemplateBinding Padding}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              IsVisible="{TemplateBinding IsExpanded}" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
         </ControlTheme>
     </Styles.Resources>
 
@@ -43,19 +232,57 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid ColumnDefinitions="184,*">
+                <Grid ColumnDefinitions="218,*">
                     <Border Background="{StaticResource AppBrush.Band}"
                             BorderBrush="{StaticResource AppBrush.Separator}"
-                            BorderThickness="0,0,1,0"
-                            Padding="10,18">
-                        <ScrollViewer Classes="AppScrollViewer" HorizontalScrollBarVisibility="Disabled">
-                            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-                        </ScrollViewer>
+                            BorderThickness="0,0,1,0">
+                        <Grid RowDefinitions="Auto,*,Auto">
+                            <StackPanel Grid.Row="0" Margin="14,16,14,10" Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                    <Image Source="/Assets/Images/Aion2Flow.png"
+                                           Width="30"
+                                           Height="30"
+                                           Stretch="Uniform" />
+                                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                                        <TextBlock Text="Aion2Flow"
+                                                   FontSize="{StaticResource AppFontSize.Emphasis}"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource AppBrush.Text}" />
+                                        <TextBlock x:DataType="Window"
+                                                   Text="{Binding Title, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                                                   FontSize="{StaticResource AppFontSize.Caption}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource AppBrush.Accent}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Height="1" Background="{StaticResource AppBrush.GoldRuleGradient}" />
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="1"
+                                          Classes="AppScrollViewer"
+                                          Padding="10,2"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+
+                            <Border Grid.Row="2"
+                                    x:DataType="vm:SettingsViewModel"
+                                    BorderBrush="{StaticResource AppBrush.SeparatorSubtle}"
+                                    BorderThickness="0,1,0,0"
+                                    Padding="16,10">
+                                <TextBlock Text="{Binding CurrentVersionText}"
+                                           FontSize="{StaticResource AppFontSize.Caption}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource AppBrush.TextSubtle}" />
+                            </Border>
+                        </Grid>
                     </Border>
-                    <ContentPresenter Name="PART_SelectedContentHost"
-                                      Grid.Column="1"
-                                      Content="{TemplateBinding SelectedContent}"
-                                      ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+
+                    <Border Grid.Column="1" Background="{StaticResource AppBrush.Canvas}">
+                        <ContentPresenter Name="PART_SelectedContentHost"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                    </Border>
                 </Grid>
             </ControlTemplate>
         </Setter>
@@ -69,18 +296,46 @@
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}"
+                <Border Name="CategoryChrome"
+                        Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="2,0,0,0"
+                        BorderThickness="1"
                         CornerRadius="4"
-                        Padding="{TemplateBinding Padding}">
-                    <TextBlock Text="{TemplateBinding Header}"
-                               Foreground="{TemplateBinding Foreground}"
-                               TextWrapping="Wrap"
-                               VerticalAlignment="Center" />
+                        Padding="0">
+                    <Grid ColumnDefinitions="3,*" ColumnSpacing="0">
+                        <Border Name="ActiveAccentBar"
+                                Grid.Column="0"
+                                Width="3"
+                                Margin="0,5"
+                                CornerRadius="1.5"
+                                Background="Transparent" />
+                        <Grid Grid.Column="1"
+                              ColumnDefinitions="Auto,*"
+                              ColumnSpacing="10"
+                              Margin="{TemplateBinding Padding}">
+                            <Path Name="CategoryIcon"
+                                  Grid.Column="0"
+                                  Data="{Binding (controls:HudChrome.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                                  Width="15"
+                                  Height="15"
+                                  Stretch="Uniform"
+                                  Stroke="{StaticResource AppBrush.TextSubtle}"
+                                  StrokeThickness="1.5"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  VerticalAlignment="Center"
+                                  IsVisible="{Binding (controls:HudChrome.Icon), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{TemplateBinding Header}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -88,11 +343,20 @@
             <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
             <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
         </Style>
+        <Style Selector="^:pointerover /template/ Path#CategoryIcon">
+            <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+        </Style>
         <Style Selector="^:selected">
             <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
-            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
             <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
             <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#ActiveAccentBar">
+            <Setter Property="Background" Value="{StaticResource AppBrush.Accent}" />
+        </Style>
+        <Style Selector="^:selected /template/ Path#CategoryIcon">
+            <Setter Property="Stroke" Value="{StaticResource AppBrush.AccentStrong}" />
         </Style>
     </Style>
 
@@ -102,83 +366,179 @@
     <Style Selector="StackPanel.SettingsPage">
         <Setter Property="Spacing" Value="14" />
     </Style>
+
+    <Style Selector="StackPanel.SettingsPageHeader">
+        <Setter Property="Spacing" Value="8" />
+    </Style>
     <Style Selector="TextBlock.SettingsPageTitle">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Title}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
+    <Style Selector="Border.SettingsPageRule">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.GoldRuleGradient}" />
+    </Style>
+
     <Style Selector="Border.SettingsGroup">
-        <Setter Property="Background" Value="{StaticResource AppBrush.Surface}" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.CardGradient}" />
         <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Padding" Value="14" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="16,14" />
+    </Style>
+
+    <Style Selector="Border.SettingsGroupDivider">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.SeparatorSubtle}" />
+        <Setter Property="Margin" Value="0,2" />
+    </Style>
+
+    <Style Selector="StackPanel.SettingsGroupHeader">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style Selector="Border.SettingsGroupAccent">
+        <Setter Property="Width" Value="2" />
+        <Setter Property="Height" Value="13" />
+        <Setter Property="CornerRadius" Value="1" />
+        <Setter Property="Background" Value="{StaticResource AppBrush.Accent}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="TextBlock.SettingsGroupTitle">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Primary}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+
     <Style Selector="TextBlock.SettingsLabel">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="TextBlock.SettingsValue">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style Selector="Border.SettingsValuePill">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
     <Style Selector="TextBlock.SettingsHint">
         <Setter Property="Foreground" Value="{StaticResource AppBrush.TextMuted}" />
         <Setter Property="FontSize" Value="{StaticResource AppFontSize.Body}" />
         <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
-    <Style Selector="TextBlock.SettingsWarning">
-        <Setter Property="Foreground" Value="{StaticResource AppBrush.Accent}" />
-    </Style>
-    <Style Selector="ComboBox.SettingsChoice">
-        <Setter Property="Background" Value="{StaticResource AppBrush.Band}" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Padding" Value="10,5" />
-        <Setter Property="MaxDropDownHeight" Value="308" />
-        <Setter Property="ItemContainerTheme" Value="{StaticResource SettingsChoiceItemTheme}" />
-        <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <Style Selector="ComboBox.SettingsChoice:dropdownopen /template/ Border#border">
-        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+
+    <Style Selector="Border.SettingsInfoCallout">
+        <Setter Property="Background" Value="#14183846" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.CyanBorder}" />
+        <Setter Property="BorderThickness" Value="2,1,1,1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="10,8" />
     </Style>
-    <Style Selector="ComboBox.SettingsChoice /template/ Popup#PART_Popup > Border">
-        <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
-        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
-        <Setter Property="CornerRadius" Value="5" />
-        <Setter Property="Padding" Value="4" />
+
+    <Style Selector="Border.SettingsAlertBanner">
+        <Setter Property="Background" Value="{StaticResource AppBrush.DangerSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.DangerBorder}" />
+        <Setter Property="BorderThickness" Value="2,1,1,1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="10,8" />
     </Style>
-    <Style Selector="ComboBox.SettingsChoice /template/ Popup#PART_Popup > Border > ScrollViewer /template/ ScrollBar">
-        <Setter Property="Theme" Value="{StaticResource CommonScrollbarTheme}" />
+    <Style Selector="TextBlock.SettingsWarning">
+        <Setter Property="Foreground" Value="#FFB8BF" />
+        <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
+
+    <Style Selector="ComboBox.SettingsChoice">
+        <Setter Property="Theme" Value="{StaticResource SettingsChoiceTheme}" />
+    </Style>
+
     <Style Selector="Border.SettingsHotkeyEditor">
         <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
         <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="Padding" Value="10,8" />
-        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="MinHeight" Value="42" />
         <Setter Property="Cursor" Value="Hand" />
         <Style Selector="^:pointerover">
             <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
         </Style>
         <Style Selector="^:focus">
             <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
         </Style>
+        <Style Selector="^.capturing">
+            <Setter Property="Background" Value="#141E3845" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
+        </Style>
     </Style>
+
+    <Style Selector="Border.SettingsKeycap">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+        <Setter Property="BorderThickness" Value="1,1,1,2" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="MinWidth" Value="72" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.SettingsHotkeyEditor.capturing Border.SettingsKeycap">
+        <Setter Property="Background" Value="#244DD4F0" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AetherStrong}" />
+    </Style>
+    <Style Selector="Border.SettingsHotkeyEditor.capturing TextBlock.SettingsValue">
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AetherStrong}" />
+    </Style>
+
     <Style Selector="Button.SettingsClearHotkey">
-        <Setter Property="Width" Value="36" />
+        <Setter Property="Width" Value="40" />
         <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
         <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
     <Style Selector="Button.SettingsClearHotkey Path.Glyph">
         <Setter Property="Stroke" Value="{StaticResource AppBrush.TextMuted}" />
+    </Style>
+    <Style Selector="Button.SettingsClearHotkey:pointerover">
+        <Setter Property="Background" Value="{StaticResource AppBrush.DangerSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.DangerBorder}" />
+    </Style>
+    <Style Selector="Button.SettingsClearHotkey:pointerover Path.Glyph">
+        <Setter Property="Stroke" Value="{StaticResource AppBrush.Text}" />
+    </Style>
+
+    <Style Selector="Border.MonitorSearchCard">
+        <Setter Property="Background" Value="{StaticResource AppBrush.CardGradient}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="Border.MonitorSummaryPill">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Expander.MonitorClassGroup">
+        <Setter Property="Theme" Value="{StaticResource MonitorClassGroupExpanderTheme}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
     </Style>
 </Styles>

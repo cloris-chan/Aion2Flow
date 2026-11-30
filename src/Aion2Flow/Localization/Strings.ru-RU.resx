@@ -13,13 +13,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
 
-  <!-- Action -->
   <data name="Action_BattleReset" xml:space="preserve"><value>Сбросить бой</value></data>
   <data name="Action_Live" xml:space="preserve"><value>Текущий бой</value></data>
   <data name="Action_SelectAll" xml:space="preserve"><value>Выбрать всё</value></data>
   <data name="Action_Close" xml:space="preserve"><value>Закрыть</value></data>
 
-  <!-- Settings -->
   <data name="Settings_Title" xml:space="preserve"><value>Настройки</value></data>
   <data name="Settings_Category_Display" xml:space="preserve"><value>Оверлей и отображение</value></data>
   <data name="Settings_Category_Combat" xml:space="preserve"><value>Боевая статистика</value></data>
@@ -63,6 +61,7 @@
   <data name="Settings_SkillMonitor_BuffSelectedFormat" xml:space="preserve"><value>Усиления {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_CooldownSelectedFormat" xml:space="preserve"><value>Перезарядка {0}/{1}</value></data>
   <data name="Settings_SkillMonitor_Scale" xml:space="preserve"><value>Масштаб монитора</value></data>
+  <data name="Settings_SkillMonitor_SearchPlaceholder" xml:space="preserve"><value>Поиск умений…</value></data>
   <data name="Settings_VisibleRows" xml:space="preserve"><value>Видимые строки</value></data>
   <data name="Settings_CombatantStatisticsScope" xml:space="preserve"><value>Область статистики</value></data>
   <data name="Settings_CombatantStatisticsScope_Self" xml:space="preserve"><value>Только я</value></data>
@@ -99,7 +98,6 @@
   <data name="Settings_Update_Failed" xml:space="preserve"><value>Ошибка обновления</value></data>
   <data name="Settings_Update_CurrentVersionFormat" xml:space="preserve"><value>v{0}</value></data>
 
-  <!-- Status -->
   <data name="Status_Ready" xml:space="preserve"><value>Готово</value></data>
   <data name="Status_DriverReady" xml:space="preserve"><value>WinDivert активен</value></data>
   <data name="Status_DriverIdle" xml:space="preserve"><value>WinDivert неактивен</value></data>
@@ -111,18 +109,15 @@
   <data name="Status_LatencyMeasured" xml:space="preserve"><value>Задержка до игрового сервера (RTT)</value></data>
   <data name="Status_LatencyUnavailable" xml:space="preserve"><value>Задержка ещё не измерена</value></data>
 
-  <!-- Direction (Outgoing/Incoming and their counterpart aliases) -->
   <data name="Direction_Outgoing" xml:space="preserve"><value>Исходящие</value></data>
   <data name="Direction_Incoming" xml:space="preserve"><value>Входящие</value></data>
   <data name="Direction_Targets" xml:space="preserve"><value>Цели</value></data>
   <data name="Direction_Sources" xml:space="preserve"><value>Источники</value></data>
 
-  <!-- Combat category -->
   <data name="Category_Damage" xml:space="preserve"><value>Урон</value></data>
   <data name="Category_Healing" xml:space="preserve"><value>Исцеление</value></data>
   <data name="Category_Shield" xml:space="preserve"><value>Защитная оболочка</value></data>
 
-  <!-- Empty-state placeholders -->
   <data name="Empty_History" xml:space="preserve"><value>Нет сохранённых боёв</value></data>
   <data name="Empty_Combatants" xml:space="preserve"><value>Данных о бое пока нет</value></data>
   <data name="Empty_Skills" xml:space="preserve"><value>Нет данных об умениях</value></data>
@@ -138,7 +133,6 @@
   <data name="CharacterClass_Chanter" xml:space="preserve"><value>Чародей</value></data>
   <data name="CharacterClass_Brawler" xml:space="preserve"><value>Мастер кулака</value></data>
 
-  <!-- Aggregate metrics (full names, used as labels and table headers) -->
   <data name="Metric_Total" xml:space="preserve"><value>Всего</value></data>
   <data name="Metric_Dps" xml:space="preserve"><value>DPS</value></data>
   <data name="Metric_Hps" xml:space="preserve"><value>HPS</value></data>
@@ -153,7 +147,6 @@
   <data name="Metric_HealingHits" xml:space="preserve"><value>Случаи исцеления</value></data>
   <data name="Metric_ShieldHits" xml:space="preserve"><value>Наложения оболочки</value></data>
 
-  <!-- Short metric names (column headers / metric tiles where space is tight) -->
   <data name="MetricShort_Damage" xml:space="preserve"><value>Урон</value></data>
   <data name="MetricShort_Heal" xml:space="preserve"><value>Исцеление</value></data>
   <data name="MetricShort_Hot" xml:space="preserve"><value>Периодическое исцеление</value></data>
@@ -162,7 +155,6 @@
   <data name="MetricShort_PeriodicDamage" xml:space="preserve"><value>Периодический урон</value></data>
   <data name="MetricShort_PeriodicHits" xml:space="preserve"><value>Периодические попадания</value></data>
 
-  <!-- Combat stats (shared between summary tiles and column headers) -->
   <data name="Stat_Critical" xml:space="preserve"><value>Крит. удар</value></data>
   <data name="Stat_Perfect" xml:space="preserve"><value>Совершенный удар</value></data>
   <data name="Stat_Smite" xml:space="preserve"><value>Мощный удар</value></data>
@@ -178,7 +170,6 @@
   <data name="Stat_Evade" xml:space="preserve"><value>Уклонение</value></data>
   <data name="Stat_Invincible" xml:space="preserve"><value>Неуязвимость</value></data>
 
-  <!-- UI-specific column headers that don't fit other categories -->
   <data name="Column_History" xml:space="preserve"><value>История</value></data>
   <data name="Column_Skill" xml:space="preserve"><value>Умения</value></data>
   <data name="Column_Direct" xml:space="preserve"><value>Прямые</value></data>
@@ -264,7 +255,6 @@
   <data name="Playback_Track_Other" xml:space="preserve"><value>Прочее</value></data>
   <data name="Playback_Mechanic_HitAttemptFormat" xml:space="preserve"><value>Попадания {0}/{1}</value></data>
 
-  <!-- Battle scene labels (used in archived battle history) -->
   <data name="Scene_Activation" xml:space="preserve"><value>Начало сцены</value></data>
   <data name="Scene_Combat" xml:space="preserve"><value>Боевая сцена</value></data>
   <data name="Scene_Teardown" xml:space="preserve"><value>Конец сцены</value></data>

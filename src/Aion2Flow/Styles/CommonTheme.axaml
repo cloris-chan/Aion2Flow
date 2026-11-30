@@ -4,26 +4,95 @@
         xmlns:media="clr-namespace:Avalonia.Media;assembly=Avalonia.Base">
     <Styles.Resources>
         <media:FontFamily x:Key="AppFontFamily">Segoe UI</media:FontFamily>
+        <x:Double x:Key="AppFontSize.Micro">10</x:Double>
         <x:Double x:Key="AppFontSize.Caption">11</x:Double>
         <x:Double x:Key="AppFontSize.Body">12</x:Double>
         <x:Double x:Key="AppFontSize.Primary">13</x:Double>
         <x:Double x:Key="AppFontSize.Emphasis">15</x:Double>
         <x:Double x:Key="AppFontSize.Title">18</x:Double>
 
-        <Color x:Key="AppColor.Canvas">#080C10</Color>
+        <Color x:Key="AppColor.Canvas">#070B10</Color>
         <SolidColorBrush x:Key="AppBrush.Canvas" Color="{StaticResource AppColor.Canvas}" />
-        <SolidColorBrush x:Key="AppBrush.Band">#0C1217</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.Surface">#111920</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.SurfaceRaised">#151F27</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.SurfaceHover">#1A2730</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.SurfaceSelected">#222B2E</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.Separator">#2B3944</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.SeparatorStrong">#526676</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.Text">#F1F6FB</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.TextMuted">#B0C1D0</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.TextSubtle">#8595A2</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.Accent">#E3C78C</SolidColorBrush>
-        <SolidColorBrush x:Key="AppBrush.AccentStrong">#F0DCA8</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Band">#0B1119</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Field">#0A1018</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Surface">#101822</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.SurfaceRaised">#16212E</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.SurfaceHover">#1D2C3D</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.SurfaceSelected">#182936</SolidColorBrush>
+
+        <LinearGradientBrush x:Key="AppBrush.HeaderGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#141F2C" Offset="0" />
+            <GradientStop Color="#0C131C" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.CardGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#121C28" Offset="0" />
+            <GradientStop Color="#0D141E" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.ButtonGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#1A2736" Offset="0" />
+            <GradientStop Color="#121B26" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.ButtonHoverGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Color="#233447" Offset="0" />
+            <GradientStop Color="#182534" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.GoldRuleGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#00DFC285" Offset="0" />
+            <GradientStop Color="#66DFC285" Offset="0.18" />
+            <GradientStop Color="#A8F6E5BE" Offset="0.5" />
+            <GradientStop Color="#66DFC285" Offset="0.82" />
+            <GradientStop Color="#00DFC285" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.AetherRuleGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#004DD4F0" Offset="0" />
+            <GradientStop Color="#584DD4F0" Offset="0.18" />
+            <GradientStop Color="#889EEFFF" Offset="0.5" />
+            <GradientStop Color="#584DD4F0" Offset="0.82" />
+            <GradientStop Color="#004DD4F0" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AppBrush.GaugeFillGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Color="#1E8BA8" Offset="0" />
+            <GradientStop Color="#4DD4F0" Offset="0.6" />
+            <GradientStop Color="#DFC285" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="AppBrush.Separator">#233344</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.SeparatorSubtle">#182534</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.SeparatorStrong">#3D5770</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.BevelHighlight">#18FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.GoldBorder">#66DFC285</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.GoldBorderStrong">#B8DFC285</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.CyanBorder">#784DD4F0</SolidColorBrush>
+
+        <SolidColorBrush x:Key="AppBrush.Text">#F2F7FC</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.TextMuted">#ACC0D4</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.TextSubtle">#73889E</SolidColorBrush>
+
+        <SolidColorBrush x:Key="AppBrush.Accent">#DFC285</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AccentStrong">#F6E5BE</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AccentMuted">#9E8450</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AccentSoft">#24DFC285</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Aether">#4DD4F0</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AetherStrong">#9EEFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AetherMuted">#1C7C94</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.AetherSoft">#224DD4F0</SolidColorBrush>
+
+        <SolidColorBrush x:Key="AppBrush.Damage">#EC556E</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.DamageSoft">#24DF214A</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.DamageShareFill">#52E03452</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Healing">#4BD88A</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.HealingSoft">#2422B86A</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.HealingShareFill">#4828B86A</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Shield">#58C7F8</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.ShieldSoft">#24208EC4</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.ShieldShareFill">#482894D4</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Resource">#B388FF</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.ResourceSoft">#247A4CE0</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Success">#5CE092</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Warning">#F2C55C</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.Danger">#F06A76</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.DangerSoft">#2E8C2434</SolidColorBrush>
+        <SolidColorBrush x:Key="AppBrush.DangerBorder">#8CF06A76</SolidColorBrush>
 
         <StaticResource x:Key="ThemeAccentBrush" ResourceKey="AppBrush.Accent" />
         <StaticResource x:Key="HighlightBrush" ResourceKey="AppBrush.Accent" />
@@ -36,22 +105,29 @@
         <StaticResource x:Key="ThemeBorderHighBrush" ResourceKey="AppBrush.TextSubtle" />
 
         <Template x:Key="AppFocusAdorner">
-            <Border BorderBrush="{StaticResource AppBrush.Accent}"
+            <Border BorderBrush="{StaticResource AppBrush.Aether}"
                     BorderThickness="1"
-                    CornerRadius="4"
+                    CornerRadius="3"
                     IsHitTestVisible="False" />
         </Template>
 
         <ControlTheme x:Key="AppButtonTheme" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
-            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+            <Setter Property="Background" Value="{StaticResource AppBrush.ButtonGradient}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="CornerRadius" Value="3" />
             <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
             <Setter Property="Template">
                 <ControlTemplate>
                     <ContentPresenter Name="PART_ContentPresenter"
@@ -68,15 +144,319 @@
                 </ControlTemplate>
             </Setter>
             <Style Selector="^:pointerover">
-                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
-                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+                <Setter Property="Background" Value="{StaticResource AppBrush.ButtonHoverGradient}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+                <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
             </Style>
             <Style Selector="^:pressed">
                 <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.42" />
+                <Setter Property="Cursor" Value="Arrow" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="AppCheckBoxTheme" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Border Name="CheckBoxFrame"
+                                Width="16"
+                                Height="16"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                VerticalAlignment="Center">
+                            <Panel>
+                                <Path Name="CheckGlyph"
+                                      Data="M 3.5 8 L 6.5 11 L 12.5 4.5"
+                                      Stroke="{StaticResource AppBrush.AetherStrong}"
+                                      StrokeThickness="2"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      IsVisible="False" />
+                                <Border Name="IndeterminateGlyph"
+                                        Width="8"
+                                        Height="2"
+                                        CornerRadius="1"
+                                        Background="{StaticResource AppBrush.AccentStrong}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsVisible="False" />
+                            </Panel>
+                        </Border>
+                        <ContentPresenter Name="ContentPresenter"
+                                          Grid.Column="1"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True"
+                                          IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#CheckBoxFrame">
+                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#CheckBoxFrame">
+                <Setter Property="Background" Value="#143746" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
+            </Style>
+            <Style Selector="^:checked /template/ Path#CheckGlyph">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:indeterminate /template/ Border#CheckBoxFrame">
+                <Setter Property="Background" Value="#242C22" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            </Style>
+            <Style Selector="^:indeterminate /template/ Border#IndeterminateGlyph">
+                <Setter Property="IsVisible" Value="True" />
             </Style>
             <Style Selector="^:disabled">
                 <Setter Property="Opacity" Value="0.45" />
                 <Setter Property="Cursor" Value="Arrow" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="AppHudSwitchTheme" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Padding" Value="0,2" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                            <ContentPresenter Name="ContentPresenter"
+                                              Grid.Column="0"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                            <Border Name="SwitchTrack"
+                                    Grid.Column="1"
+                                    Width="36"
+                                    Height="18"
+                                    CornerRadius="9"
+                                    Padding="2"
+                                    Background="{StaticResource AppBrush.Field}"
+                                    BorderBrush="{StaticResource AppBrush.SeparatorStrong}"
+                                    BorderThickness="1"
+                                    VerticalAlignment="Center">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Background" Duration="0:0:0.14" />
+                                        <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                                    </Transitions>
+                                </Border.Transitions>
+                                <Border Name="SwitchThumb"
+                                        Width="12"
+                                        Height="12"
+                                        CornerRadius="6"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource AppBrush.TextSubtle}"
+                                        RenderTransform="translateX(0px)">
+                                    <Border.Transitions>
+                                        <Transitions>
+                                            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.14" />
+                                            <BrushTransition Property="Background" Duration="0:0:0.14" />
+                                        </Transitions>
+                                    </Border.Transitions>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#SwitchTrack">
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#SwitchThumb">
+                <Setter Property="Background" Value="{StaticResource AppBrush.TextMuted}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#SwitchTrack">
+                <Setter Property="Background" Value="#153B49" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#SwitchThumb">
+                <Setter Property="Background" Value="{StaticResource AppBrush.AccentStrong}" />
+                <Setter Property="RenderTransform" Value="translateX(18px)" />
+            </Style>
+            <Style Selector="^:checked:pointerover /template/ Border#SwitchTrack">
+                <Setter Property="Background" Value="#1B4A5B" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AetherStrong}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+                <Setter Property="Cursor" Value="Arrow" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="HudSliderTrackButtonTheme" TargetType="RepeatButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="MinHeight" Value="18" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent" VerticalAlignment="Stretch">
+                        <Border Height="4"
+                                CornerRadius="2"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="HudSliderThumbTheme" TargetType="Thumb">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Accent}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel Width="14" Height="14">
+                        <Border CornerRadius="7"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1.5" />
+                        <Border Width="4"
+                                Height="4"
+                                CornerRadius="2"
+                                Background="{StaticResource AppBrush.AccentStrong}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AccentStrong}" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceSelected}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AetherStrong}" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="AppSliderTheme" TargetType="Slider">
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusAdorner" Value="{StaticResource AppFocusAdorner}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Track Name="PART_Track"
+                           MinHeight="20"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           Orientation="Horizontal">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_DecreaseButton"
+                                          Theme="{StaticResource HudSliderTrackButtonTheme}"
+                                          Background="{StaticResource AppBrush.GaugeFillGradient}"
+                                          Focusable="False" />
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_IncreaseButton"
+                                          Theme="{StaticResource HudSliderTrackButtonTheme}"
+                                          Background="{StaticResource AppBrush.Field}"
+                                          BorderBrush="{StaticResource AppBrush.Separator}"
+                                          BorderThickness="1"
+                                          Focusable="False" />
+                        </Track.IncreaseButton>
+                        <Thumb Theme="{StaticResource HudSliderThumbTheme}" />
+                    </Track>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="AppTextBoxTheme" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="CaretBrush" Value="{StaticResource AppBrush.AetherStrong}" />
+            <Setter Property="SelectionBrush" Value="#484DD4F0" />
+            <Setter Property="SelectionForegroundBrush" Value="{StaticResource AppBrush.Text}" />
+            <Setter Property="PlaceholderForeground" Value="{StaticResource AppBrush.TextSubtle}" />
+            <Setter Property="Padding" Value="9,6" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusAdorner" Value="{x:Null}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="PART_BorderElement"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <ContentPresenter Grid.Column="0"
+                                              Content="{TemplateBinding InnerLeftContent}"
+                                              VerticalAlignment="Center" />
+                            <ScrollViewer Name="PART_ScrollViewer"
+                                          Grid.Column="1"
+                                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                                <Panel Margin="{TemplateBinding Padding}">
+                                    <TextBlock Name="PART_Watermark"
+                                               Text="{TemplateBinding PlaceholderText}"
+                                               Foreground="{TemplateBinding PlaceholderForeground}"
+                                               FontSize="{TemplateBinding FontSize}"
+                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                               TextAlignment="{TemplateBinding TextAlignment}"
+                                               IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                               IsHitTestVisible="False" />
+                                    <TextPresenter Name="PART_TextPresenter"
+                                                   Text="{TemplateBinding Text}"
+                                                   CaretIndex="{TemplateBinding CaretIndex}"
+                                                   SelectionStart="{TemplateBinding SelectionStart}"
+                                                   SelectionEnd="{TemplateBinding SelectionEnd}"
+                                                   TextAlignment="{TemplateBinding TextAlignment}"
+                                                   TextWrapping="{TemplateBinding TextWrapping}"
+                                                   PasswordChar="{TemplateBinding PasswordChar}"
+                                                   RevealPassword="{TemplateBinding RevealPassword}"
+                                                   SelectionBrush="{TemplateBinding SelectionBrush}"
+                                                   SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                                   CaretBrush="{TemplateBinding CaretBrush}"
+                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Panel>
+                            </ScrollViewer>
+                            <ContentPresenter Grid.Column="2"
+                                              Content="{TemplateBinding InnerRightContent}"
+                                              VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.SeparatorStrong}" />
+            </Style>
+            <Style Selector="^:focus /template/ Border#PART_BorderElement">
+                <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Aether}" />
             </Style>
         </ControlTheme>
 
@@ -104,23 +484,23 @@
                 </ControlTemplate>
             </Setter>
             <Style Selector="^:pointerover">
-                <Setter Property="Background" Value="{StaticResource AppBrush.TextSubtle}" />
+                <Setter Property="Background" Value="{StaticResource AppBrush.Accent}" />
             </Style>
             <Style Selector="^:pressed">
-                <Setter Property="Background" Value="{StaticResource AppBrush.TextMuted}" />
+                <Setter Property="Background" Value="{StaticResource AppBrush.AccentStrong}" />
             </Style>
         </ControlTheme>
 
         <ControlTheme x:Key="CommonScrollbarTheme"
                       TargetType="ScrollBar">
-            <Setter Property="Background" Value="{StaticResource AppBrush.SurfaceRaised}" />
+            <Setter Property="Background" Value="#480A1018" />
             <Style Selector="^:disabled">
                 <Setter Property="Opacity" Value="0" />
             </Style>
 
             <Style Selector="^:horizontal">
-                <Setter Property="Height" Value="14" />
-                <Setter Property="Margin" Value="4,4,4,3" />
+                <Setter Property="Height" Value="13" />
+                <Setter Property="Margin" Value="4,3,4,3" />
                 <Setter Property="Template">
                     <ControlTemplate>
                         <Grid Height="{TemplateBinding Height}">
@@ -154,8 +534,8 @@
             </Style>
 
             <Style Selector="^:vertical">
-                <Setter Property="Width" Value="14" />
-                <Setter Property="Margin" Value="4,4,3,4" />
+                <Setter Property="Width" Value="13" />
+                <Setter Property="Margin" Value="3,4,3,4" />
                 <Setter Property="Template">
                     <ControlTemplate>
                         <Grid Width="{TemplateBinding Width}">
@@ -211,13 +591,75 @@
         <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
     </Style>
 
-    <Style Selector="Button.AppButton, Button.AppIconButton">
+    <Style Selector="CheckBox">
+        <Setter Property="Theme" Value="{StaticResource AppCheckBoxTheme}" />
+    </Style>
+
+    <Style Selector="CheckBox.HudSwitch">
+        <Setter Property="Theme" Value="{StaticResource AppHudSwitchTheme}" />
+    </Style>
+
+    <Style Selector="Slider">
+        <Setter Property="Theme" Value="{StaticResource AppSliderTheme}" />
+    </Style>
+
+    <Style Selector="ProgressBar">
+        <Setter Property="Background" Value="{StaticResource AppBrush.Field}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.Separator}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.GaugeFillGradient}" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+
+    <Style Selector="ProgressBar:horizontal">
+        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="Height" Value="6" />
+    </Style>
+
+    <Style Selector="ProgressBar /template/ Border#PART_Indicator,
+                     ProgressBar /template/ Border#PART_IndeterminateIndicator">
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+
+    <Style Selector="TextBox">
+        <Setter Property="Theme" Value="{StaticResource AppTextBoxTheme}" />
+    </Style>
+
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="#F4080D14" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+        <Setter Property="FontSize" Value="{StaticResource AppFontSize.Caption}" />
+        <Setter Property="Padding" Value="8,5" />
+    </Style>
+
+    <Style Selector="Button.AppButton, Button.AppPrimaryButton, Button.AppDangerButton, Button.AppIconButton">
         <Setter Property="Theme" Value="{StaticResource AppButtonTheme}" />
     </Style>
 
-    <Style Selector="Button.AppButton">
+    <Style Selector="Button.AppButton, Button.AppPrimaryButton, Button.AppDangerButton">
         <Setter Property="MinHeight" Value="30" />
         <Setter Property="Padding" Value="12,5" />
+    </Style>
+
+    <Style Selector="Button.AppPrimaryButton">
+        <Setter Property="Background" Value="{StaticResource AppBrush.AccentSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.GoldBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.AccentStrong}" />
+    </Style>
+    <Style Selector="Button.AppPrimaryButton:pointerover">
+        <Setter Property="Background" Value="#38DFC285" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.AccentStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
+    </Style>
+
+    <Style Selector="Button.AppDangerButton">
+        <Setter Property="Background" Value="{StaticResource AppBrush.DangerSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppBrush.DangerBorder}" />
+        <Setter Property="Foreground" Value="{StaticResource AppBrush.Text}" />
     </Style>
 
     <Style Selector="Button.AppIconButton">

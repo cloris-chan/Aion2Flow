@@ -112,8 +112,6 @@ public readonly ref struct EventRange<T> where T : struct
     }
 }
 
-// A frozen segment owns only the segment references and fixed bounds. Appending
-// to the journal never replaces published records; resetting replaces the journal.
 public readonly struct EventSegment<T> : IReadOnlyList<T> where T : struct
 {
     private readonly EventStorageSegment<T>[]? _segments;

@@ -5,6 +5,7 @@ using Cloris.Aion2Flow.ViewModels;
 
 namespace Cloris.Aion2Flow.Tests.App;
 
+[Collection(AvaloniaTestCollection.Name)]
 public sealed class SkillMonitorSettingsViewModelTests
 {
     [Fact]
@@ -103,6 +104,39 @@ public sealed class SkillMonitorSettingsViewModelTests
             });
     }
 
+    [Fact]
+    public void SearchTextFiltersMatchingSkillsAndAutoExpandsMatchingGroups()
+    {
+        using var fixture = new SkillMonitorSettingsFixture();
+        var groups = fixture.ViewModel.Groups;
+        Assert.NotEmpty(groups);
+        Assert.All(groups, static group =>
+        {
+            Assert.NotNull(group.ClassIcon);
+            Assert.True(group.IsVisibleInFilter);
+            Assert.False(group.IsExpanded);
+        });
+
+        var targetGroup = groups.First();
+        var targetSkill = targetGroup.Skills.First();
+
+        fixture.ViewModel.SearchText = targetSkill.DisplayName;
+
+        Assert.True(fixture.ViewModel.HasSearchText);
+        Assert.True(targetSkill.IsVisibleInFilter);
+        Assert.True(targetGroup.IsVisibleInFilter);
+        Assert.True(targetGroup.IsExpanded);
+        Assert.Contains(
+            groups.SelectMany(static g => g.Skills),
+            skill => !skill.IsVisibleInFilter);
+
+        fixture.ViewModel.ClearSearchCommand.Execute(null);
+
+        Assert.False(fixture.ViewModel.HasSearchText);
+        Assert.All(groups, static group => Assert.True(group.IsVisibleInFilter));
+        Assert.All(groups.SelectMany(static g => g.Skills), static skill => Assert.True(skill.IsVisibleInFilter));
+    }
+
     private sealed class SkillMonitorSettingsFixture : IDisposable
     {
         private readonly string _settingsPath = Path.Combine(
@@ -114,6 +148,7 @@ public sealed class SkillMonitorSettingsViewModelTests
 
         public SkillMonitorSettingsFixture()
         {
+            AvaloniaTestHost.EnsureInitialized();
             var language = new LanguageService();
             language.SetLanguage(LanguageService.English);
             _localization = new LocalizationService(language);

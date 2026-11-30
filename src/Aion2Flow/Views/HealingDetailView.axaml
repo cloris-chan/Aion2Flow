@@ -15,7 +15,7 @@
     </views:CombatSkillDetailView.Styles>
 
         <Border x:Name="HealingSummaryCard"
-                Classes="DetailSummaryCard">
+                Classes="DetailSummaryCard DetailHealingSection">
             <StackPanel Orientation="Vertical"
                         Spacing="12">
                 <Border Classes="DetailSummaryPanel">
@@ -91,7 +91,8 @@
                                                     </Grid>
 
                                                     <ScrollViewer Grid.Row="1"
-                                                                  Classes="CounterpartItemsScroller"
+                                                                  Classes="CounterpartItemsScroller AppScrollViewer"
+                                                                  VerticalScrollBarVisibility="Auto"
                                                                   MaxHeight="260">
                                                         <ItemsControl ItemsSource="{Binding Counterparts}">
                                                             <ItemsControl.ItemTemplate>
@@ -99,7 +100,8 @@
                                                                     <Border Classes="CounterpartRow">
                                                                         <Grid ColumnDefinitions="Auto,Auto,84,48"
                                                                               ColumnSpacing="4">
-                                                                            <controls:SegmentedTableSeparator Grid.Column="0"
+
+                                                    <controls:SegmentedTableSeparator Grid.Column="0"
                                                                                                               Grid.ColumnSpan="4"
                                                                                                               LineBrush="{StaticResource OverlayBrush.DetailSeparator}"
                                                                                                               Classes="DetailTableRowSeparator" />
@@ -186,14 +188,14 @@
                                 <Border Classes="DetailTableHeaderBand">
                                     <Grid ColumnSpacing="4">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="220" />
-                                            <ColumnDefinition Width="96" />
-                                            <ColumnDefinition Width="96" />
-                                            <ColumnDefinition Width="96" />
-                                            <ColumnDefinition Width="96" />
-                                            <ColumnDefinition Width="96" />
+                                            <ColumnDefinition Width="210" />
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="84" />
+                                            <ColumnDefinition Width="84" />
                                             <ColumnDefinition Width="56" />
-                                            <ColumnDefinition Width="72" />
+                                            <ColumnDefinition Width="68" />
                                         </Grid.ColumnDefinitions>
                                         <controls:SegmentedTableSeparator Grid.Column="0"
                                                                           Grid.ColumnSpan="8"
@@ -239,15 +241,19 @@
                                                     Tapped="SkillDetailRowTapped">
                                                 <Grid ColumnSpacing="4">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="220" />
-                                                        <ColumnDefinition Width="96" />
-                                                        <ColumnDefinition Width="96" />
-                                                        <ColumnDefinition Width="96" />
-                                                        <ColumnDefinition Width="96" />
-                                                        <ColumnDefinition Width="96" />
+                                                        <ColumnDefinition Width="210" />
+                                                        <ColumnDefinition Width="84" />
+                                                        <ColumnDefinition Width="84" />
+                                                        <ColumnDefinition Width="84" />
+                                                        <ColumnDefinition Width="84" />
+                                                        <ColumnDefinition Width="84" />
                                                         <ColumnDefinition Width="56" />
-                                                        <ColumnDefinition Width="72" />
+                                                        <ColumnDefinition Width="68" />
                                                     </Grid.ColumnDefinitions>
+                                                    <controls:FractionalProgressBar Grid.Column="0"
+                                                                                    Grid.ColumnSpan="8"
+                                                                                    Classes="DetailShareBackground DetailHealingShareBackground"
+                                                                                    Value="{Binding SharePercent}" />
                                                     <controls:SegmentedTableSeparator Grid.Column="0"
                                                                                       Grid.ColumnSpan="8"
                                                                                       LineBrush="{StaticResource OverlayBrush.DetailSeparator}"
@@ -285,7 +291,7 @@
                                         </DataTemplate>
                                     </controls:AnimatedItemsView.ItemTemplate>
                                 </controls:AnimatedItemsView>
-                                <TextBlock Classes="OverlayMutedText"
+                                <TextBlock Classes="OverlayMutedText DetailTableEmptyState"
                                            Text="{markups:Translate Empty_Skills}"
                                            IsVisible="{Binding HealingSection.HasSkills, Converter={StaticResource InverseBooleanConverter}}" />
                             </StackPanel>

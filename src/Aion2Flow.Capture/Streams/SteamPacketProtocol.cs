@@ -13,7 +13,6 @@ internal sealed class SteamPacketProtocol : ClientPacketProtocol
         if (!reader.TryReadVarInt(out _) || !reader.TryReadByte(out var opcode0) || !reader.TryReadByte(out var opcode1))
             return false;
 
-        // Only observed Steam families are dispatched. Unproved layouts stay unresolved.
         return (opcode0, opcode1) switch
         {
             (0x21, 0x36) or (0x23, 0x36) or (0x01, 0x40) or (0x02, 0x40) or
