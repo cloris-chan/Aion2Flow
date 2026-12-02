@@ -19,9 +19,9 @@ public sealed class ResourcePackTests
 
         Assert.Same(shared, snapshot.Shared);
         Assert.Equal(language, snapshot.Language);
-        Assert.Equal(16_480, snapshot.SkillDefinitions.Count);
-        Assert.Equal(16_480, snapshot.Skills.Count);
-        Assert.Equal(14_442, snapshot.NpcCatalog.Count);
+        Assert.Equal(16_687, snapshot.SkillDefinitions.Count);
+        Assert.Equal(16_687, snapshot.Skills.Count);
+        Assert.Equal(14_507, snapshot.NpcCatalog.Count);
         Assert.True(snapshot.Maps.Count > 600);
         Assert.True(snapshot.ServerNames.Count > 100);
     }
@@ -137,8 +137,8 @@ public sealed class ResourcePackTests
     {
         var runtime = ResourceCatalog.LoadShared().SkillSemanticRuntimeIndex;
 
-        Assert.Equal(17_344, runtime.SkillCount);
-        Assert.Equal(27_526, runtime.SlotCount);
+        Assert.Equal(17_544, runtime.SkillCount);
+        Assert.Equal(27_872, runtime.SlotCount);
         Assert.True(runtime.NodeCount > 50_000);
         Assert.True(runtime.NodeSlotReferenceCount > runtime.SlotCount);
         Assert.True(runtime.TryResolveEffect(101000011, out var directHeal));
@@ -325,7 +325,7 @@ public sealed class ResourcePackTests
         var sharedUncompressedLength = resourceSet.SharedPack.UncompressedLength;
 
         Assert.Equal([1, 2, 3, 4, 5, 6, 7, 8], ReadSectionIds(sharedResourceName));
-        Assert.True(sharedUncompressedLength < 3_000_000, $"Shared runtime pack expanded to {sharedUncompressedLength} bytes.");
+        Assert.True(sharedUncompressedLength < 3_100_000, $"Shared runtime pack expanded to {sharedUncompressedLength} bytes.");
         Assert.All(resourceSet.LocalePacks, locale => Assert.Equal([101, 102, 103, 104], ReadSectionIds(locale.ResourceName)));
     }
 

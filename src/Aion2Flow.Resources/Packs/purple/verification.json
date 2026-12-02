@@ -1,33 +1,33 @@
 {
   "ResourceSetId": "purple",
   "DefaultLanguage": "en-US",
-  "SkillDefinitions": 16480,
-  "NpcDefinitions": 14442,
+  "SkillDefinitions": 16687,
+  "NpcDefinitions": 14507,
   "RuntimeSemanticRoundTripVerified": true,
   "Locales": [
     {
       "Language": "en-US",
-      "Skills": 16480,
-      "Npcs": 14442,
-      "Maps": 969,
+      "Skills": 16687,
+      "Npcs": 14507,
+      "Maps": 970,
       "Servers": 750,
-      "Sha256": "bcc7b90d473290950a5fa305c35ab1ee70084876fc6840a949f22dccd4070164"
+      "Sha256": "cbac00c7101e9d028c590488811fdb4ea41a536e2048f5e149ce1fe9f06db75d"
     },
     {
       "Language": "ko-KR",
-      "Skills": 16480,
-      "Npcs": 14442,
-      "Maps": 969,
+      "Skills": 16687,
+      "Npcs": 14507,
+      "Maps": 970,
       "Servers": 750,
-      "Sha256": "8bee96537442a17985e157dceb2da7da0130b7415e3fe2a76f368d4c61837c19"
+      "Sha256": "79c4368bdb1cf017fc2465683a5722410478f976459e7eb58a401b678a2fbdc1"
     },
     {
       "Language": "zh-TW",
-      "Skills": 16480,
-      "Npcs": 14442,
-      "Maps": 969,
+      "Skills": 16687,
+      "Npcs": 14507,
+      "Maps": 970,
       "Servers": 750,
-      "Sha256": "f6ec0406799ea135f577ff3b8954de8669c54896c4349620aa256eed4ecfd641"
+      "Sha256": "e15cfe7ee6838724ae788a4f8083c7642447b2a4f83084123a6a7a705675a4e3"
     }
   ]
 }

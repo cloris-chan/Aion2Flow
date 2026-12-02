@@ -6,12 +6,12 @@ internal static class ResourcePackManifest
 {
     public static IReadOnlyList<ResourceSetDescriptor> Sets { get; } = Array.AsReadOnly<ResourceSetDescriptor>(
     [
-        new("purple", "634b606ed103cad6880c0ce7a858f4ab52804a07e4d02a15873a31409a8b5394", "en-US", 155,
-            new("Cloris.Aion2Flow.Resources.Packs.purple.shared.bin", 2970793, 7690902690687704245UL),
+        new("purple", "e915b7882c152ac5aed9441216aa37a86f73c8113d6c1b337c9c4cdfb5f4b5b7", "en-US", 122,
+            new("Cloris.Aion2Flow.Resources.Packs.purple.shared.bin", 3014823, 7364891424950902955UL),
             [
-                new("en-US", "Cloris.Aion2Flow.Resources.Packs.purple.en-US.bin", 703456, 688825741432346786UL),
-                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.purple.ko-KR.bin", 760802, 13230561855237026055UL),
-                new("zh-TW", "Cloris.Aion2Flow.Resources.Packs.purple.zh-TW.bin", 711727, 9471981963598179052UL),
+                new("en-US", "Cloris.Aion2Flow.Resources.Packs.purple.en-US.bin", 708378, 17491402734047035487UL),
+                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.purple.ko-KR.bin", 765703, 9837756624250850887UL),
+                new("zh-TW", "Cloris.Aion2Flow.Resources.Packs.purple.zh-TW.bin", 716407, 459658349513837787UL),
             ], SkillIconCatalog_purple.ResolveAssetName),
         new("steam", "b9fe23740cf0cb4b7c9c4ee04b90a20d44146829fc62429a41af65b520d5797a", "en-US", 61,
             new("Cloris.Aion2Flow.Resources.Packs.steam.shared.bin", 2684735, 11904252090966021011UL),

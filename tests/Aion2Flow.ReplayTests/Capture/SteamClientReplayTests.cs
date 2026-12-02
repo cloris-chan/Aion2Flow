@@ -78,7 +78,7 @@ public sealed class SteamClientReplayTests
     }
 
     [Theory]
-    [InlineData(ReplayScenarioCatalog.CurrentRoundTripShortUptime, 92, 32)]
+    [InlineData(ReplayScenarioCatalog.CurrentRoundTripShortUptime, 97, 32)]
     [InlineData(ReplayScenarioCatalog.CurrentRoundTripLongUptime, 8, 7)]
     public void PurpleEntityLayoutsRemainIsolated(string fixture, int npcCount, int ownerCount)
     {

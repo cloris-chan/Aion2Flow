@@ -1,28 +1,28 @@
 {
   "ResourceSetId": "purple",
-  "Rows": 870,
-  "MapKeyRows": 430,
-  "SubzoneKeyRows": 93,
+  "Rows": 871,
+  "MapKeyRows": 431,
+  "SubzoneKeyRows": 96,
   "Locales": [
     {
       "Language": "en-US",
-      "VerifiedNames": 248,
-      "PriorSourceOverrides": 2,
-      "RowsWithoutAliasDefinition": 314,
+      "VerifiedNames": 252,
+      "PriorSourceOverrides": 1,
+      "RowsWithoutAliasDefinition": 311,
       "RowsWithoutLocalizedAlias": []
     },
     {
       "Language": "ko-KR",
-      "VerifiedNames": 248,
-      "PriorSourceOverrides": 2,
-      "RowsWithoutAliasDefinition": 314,
+      "VerifiedNames": 252,
+      "PriorSourceOverrides": 1,
+      "RowsWithoutAliasDefinition": 311,
       "RowsWithoutLocalizedAlias": []
     },
     {
       "Language": "zh-TW",
-      "VerifiedNames": 248,
-      "PriorSourceOverrides": 2,
-      "RowsWithoutAliasDefinition": 314,
+      "VerifiedNames": 252,
+      "PriorSourceOverrides": 1,
+      "RowsWithoutAliasDefinition": 311,
       "RowsWithoutLocalizedAlias": []
     }
   ]

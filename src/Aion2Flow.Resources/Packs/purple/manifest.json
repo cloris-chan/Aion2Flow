@@ -1,32 +1,32 @@
 {
   "Id": "purple",
-  "Revision": "634b606ed103cad6880c0ce7a858f4ab52804a07e4d02a15873a31409a8b5394",
+  "Revision": "e915b7882c152ac5aed9441216aa37a86f73c8113d6c1b337c9c4cdfb5f4b5b7",
   "DefaultLanguage": "en-US",
-  "StringMask": 155,
+  "StringMask": 122,
   "Shared": {
     "Language": "",
     "ResourceName": "Cloris.Aion2Flow.Resources.Packs.purple.shared.bin",
-    "UncompressedLength": 2970793,
-    "Checksum": 7690902690687704245
+    "UncompressedLength": 3014823,
+    "Checksum": 7364891424950902955
   },
   "Locales": [
     {
       "Language": "en-US",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.purple.en-US.bin",
-      "UncompressedLength": 703456,
-      "Checksum": 688825741432346786
+      "UncompressedLength": 708378,
+      "Checksum": 17491402734047035487
     },
     {
       "Language": "ko-KR",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.purple.ko-KR.bin",
-      "UncompressedLength": 760802,
-      "Checksum": 13230561855237026055
+      "UncompressedLength": 765703,
+      "Checksum": 9837756624250850887
     },
     {
       "Language": "zh-TW",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.purple.zh-TW.bin",
-      "UncompressedLength": 711727,
-      "Checksum": 9471981963598179052
+      "UncompressedLength": 716407,
+      "Checksum": 459658349513837787
     }
   ]
 }
