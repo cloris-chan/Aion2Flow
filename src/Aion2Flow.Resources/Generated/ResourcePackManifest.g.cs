@@ -6,24 +6,24 @@ internal static class ResourcePackManifest
 {
     public static IReadOnlyList<ResourceSetDescriptor> Sets { get; } = Array.AsReadOnly<ResourceSetDescriptor>(
     [
-        new("purple", "e915b7882c152ac5aed9441216aa37a86f73c8113d6c1b337c9c4cdfb5f4b5b7", "en-US", 122,
-            new("Cloris.Aion2Flow.Resources.Packs.purple.shared.bin", 3014823, 7364891424950902955UL),
+        new("purple", "57b368d5de265efcb05e29b755f59fbac1f6fec8222331c36e19f9f2fbad4a22", "en-US", 29,
+            new("Cloris.Aion2Flow.Resources.Packs.purple.shared.bin", 3056153, 5289781633087897462UL),
             [
-                new("en-US", "Cloris.Aion2Flow.Resources.Packs.purple.en-US.bin", 708378, 17491402734047035487UL),
-                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.purple.ko-KR.bin", 765703, 9837756624250850887UL),
-                new("zh-TW", "Cloris.Aion2Flow.Resources.Packs.purple.zh-TW.bin", 716407, 459658349513837787UL),
+                new("en-US", "Cloris.Aion2Flow.Resources.Packs.purple.en-US.bin", 718524, 12978031113931316392UL),
+                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.purple.ko-KR.bin", 777250, 8930103185515767143UL),
+                new("zh-TW", "Cloris.Aion2Flow.Resources.Packs.purple.zh-TW.bin", 726605, 5348495924077351186UL),
             ], SkillIconCatalog_purple.ResolveAssetName),
-        new("steam", "b9fe23740cf0cb4b7c9c4ee04b90a20d44146829fc62429a41af65b520d5797a", "en-US", 61,
-            new("Cloris.Aion2Flow.Resources.Packs.steam.shared.bin", 2684735, 11904252090966021011UL),
+        new("steam", "353aca85e96232a1acf6d1019e664d5c16b07c69e6bba208f1b910eac44d571f", "en-US", 185,
+            new("Cloris.Aion2Flow.Resources.Packs.steam.shared.bin", 2755116, 7958591566169001064UL),
             [
-                new("de-DE", "Cloris.Aion2Flow.Resources.Packs.steam.de-DE.bin", 700076, 13891114835095129965UL),
-                new("en-US", "Cloris.Aion2Flow.Resources.Packs.steam.en-US.bin", 642034, 6550164382956753580UL),
-                new("es-ES", "Cloris.Aion2Flow.Resources.Packs.steam.es-ES.bin", 746524, 2929739120274862958UL),
-                new("fr-FR", "Cloris.Aion2Flow.Resources.Packs.steam.fr-FR.bin", 736275, 11446176502190321603UL),
-                new("ja-JP", "Cloris.Aion2Flow.Resources.Packs.steam.ja-JP.bin", 722819, 12250105504840991216UL),
-                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.steam.ko-KR.bin", 691329, 3237232187220539753UL),
-                new("pt-BR", "Cloris.Aion2Flow.Resources.Packs.steam.pt-BR.bin", 735169, 1166303724007065329UL),
-                new("ru-RU", "Cloris.Aion2Flow.Resources.Packs.steam.ru-RU.bin", 1053170, 1335427454198376516UL),
+                new("de-DE", "Cloris.Aion2Flow.Resources.Packs.steam.de-DE.bin", 700591, 4623018964211078680UL),
+                new("en-US", "Cloris.Aion2Flow.Resources.Packs.steam.en-US.bin", 641607, 18276772944277891233UL),
+                new("es-ES", "Cloris.Aion2Flow.Resources.Packs.steam.es-ES.bin", 753400, 17490152788677203074UL),
+                new("fr-FR", "Cloris.Aion2Flow.Resources.Packs.steam.fr-FR.bin", 744667, 1393853149843934645UL),
+                new("ja-JP", "Cloris.Aion2Flow.Resources.Packs.steam.ja-JP.bin", 722863, 905790031470364618UL),
+                new("ko-KR", "Cloris.Aion2Flow.Resources.Packs.steam.ko-KR.bin", 691266, 14644577293482927363UL),
+                new("pt-BR", "Cloris.Aion2Flow.Resources.Packs.steam.pt-BR.bin", 743994, 16139040040960554363UL),
+                new("ru-RU", "Cloris.Aion2Flow.Resources.Packs.steam.ru-RU.bin", 1078488, 3373304607000872360UL),
             ], SkillIconCatalog_steam.ResolveAssetName),
     ]);
 }

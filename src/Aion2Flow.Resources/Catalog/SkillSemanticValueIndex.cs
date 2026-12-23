@@ -22,7 +22,7 @@ internal sealed class SkillSemanticValueIndex
     private static readonly FrozenSet<string> KnownNonQuantifiedAbnormalEffectTypes = new[]
     {
         "AbnormalClear", "ActivateSkill", "AddAbnormalByCondition", "AddSkillLevel", "AdjustMaxAddDamage", "AdjustMaxSkillRate", "AdjustMinAddDamage",
-        "AdjustMinSkillRate", "AdjustSecondaryStatMaxValue", "AdjustSecondaryStatMinValue", "Aerial", "ArenaActiveParticipation", "BattlePass", "BeamPierce", "Bind",
+        "AdjustMinSkillRate", "AdjustSecondaryStatMaxValue", "AdjustSecondaryStatMinValue", "Aerial", "ArenaActiveParticipation", "ArenaBlueFlag", "ArenaRedFlag", "BattlePass", "BeamPierce", "Bind",
         "Bleed", "Blind", "BlockActive", "Blockade", "BlockAniHit", "BlockComposite", "BlockFlight", "BlockGlide", "BlockInteract", "BlockInteractGather",
         "BlockItemCasting", "BlockItemEquipItem", "BlockJump", "BlockLooting", "BlockMoveControl", "BlockMovePosition", "BlockRaidEnter",
         "BlockRotate", "BlockSelfRebirth", "BlockSkill", "BlockSpringboard", "BlockSprint", "BlockTargeting", "BlockTargetSkill",

@@ -1,62 +1,62 @@
 {
   "Id": "steam",
-  "Revision": "b9fe23740cf0cb4b7c9c4ee04b90a20d44146829fc62429a41af65b520d5797a",
+  "Revision": "353aca85e96232a1acf6d1019e664d5c16b07c69e6bba208f1b910eac44d571f",
   "DefaultLanguage": "en-US",
-  "StringMask": 61,
+  "StringMask": 185,
   "Shared": {
     "Language": "",
     "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.shared.bin",
-    "UncompressedLength": 2684735,
-    "Checksum": 11904252090966021011
+    "UncompressedLength": 2755116,
+    "Checksum": 7958591566169001064
   },
   "Locales": [
     {
       "Language": "de-DE",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.de-DE.bin",
-      "UncompressedLength": 700076,
-      "Checksum": 13891114835095129965
+      "UncompressedLength": 700591,
+      "Checksum": 4623018964211078680
     },
     {
       "Language": "en-US",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.en-US.bin",
-      "UncompressedLength": 642034,
-      "Checksum": 6550164382956753580
+      "UncompressedLength": 641607,
+      "Checksum": 18276772944277891233
     },
     {
       "Language": "es-ES",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.es-ES.bin",
-      "UncompressedLength": 746524,
-      "Checksum": 2929739120274862958
+      "UncompressedLength": 753400,
+      "Checksum": 17490152788677203074
     },
     {
       "Language": "fr-FR",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.fr-FR.bin",
-      "UncompressedLength": 736275,
-      "Checksum": 11446176502190321603
+      "UncompressedLength": 744667,
+      "Checksum": 1393853149843934645
     },
     {
       "Language": "ja-JP",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.ja-JP.bin",
-      "UncompressedLength": 722819,
-      "Checksum": 12250105504840991216
+      "UncompressedLength": 722863,
+      "Checksum": 905790031470364618
     },
     {
       "Language": "ko-KR",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.ko-KR.bin",
-      "UncompressedLength": 691329,
-      "Checksum": 3237232187220539753
+      "UncompressedLength": 691266,
+      "Checksum": 14644577293482927363
     },
     {
       "Language": "pt-BR",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.pt-BR.bin",
-      "UncompressedLength": 735169,
-      "Checksum": 1166303724007065329
+      "UncompressedLength": 743994,
+      "Checksum": 16139040040960554363
     },
     {
       "Language": "ru-RU",
       "ResourceName": "Cloris.Aion2Flow.Resources.Packs.steam.ru-RU.bin",
-      "UncompressedLength": 1053170,
-      "Checksum": 1335427454198376516
+      "UncompressedLength": 1078488,
+      "Checksum": 3373304607000872360
     }
   ]
 }

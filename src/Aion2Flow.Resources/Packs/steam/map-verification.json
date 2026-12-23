@@ -1,54 +1,78 @@
 {
   "ResourceSetId": "steam",
-  "Rows": 746,
+  "Rows": 773,
   "Locales": [
     {
       "Language": "en-US",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "ko-KR",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "ja-JP",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "de-DE",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "fr-FR",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "es-ES",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "pt-BR",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     },
     {
       "Language": "ru-RU",
-      "VerifiedNames": 714,
-      "PriorSourceOverrides": 32,
-      "RowsWithoutLocalizedName": []
+      "VerifiedNames": 742,
+      "PriorSourceOverrides": 29,
+      "RowsWithoutLocalizedName": [
+        501,
+        550
+      ]
     }
   ]
 }

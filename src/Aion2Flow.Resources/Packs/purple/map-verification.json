@@ -1,23 +1,23 @@
 {
   "ResourceSetId": "purple",
-  "Rows": 878,
+  "Rows": 877,
   "Locales": [
     {
       "Language": "en-US",
-      "VerifiedNames": 847,
-      "PriorSourceOverrides": 31,
+      "VerifiedNames": 849,
+      "PriorSourceOverrides": 28,
       "RowsWithoutLocalizedName": []
     },
     {
       "Language": "ko-KR",
-      "VerifiedNames": 847,
-      "PriorSourceOverrides": 31,
+      "VerifiedNames": 849,
+      "PriorSourceOverrides": 28,
       "RowsWithoutLocalizedName": []
     },
     {
       "Language": "zh-TW",
-      "VerifiedNames": 847,
-      "PriorSourceOverrides": 31,
+      "VerifiedNames": 849,
+      "PriorSourceOverrides": 28,
       "RowsWithoutLocalizedName": []
     }
   ]
